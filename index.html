@@ -635,6 +635,22 @@ html[data-theme="dark"] .meta-card.completada{box-shadow:0 0 10px rgba(74,222,12
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
 
 <script>
+// Bloquear recarga deslizando (Pull-to-Refresh)
+document.addEventListener('touchmove', function(e) {
+  if (e.touches.length > 1) return;
+  if (window.scrollY <= 0) {
+    e.preventDefault(); 
+  }
+}, { passive: false });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const modales = document.querySelectorAll('.box, .vista');
+  modales.forEach(m => {
+    m.addEventListener('touchmove', function(e) {
+      e.stopPropagation();
+    }, { passive: false });
+  });
+});
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const STORE = 'claro_registros_v1';
