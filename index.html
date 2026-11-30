@@ -1210,6 +1210,89 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script>
+// PARCHE DE MEJORAS (Ventas automáticas)
+(function(){
+  let _modeloSelCallback = null;
+  const modalHTML = `
+  <div id="selectorModeloModal" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px">
+    <div style="background:#fff;border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:92vh;overflow-y:auto;animation:pop .2s ease-out;color:var(--txt)">
+      <h3 id="selModTitulo" style="margin:0 0 6px;font-size:18px">¿Qué modelo se vendió?</h3>
+      <p id="selModSub" style="margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.45">Selecciona el modelo que salió del inventario.</p>
+      <div id="selModLista"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button type="button" onclick="cerrarSelectorModelo()" style="flex:1;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;background:#eef0f3;color:#374151">Omitir</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+  window.abrirSelectorModelo = function(titulo, subtitulo, callback) {
+    _modeloSelCallback = callback;
+    document.getElementById('selectorModeloModal').style.display = 'flex';
+    document.getElementById('selModTitulo').textContent = titulo || '¿Qué modelo se vendió?';
+    document.getElementById('selModSub').textContent = subtitulo || 'Selecciona el modelo que salió del inventario.';
+    const lista = document.getElementById('selModLista');
+    if (!inventario || !inventario.length) {
+      lista.innerHTML = '<div style="text-align:center;color:#9aa3ad;padding:24px;font-size:14px">No hay teléfonos en el inventario.</div>';
+    } else {
+      const grupos = {};
+      inventario.forEach(m => { const t = m.tienda || 'Sin tienda'; if (!grupos[t]) grupos[t] = []; grupos[t].push(m); });
+      let html = '';
+      Object.keys(grupos).sort().forEach(tienda => {
+        html += `<div style="margin-bottom:12px"><div style="background:${colorDeTienda(tienda)};color:#fff;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;margin-bottom:6px">🏪 ${esc(tienda)}</div>`;
+        grupos[tienda].sort((a,b) => a.modelo.localeCompare(b.modelo)).forEach(m => {
+          const cant = Number(m.cantidad) || 0;
+          html += `<button type="button" onclick="seleccionarModeloVendido('${m.id}')" ${cant<=0?'disabled':''} style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;text-align:left;opacity:${cant<=0?'0.4':'1'}"><span style="flex:1;min-width:0">${esc(m.modelo)}</span><span style="font-family:monospace;font-size:16px;font-weight:900;color:${cant>0?'var(--rojo)':'#9ca3af'};margin-left:10px">${cant}</span></button>`;
+        });
+        html += '</div>';
+      });
+      lista.innerHTML = html;
+    }
+  };
+
+  window.seleccionarModeloVendido = function(id) {
+    const m = inventario.find(x => x.id === id);
+    if (!m || (Number(m.cantidad) || 0) <= 0) return;
+    m.cantidad = Math.max(0, (Number(m.cantidad) || 0) - 1);
+    guardarInventario(); renderInventario(); 
+    toast(`✅ ${m.modelo} actualizado (${m.cantidad} restantes)`, 2500);
+    window.cerrarSelectorModelo();
+    if (_modeloSelCallback) { const cb = _modeloSelCallback; _modeloSelCallback = null; cb(); }
+  };
+
+  window.cerrarSelectorModelo = function() { document.getElementById('selectorModeloModal').style.display = 'none'; _modeloSelCallback = null; };
+
+  window.preguntarModelosVendidos = function(cantidad) {
+    let remaining = cantidad;
+    const askNext = () => {
+      if (remaining <= 0) return;
+      window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?', `Avance inicial: Selecciona el modelo vendido (${remaining} restante${remaining!==1?'s':''}).`, () => { remaining--; askNext(); });
+    };
+    askNext();
+  };
+
+  const origGuardarRegistro = window.guardarRegistro;
+  window.guardarRegistro = function() {
+    const esNuevoTelefono = formTipo === 'telefono' && !editId;
+    origGuardarRegistro();
+    if (esNuevoTelefono && inventario.length > 0) {
+      setTimeout(() => window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?', 'Selecciona el modelo que salió del inventario.', null), 400);
+    }
+  };
+
+  const origGuardarMetaModal = window.guardarMetaModal;
+  window.guardarMetaModal = function() {
+    const oldIniTels = (metaConfig.inicial && metaConfig.inicial.mes === mesActualPrefijo()) ? (metaConfig.inicial.tels || 0) : 0;
+    const iTel = Math.max(0, parseInt(document.getElementById('meta-ini-tels').value) || 0);
+    const iCh = Math.max(0, parseInt(document.getElementById('meta-ini-chips').value) || 0);
+    origGuardarMetaModal();
+    const newIniTels = (iCh > 0 || iTel > 0) ? iTel : 0;
+    const diff = newIniTels - oldIniTels;
+    if (diff > 0 && inventario.length > 0) setTimeout(() => window.preguntarModelosVendidos(diff), 400);
+  };
+})();
+</script>
 
 </body>
 </html>
