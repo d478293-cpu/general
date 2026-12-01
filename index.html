@@ -544,10 +544,13 @@ html[data-theme="dark"] .meta-card.completada{box-shadow:0 0 10px rgba(74,222,12
   <section id="vista-form" class="vista"></section>
   <section id="vista-detalle" class="vista"></section>
 
-  <section id="vista-fotos" class="vista">
-    <h2 class="titulo-vista">🖼️ Galería de fotos</h2>
-    <div id="grid-fotos"></div>
-  </section>
+ <section id="vista-fotos" class="vista">
+  <h2 class="titulo-vista" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+    🖼️ Galería de fotos
+    <button class="btn btn-rojo" style="font-size:13px; padding:10px 14px; width:auto; border-radius:12px; box-shadow:0 2px 6px rgba(218,41,28,.3);" onclick="borrarTodasLasFotos()">🗑️ Borrar todas</button>
+  </h2>
+  <div id="grid-fotos"></div>
+</section>
 
   <section id="vista-respaldo" class="vista">
     <h2 class="titulo-vista">💾 Respaldo y datos</h2>
@@ -1293,6 +1296,36 @@ if ('serviceWorker' in navigator) {
       };
   })();
 </script>
+</script>
+  <script>
+// FUNCIÓN PARA BORRAR TODAS LAS FOTOS
+window.borrarTodasLasFotos = function() {
+  // Verificamos si realmente hay fotos antes de preguntar
+  const hayFotos = registros.some(r => r.fotoChip || r.fotoEquipo || r.foto);
+  if (!hayFotos) {
+    toast('⚠️ No hay fotos para borrar');
+    return;
+  }
+
+  if (!confirm('¿Estás seguro de que quieres borrar TODAS las fotos?\n\nLos datos de los teléfonos y chips (números, IMEI, etc.) se conservarán, pero las imágenes desaparecerán.')) return;
+  if (!confirm('¡Última advertencia! Esta acción no se puede deshacer. ¿Continuar?')) return;
+
+  let cont = 0;
+  // Recorremos todos los registros y borramos las fotos
+  registros.forEach(r => {
+    if (r.fotoChip) { r.fotoChip = null; cont++; }
+    if (r.fotoEquipo) { r.fotoEquipo = null; cont++; }
+    if (r.foto) { delete r.foto; cont++; } 
+  });
+
+  // Guardamos los cambios y actualizamos la pantalla
+  guardarLS();
+  renderFotos();
+  renderLista(); // Para que la lista de inicio también se actualice
+  
+  toast('🗑️ Todas las fotos han sido eliminadas', 3000);
+  if (navigator.vibrate) { try { navigator.vibrate([100, 50, 100]); } catch(e){} }
+};
 </script>
 </body>
 </html>
