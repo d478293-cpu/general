@@ -465,6 +465,67 @@ html[data-theme="dark"] .meta-card.completada{box-shadow:0 0 10px rgba(74,222,12
   0%{transform:translate3d(0,0,0) rotate(0deg)}
   100%{transform:translate3d(var(--dx,0),105vh,0) rotate(540deg);opacity:0}
 }
+
+/* BENTO HOME REMODEL (OPCIÓN B SIN ESTADOS) */
+.home-hero{background:linear-gradient(155deg,#DA291C 0%,#9e170d 100%);border-radius:20px;padding:14px;margin-bottom:14px;color:#fff;box-shadow:0 6px 20px rgba(218,41,28,.22)}
+.home-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.home-brand-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(255,255,255,.16);padding:6px 11px;border-radius:999px}
+.home-brand-pill .dot{width:8px;height:8px;border-radius:50%;background:#fde047;box-shadow:0 0 8px rgba(253,224,71,.8)}
+.home-meta-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s}
+.home-meta-btn:active{transform:scale(.96)}
+.home-buscador{margin-bottom:10px}
+.home-buscador input{background:rgba(255,255,255,.97);border:none;border-radius:13px;padding:12px 38px 12px 38px;font-size:15px;color:#17191c;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.home-buscador input::placeholder{color:#6b7280}
+.home-buscador .lupa{color:#6b7280;left:12px;font-size:15px}
+.limpiar-busqueda{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:#eef0f3;color:#374151;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.home-filtros{margin-bottom:8px;padding-bottom:2px}
+.home-filtros .filtro{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.24);padding:7px 12px;font-size:12px;border-radius:999px}
+.home-filtros .filtro.activo{background:#fff;color:#DA291C;border-color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.home-fecha{margin-bottom:0;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.18);box-shadow:none}
+.home-fecha label{color:rgba(255,255,255,.9);font-size:11.5px}
+.home-fecha input[type="date"]{padding:6px 8px;font-size:13px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#17191c}
+.home-fecha .limpiar{background:#fff;color:#DA291C;padding:6px 10px;font-size:12px}
+
+.bento-acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.bento-tile{border:none;border-radius:18px;padding:14px;color:#fff;text-align:left;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;justify-content:space-between;min-height:102px;position:relative;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.1);transition:transform .14s ease,box-shadow .14s ease}
+.bento-tile:active{transform:scale(.97)}
+.bento-tile.b-tile-chip{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.bento-tile.b-tile-tel{background:linear-gradient(135deg,#334155,#1e293b)}
+.bento-tile.b-tile-fotos{background:linear-gradient(135deg,#8b5cf6,#6d28d9);min-height:82px}
+.bento-tile.b-tile-inv{background:linear-gradient(135deg,#22c55e,#15803d);min-height:82px}
+.bento-tile .b-tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:8px}
+.bento-tile .b-tile-ico{font-size:24px;line-height:1}
+.bento-tile .b-tile-plus{width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1}
+.bento-tile .b-tile-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:4px}
+.bento-tile .b-tile-mini-ico{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.bento-tile .b-tile-title{font-size:15px;font-weight:800;line-height:1.2;display:block}
+.bento-tile .b-tile-sub{font-size:11.5px;opacity:.88;font-weight:600;display:block;margin-top:2px}
+
+.b-stats{gap:8px;margin-bottom:10px}
+.b-stats .stat{border-radius:16px;padding:12px 8px;border:1px solid var(--line)}
+.b-stats .stat b{font-size:21px;font-variant-numeric:tabular-nums}
+.b-stats .stat span{font-size:10.5px;letter-spacing:.3px}
+
+.b-meta-card{margin-bottom:14px;border-radius:18px;border:1px solid var(--line)}
+.b-meta-card .meta-tipo-head .val,.b-meta-card .meta-hoy-compact,.b-meta-card .meta-pill{font-variant-numeric:tabular-nums}
+
+.b-item{border-radius:16px;border:1px solid var(--line);padding:12px 13px;gap:12px}
+.b-item .thumb{width:50px;height:50px;flex:0 0 50px;border-radius:14px}
+.b-item .t1{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.b-item .t2{font-size:12px;font-variant-numeric:tabular-nums}
+.b-item .t3{font-size:11px;font-variant-numeric:tabular-nums}
+
+html[data-theme="dark"] .home-hero{background:linear-gradient(155deg,#7f140c 0%,#3b0905 100%);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+html[data-theme="dark"] .home-buscador input{background:#12151b;color:var(--txt);border:1px solid var(--line)}
+html[data-theme="dark"] .home-buscador input::placeholder{color:var(--muted)}
+html[data-theme="dark"] .home-buscador .lupa{color:var(--muted)}
+html[data-theme="dark"] .limpiar-busqueda{background:#262b33;color:#e8eaee}
+html[data-theme="dark"] .home-fecha input[type="date"]{background:#12151b;color:var(--txt);border-color:var(--line)}
+html[data-theme="dark"] .b-stats .stat,html[data-theme="dark"] .b-item{border-color:var(--line)}
+html[data-theme="dark"] #selectorModeloModal > div{background:var(--card) !important;color:var(--txt) !important;border:1px solid var(--line)}
+html[data-theme="dark"] #selectorModeloModal #selModLista button{background:#12151b !important;color:var(--txt) !important;border-color:var(--line) !important}
+html[data-theme="dark"] #selectorModeloModal > div > div:last-child button{background:#262b33 !important;color:#e8eaee !important}
+
 </style>
 </head>
 <body>
@@ -480,38 +541,60 @@ html[data-theme="dark"] .meta-card.completada{box-shadow:0 0 10px rgba(74,222,12
 
 <main>
   <section id="vista-home" class="vista activa">
-    <div class="meta-card" id="meta-card"></div>
-    <button class="btn-grande bg-chip" onclick="abrirForm('chip')"><span class="ico">📶</span><span>Registrar Chip<span class="sub">Foto + lectura de IMSI</span></span></button>
-    <button class="btn-grande bg-tel" onclick="abrirForm('telefono')"><span class="ico">📱</span><span>Registrar Teléfono<span class="sub">Lectura de IMEI desde la caja</span></span></button>
-    <button class="btn-grande bg-fotos" onclick="ir('fotos')"><span class="ico">🖼️</span><span>Galería de fotos<span class="sub">Todas las fotos guardadas</span></span></button>
-    <button class="btn-grande bg-inv" onclick="ir('inventario')"><span class="ico">📦</span><span>Inventario de Teléfonos<span class="sub">Por tienda · colores personalizados</span></span></button>
-
-    <div class="filtros" id="filtros">
-      <button class="filtro activo" data-f="hoy">HOY</button>
-      <button class="filtro" data-f="ayer">AYER</button>
-      <button class="filtro" data-f="semana">ESTA SEMANA</button>
-      <button class="filtro" data-f="mes">ESTE MES</button>
-      <button class="filtro" data-f="todo">TODO</button>
+    <div class="home-hero">
+      <div class="home-hero-top">
+        <div class="home-brand-pill"><span class="dot"></span><span>Registro Claro</span></div>
+        <button type="button" class="home-meta-btn" onclick="abrirMetaModal()">⚙️ Metas</button>
+      </div>
+      <div class="buscador home-buscador">
+        <span class="lupa">🔍</span>
+        <input id="buscar" type="search" placeholder="Buscar número, IMSI, IMEI o nota…" oninput="renderLista();toggleClearSearch()">
+        <button type="button" class="limpiar-busqueda" id="btnLimpiarBusqueda" onclick="limpiarBusqueda()" title="Limpiar búsqueda" style="display:none">✕</button>
+      </div>
+      <div class="filtros home-filtros" id="filtros">
+        <button class="filtro activo" data-f="hoy">HOY</button>
+        <button class="filtro" data-f="ayer">AYER</button>
+        <button class="filtro" data-f="semana">SEMANA</button>
+        <button class="filtro" data-f="mes">MES</button>
+        <button class="filtro" data-f="todo">TODO</button>
+      </div>
+      <div class="fecha-custom home-fecha">
+        <label>📅 Otro día:</label>
+        <input type="date" id="fechaPicker">
+        <button class="limpiar" id="btnLimpiarFecha" style="display:none">✕</button>
+      </div>
     </div>
 
-    <div class="fecha-custom">
-      <label>📅 Otro día:</label>
-      <input type="date" id="fechaPicker">
-      <button class="limpiar" id="btnLimpiarFecha" style="display:none">✕</button>
+    <div class="meta-card b-meta-card" id="meta-card"></div>
+
+    <div class="bento-acciones">
+      <button type="button" class="bento-tile b-tile-chip" onclick="abrirForm('chip')">
+        <span class="b-tile-top"><span class="b-tile-ico">📶</span><span class="b-tile-plus">+</span></span>
+        <span class="b-tile-title">Registrar Chip</span>
+        <span class="b-tile-sub">Foto + IMSI</span>
+      </button>
+      <button type="button" class="bento-tile b-tile-tel" onclick="abrirForm('telefono')">
+        <span class="b-tile-top"><span class="b-tile-ico">📱</span><span class="b-tile-plus">+</span></span>
+        <span class="b-tile-title">Registrar Teléfono</span>
+        <span class="b-tile-sub">IMEI y equipo</span>
+      </button>
+      <button type="button" class="bento-tile b-tile-fotos" onclick="ir('fotos')">
+        <span class="b-tile-row"><span class="b-tile-title">Galería de fotos</span><span class="b-tile-mini-ico">🖼️</span></span>
+        <span class="b-tile-sub">Chips y equipos</span>
+      </button>
+      <button type="button" class="bento-tile b-tile-inv" onclick="ir('inventario')">
+        <span class="b-tile-row"><span class="b-tile-title">Inventario</span><span class="b-tile-mini-ico">📦</span></span>
+        <span class="b-tile-sub">Stock por tienda</span>
+      </button>
     </div>
 
-    <div class="filtro-info" id="filtroInfo"></div>
-
-    <div class="stats">
-      <div class="stat"><b id="st-total">0</b><span>Total</span></div>
+    <div class="stats b-stats">
+      <div class="stat"><b id="st-total">0</b><span>Total Registros</span></div>
       <div class="stat"><b id="st-chips">0</b><span>Chips</span></div>
       <div class="stat"><b id="st-tels">0</b><span>Equipos</span></div>
     </div>
 
-    <div class="buscador">
-      <span class="lupa">🔍</span>
-      <input id="buscar" type="search" placeholder="Buscar número, IMSI o IMEI…" oninput="renderLista()">
-    </div>
+    <div class="filtro-info" id="filtroInfo"></div>
 
     <div id="lista"></div>
   </section>
@@ -544,10 +627,13 @@ html[data-theme="dark"] .meta-card.completada{box-shadow:0 0 10px rgba(74,222,12
   <section id="vista-form" class="vista"></section>
   <section id="vista-detalle" class="vista"></section>
 
-  <section id="vista-fotos" class="vista">
-    <h2 class="titulo-vista">🖼️ Galería de fotos</h2>
-    <div id="grid-fotos"></div>
-  </section>
+ <section id="vista-fotos" class="vista">
+  <h2 class="titulo-vista" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+    🖼️ Galería de fotos
+    <button class="btn btn-rojo" style="font-size:13px; padding:10px 14px; width:auto; border-radius:12px; box-shadow:0 2px 6px rgba(218,41,28,.3);" onclick="borrarTodasLasFotos()">🗑️ Borrar todas</button>
+  </h2>
+  <div id="grid-fotos"></div>
+</section>
 
   <section id="vista-respaldo" class="vista">
     <h2 class="titulo-vista">💾 Respaldo y datos</h2>
@@ -1116,7 +1202,9 @@ function tomarFotoEquipo(){tomarFoto('Foto del Teléfono',d=>procesarDataUrlEqui
 function pintarFotos(){const cb=$('#fotoChipBox');if(cb){if(fotoChipTemp){cb.innerHTML=`<img src="${fotoChipTemp}">`;const b=$('#btnQuitarFotoChip');if(b)b.style.display='flex'}else{cb.innerHTML=`<div class="ph">📷<br>Sin foto</div>`;const b=$('#btnQuitarFotoChip');if(b)b.style.display='none'}}const eb=$('#fotoEquipoBox');if(eb){if(fotoEquipoTemp){eb.innerHTML=`<img src="${fotoEquipoTemp}">`;const b=$('#btnQuitarFotoEquipo');if(b)b.style.display='flex'}else{eb.innerHTML=`<div class="ph">📷<br>Sin foto</div>`;const b=$('#btnQuitarFotoEquipo');if(b)b.style.display='none'}}}
 function quitarFoto(t){if(t==='chip')fotoChipTemp=null;else fotoEquipoTemp=null;pintarFotos()}
 function guardarRegistro(){const num=soloDigitos($('#f-numero').value);const imsi=soloDigitos($('#f-imsi').value);const imei=formTipo==='telefono'?soloDigitos($('#f-imei').value):'';const nota=$('#f-nota').value.trim();if(num.length<7)return toast('⚠️ Número inválido');if(imsi.length<10)return toast('⚠️ IMSI incompleto');if(formTipo==='telefono'&&imei.length<10)return toast('⚠️ IMEI incompleto');const d=registros.find(r=>r.id!==editId&&((imsi&&r.imsi===imsi)||(imei&&r.imei&&r.imei===imei)));if(d){const c=(d.imsi===imsi)?'IMSI':'IMEI';if(!confirm(`Ya existe con ese ${c} (${d.numero}).\n\n¿Guardar?`))return}let msj='';if(editId){const r=registros.find(x=>x.id===editId);Object.assign(r,{numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoEquipo:formTipo==='telefono'?fotoEquipoTemp:undefined,editado:new Date().toISOString()});delete r.foto;msj='✅ Actualizado'}else{const n={id:uid(),tipo:formTipo,numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fecha:new Date().toISOString(),fechaLocal:fechaLocalHoy()};if(formTipo==='telefono')n.fotoEquipo=fotoEquipoTemp;registros.push(n);msj='✅ Guardado'}guardarLS();volverAlInicio(msj)}
-function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();let lista=registros.filter(r=>registroEnRango(r,rango));if(q)lista=lista.filter(r=>[r.numero,r.imsi,r.imei,r.nota].join(' ').toLowerCase().includes(q));lista.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));const lr=registros.filter(r=>registroEnRango(r,rango));const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+new Date(r.fecha).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});return`<div class="item" onclick="abrirDetalle('${r.id}')"><div class="thumb">${src?`<img src="${src}" loading="lazy">`:(r.tipo==='chip'?'📶':'📱')}</div><div class="info"><div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#c3c8cf;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items}
+function toggleClearSearch(){const b=document.getElementById('btnLimpiarBusqueda');const i=document.getElementById('buscar');if(b&&i)b.style.display=i.value.trim()?'grid':'none'}
+function limpiarBusqueda(){const i=document.getElementById('buscar');if(i){i.value='';renderLista();toggleClearSearch();i.focus()}}
+function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();let lista=registros.filter(r=>registroEnRango(r,rango));if(q)lista=lista.filter(r=>[r.numero,r.imsi,r.imei,r.nota].join(' ').toLowerCase().includes(q));lista.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));const lr=registros.filter(r=>registroEnRango(r,rango));const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+new Date(r.fecha).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});return`<div class="item b-item" onclick="abrirDetalle('${r.id}')"><div class="thumb">${src?`<img src="${src}" loading="lazy">`:(r.tipo==='chip'?'📶':'📱')}</div><div class="info"><div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items}
 function abrirDetalle(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);$('#vista-detalle').innerHTML=`
 <button class="btn-volver" onclick="ir('home')">← Volver</button>
 <h2 class="titulo-vista">${r.tipo==='chip'?'📶 Chip':'📱 Teléfono'}</h2>
@@ -1239,7 +1327,7 @@ if ('serviceWorker' in navigator) {
                     const grupos = {};
                     inventario.forEach(m => { const t = m.tienda || 'Sin tienda'; if (!grupos[t]) grupos[t] = []; grupos[t].push(m); });
                     let html = '';
-                    Object.keys(grupos).sort().forEach(tienda => {
+                    Object.keys(grupos).sort((a,b)=>a.localeCompare(b,'es')).forEach(tienda => {
                               html += `<div style="margin-bottom:12px"><div style="background:${colorDeTienda(tienda)};color:#fff;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;margin-bottom:6px">🏪 ${esc(tienda)}</div>`;
                               grupos[tienda].sort((a,b) => a.modelo.localeCompare(b.modelo)).forEach(m => {
                                           const cant = Number(m.cantidad) || 0;
@@ -1293,6 +1381,35 @@ if ('serviceWorker' in navigator) {
       };
   })();
 </script>
+  <script>
+// FUNCIÓN PARA BORRAR TODAS LAS FOTOS
+window.borrarTodasLasFotos = function() {
+  // Verificamos si realmente hay fotos antes de preguntar
+  const hayFotos = registros.some(r => r.fotoChip || r.fotoEquipo || r.foto);
+  if (!hayFotos) {
+    toast('⚠️ No hay fotos para borrar');
+    return;
+  }
+
+  if (!confirm('¿Estás seguro de que quieres borrar TODAS las fotos?\n\nLos datos de los teléfonos y chips (números, IMEI, etc.) se conservarán, pero las imágenes desaparecerán.')) return;
+  if (!confirm('¡Última advertencia! Esta acción no se puede deshacer. ¿Continuar?')) return;
+
+  let cont = 0;
+  // Recorremos todos los registros y borramos las fotos
+  registros.forEach(r => {
+    if (r.fotoChip) { r.fotoChip = null; cont++; }
+    if (r.fotoEquipo) { r.fotoEquipo = null; cont++; }
+    if (r.foto) { delete r.foto; cont++; } 
+  });
+
+  // Guardamos los cambios y actualizamos la pantalla
+  guardarLS();
+  renderFotos();
+  renderLista(); // Para que la lista de inicio también se actualice
+  
+  toast('🗑️ Todas las fotos han sido eliminadas', 3000);
+  if (navigator.vibrate) { try { navigator.vibrate([100, 50, 100]); } catch(e){} }
+};
 </script>
 </body>
 </html>
