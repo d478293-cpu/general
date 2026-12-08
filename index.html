@@ -563,7 +563,7 @@ html[data-theme="dark"] #selectorModeloModal > div > div:last-child button{backg
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.85;
+  opacity: 0.32;
   mix-blend-mode: luminosity;
   -webkit-mask-image: linear-gradient(135deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,1) 100%);
   mask-image: linear-gradient(135deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,1) 100%);
@@ -660,6 +660,48 @@ body.fondo-custom {
   outline-offset: 2px;
   transform: scale(1.06);
 }
+
+/* === BOTONES CON EFECTO CRISTAL (igual que el botón "Metas") === */
+.btn-volver{display:inline-flex;align-items:center;gap:6px;background:var(--glass-btn-bg,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),rgba(218,41,28,.92));border:1px solid rgba(255,255,255,.28);color:var(--btn-text,#fff);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;margin:0 0 12px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.15s}
+.btn-volver:active{transform:scale(.96)}
+
+/* Fondo de COLOR: los botones rojos toman ese color */
+body.bg-color .btn-rojo:not(:disabled),
+body.bg-color .btn-rojo-grad:not(:disabled),
+body.bg-color .btn-foto-chip:not(.btn-foto-imei){
+  background:linear-gradient(135deg,var(--btn-accent),var(--btn-accent2)) !important;
+  color:var(--btn-text,#fff) !important;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+body.bg-color .btn-rosa{background:var(--btn-soft) !important;color:var(--btn-accent2) !important}
+
+/* Fondo de FOTO: los botones rojos pasan a efecto transparente (como "Metas") */
+body.bg-foto .btn-rojo:not(:disabled),
+body.bg-foto .btn-rojo-grad:not(:disabled),
+body.bg-foto .btn-rosa,
+body.bg-foto .btn-foto-chip:not(.btn-foto-imei){
+  background:var(--glass-btn-bg) !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+/* 🎉 Anuncio de novedades */
+#novedadesModal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9100;display:none;align-items:center;justify-content:center;padding:16px}
+#novedadesModal.ver{display:flex}
+#novedadesModal .box{background:#fff;color:var(--txt);border-radius:20px;padding:22px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;animation:pop .2s ease-out}
+html[data-theme="dark"] #novedadesModal .box{background:var(--card)}
+#novedadesModal h3{margin:0 0 4px;font-size:20px;font-weight:900;text-align:center}
+#novedadesModal .sub{margin:0 0 16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.45}
+#novedadesModal .nov{display:flex;align-items:flex-start;gap:12px;padding:11px 12px;background:#f7f8fa;border-radius:14px;margin-bottom:9px;line-height:1.4}
+html[data-theme="dark"] #novedadesModal .nov{background:#0f1115}
+#novedadesModal .nov .em{font-size:22px;flex:0 0 auto}
+#novedadesModal .nov b{display:block;font-size:14px;margin-bottom:2px}
+#novedadesModal .nov small{font-size:12.5px;color:var(--muted)}
+#novedadesModal .pie{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 12px}
 </style>
 </head>
 <body>
@@ -767,9 +809,10 @@ body.fondo-custom {
   <section id="vista-detalle" class="vista"></section>
 
  <section id="vista-fotos" class="vista">
+  <button class="btn-volver" onclick="ir('home')">← Volver al inicio</button>
   <h2 class="titulo-vista" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
     🖼️ Galería de fotos
-    <button class="btn btn-rojo" style="font-size:13px; padding:10px 14px; width:auto; border-radius:12px; box-shadow:0 2px 6px rgba(218,41,28,.3);" onclick="borrarTodasLasFotos()">🗑️ Borrar todas</button>
+    <button class="btn btn-rojo" style="font-size:13px; padding:10px 14px; width:auto; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.25);" onclick="borrarTodasLasFotos()">🗑️ Borrar todas</button>
   </h2>
   <div id="grid-fotos"></div>
 </section>
@@ -814,6 +857,10 @@ body.fondo-custom {
     <button class="btn-cerrar" onclick="cerrarQR()">Cerrar</button>
   </div>
 </div>
+
+
+<!-- 🎉 Novedades (aparece solo tras una actualización, 1 día) -->
+<div id="novedadesModal"><div class="box" id="novedadesBox"></div></div>
 
 <!-- 👋 Bienvenida -->
 <div id="bienvenida">
@@ -945,6 +992,7 @@ function abrirMetaModal(){let modal=document.getElementById('metaModal');if(!mod
 const bgCfg=obtenerConfigFondo();const coloresPaleta=['#DA291C','#1e293b','#0f172a','#1d4ed8','#0369a1','#047857','#15803d','#6d28d9','#9333ea','#be185d','#b45309','#374151'];_bgTemp=null;
 modal.innerHTML=`
 <div class="box">
+<button type="button" class="btn-volver" onclick="volverDesdeMetas()">← Volver al inicio</button>
 <h3>🎯 Configurar metas</h3>
 <p class="sub">Metas separadas por <b>chips</b> y <b>teléfonos</b>. Pon 0 donde no quieras meta.</p>
 <div class="mgrupo">
@@ -1022,23 +1070,34 @@ function previsualizarImagenBg(input){
   };
   reader.readAsDataURL(file);
 }
+function oscurecerHex(hex,f){const c=String(hex||'').replace('#','').trim();if(c.length!==6)return'#8f170e';const h=i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-f)).toString(16).padStart(2,'0');return'#'+h(0)+h(2)+h(4)}
+function esColorClaro(hex){const c=String(hex||'').replace('#','').trim();if(c.length!==6)return false;const r=parseInt(c.slice(0,2),16),g=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16);return(0.299*r+0.587*g+0.114*b)>170}
+const VARS_BOTONES=['--btn-accent','--btn-accent2','--btn-soft','--btn-text','--glass-btn-bg'];
 function aplicarFondoGuardado(){
   const cfg=obtenerConfigFondo();
   const root=document.documentElement.style;
+  document.body.classList.remove('bg-color','bg-foto');
+  VARS_BOTONES.forEach(v=>root.removeProperty(v));
   if(cfg.tipo==='color'&&cfg.valor){
-    document.body.classList.add('fondo-custom');
+    document.body.classList.add('fondo-custom','bg-color');
     document.body.style.background=cfg.valor;
     root.setProperty('--header-solid',cfg.valor);
     root.setProperty('--accent-solid',cfg.valor);
     root.setProperty('--hero-bg',hexToRgba(cfg.valor,0.58));
     root.setProperty('--filtro-bg',hexToRgba(cfg.valor,0.42));
+    root.setProperty('--btn-accent',cfg.valor);
+    root.setProperty('--btn-accent2',oscurecerHex(cfg.valor,0.35));
+    root.setProperty('--btn-soft',hexToRgba(cfg.valor,0.14));
+    root.setProperty('--btn-text',esColorClaro(cfg.valor)?'#17191c':'#fff');
+    root.setProperty('--glass-btn-bg','linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),'+hexToRgba(cfg.valor,0.9));
   }else if(cfg.tipo==='imagen'&&cfg.valor){
-    document.body.classList.add('fondo-custom');
+    document.body.classList.add('fondo-custom','bg-foto');
     document.body.style.background=`url("${cfg.valor}") center/cover fixed no-repeat`;
     root.setProperty('--header-solid','#1e293b');
     root.setProperty('--accent-solid','#DA291C');
     root.setProperty('--hero-bg','rgba(15, 23, 42, 0.48)');
     root.setProperty('--filtro-bg','rgba(255, 255, 255, 0.22)');
+    root.setProperty('--glass-btn-bg','linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)),rgba(15,23,42,.62)');
   }else{
     document.body.classList.remove('fondo-custom');
     document.body.style.background='';
@@ -1074,6 +1133,7 @@ document.addEventListener('DOMContentLoaded',aplicarFondoGuardado);
 function diasRestantesMes(){const h=new Date();const u=new Date(h.getFullYear(),h.getMonth()+1,0).getDate();return Math.max(1,u-h.getDate()+1)}
 function actualizarSugerenciasMeta(){const eCh=document.getElementById('meta-mes-chips'),eTel=document.getElementById('meta-mes-tels'),eICh=document.getElementById('meta-ini-chips'),eITel=document.getElementById('meta-ini-tels'),sCh=document.getElementById('sug-chips'),sTel=document.getElementById('sug-tels');if(!eCh||!sCh)return;const mCh=parseInt(eCh.value)||0,mTel=parseInt(eTel.value)||0,iCh=parseInt(eICh.value)||0,iTel=parseInt(eITel.value)||0;const pre=mesActualPrefijo()+'-';const hCh=registros.filter(r=>{const f=r.fechaLocal||derivarFechaLocal(r.fecha);return f.startsWith(pre)&&r.tipo==='chip'}).length+iCh;const hTel=registros.filter(r=>{const f=r.fechaLocal||derivarFechaLocal(r.fecha);return f.startsWith(pre)&&r.tipo==='telefono'}).length+iTel;const fCh=Math.max(0,mCh-hCh),fTel=Math.max(0,mTel-hTel);const d=diasRestantesMes();const pCh=fCh===0?0:Math.ceil(fCh/d),pTel=fTel===0?0:Math.ceil(fTel/d);const tD=d===1?'1 día':d+' días';sCh.innerHTML=mCh<=0?'':(fCh===0?'✅ ¡Ya vas en la meta de chips este mes!':`Faltan <b>${fCh}</b> en <b>${tD}</b> → <b>${pCh}/día</b>`);sTel.innerHTML=mTel<=0?'':(fTel===0?'✅ ¡Ya vas en la meta de teléfonos este mes!':`Faltan <b>${fTel}</b> en <b>${tD}</b> → <b>${pTel}/día</b>`)}
 function cerrarMetaModal(){const m=document.getElementById('metaModal');if(m)m.classList.remove('ver')}
+function volverDesdeMetas(){_bgTemp=null;cerrarMetaModal();ir('home')}
 function guardarMetaModal(){const mCh=Math.max(0,parseInt(document.getElementById('meta-mes-chips').value)||0);const mTel=Math.max(0,parseInt(document.getElementById('meta-mes-tels').value)||0);const dCh=Math.max(0,parseInt(document.getElementById('meta-dia-chips').value)||0);const dTel=Math.max(0,parseInt(document.getElementById('meta-dia-tels').value)||0);const iCh=Math.max(0,parseInt(document.getElementById('meta-ini-chips').value)||0);const iTel=Math.max(0,parseInt(document.getElementById('meta-ini-tels').value)||0);metaConfig.mes.chips=mCh;metaConfig.mes.tels=mTel;metaConfig.dia.chips=dCh;metaConfig.dia.tels=dTel;if(iCh>0||iTel>0){metaConfig.inicial={mes:mesActualPrefijo(),chips:iCh,tels:iTel}}else{metaConfig.inicial={mes:null,chips:0,tels:0}}guardarMeta();cerrarMetaModal();_ultimoEstadoMeta={mesChips:-1,mesTels:-1,diaChips:-1,diaTels:-1};_metaInicializada=false;renderMeta();toast('✅ Metas guardadas')}
 function borrarMeta(){if(!confirm('¿Quitar todas las metas y el avance inicial?'))return;metaConfig={mes:{chips:0,tels:0},dia:{chips:0,tels:0},inicial:{mes:null,chips:0,tels:0}};guardarMeta();cerrarMetaModal();_ultimoEstadoMeta={mesChips:-1,mesTels:-1,diaChips:-1,diaTels:-1};_metaInicializada=false;renderMeta();toast('🗑️ Metas eliminadas')}
 
@@ -1440,7 +1500,7 @@ function toggleClearSearch(){const b=document.getElementById('btnLimpiarBusqueda
 function limpiarBusqueda(){const i=document.getElementById('buscar');if(i){i.value='';renderLista();toggleClearSearch();i.focus()}}
 function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();let lista=registros.filter(r=>registroEnRango(r,rango));if(q)lista=lista.filter(r=>[r.numero,r.imsi,r.imei,r.nota].join(' ').toLowerCase().includes(q));lista.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));const lr=registros.filter(r=>registroEnRango(r,rango));const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+new Date(r.fecha).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});return`<div class="item b-item" onclick="abrirDetalle('${r.id}')"><div class="thumb">${src?`<img src="${src}" loading="lazy">`:(r.tipo==='chip'?'📶':'📱')}</div><div class="info"><div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items}
 function abrirDetalle(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);$('#vista-detalle').innerHTML=`
-<button class="btn-volver" onclick="ir('home')">← Volver</button>
+<button class="btn-volver" onclick="ir('home')">← Volver al inicio</button>
 <h2 class="titulo-vista">${r.tipo==='chip'?'📶 Chip':'📱 Teléfono'}</h2>
 ${fe?`<div class="det-foto-label">📱 Foto del Teléfono</div><img class="det-foto" src="${fe}">`:''}
 ${fc?`<div class="det-foto-label">📶 Foto del Chip</div><img class="det-foto" src="${fc}">`:''}
@@ -1645,8 +1705,50 @@ window.borrarTodasLasFotos = function() {
   if (navigator.vibrate) { try { navigator.vibrate([100, 50, 100]); } catch(e){} }
 };
 </script>
+<script>
+/* 🎉 ANUNCIO DE NOVEDADES
+   Para mostrar uno nuevo en la próxima actualización: cambia "version" y la lista "items".
+   Se muestra durante 1 día desde la primera vez que se abre la app con esa versión; después ya no vuelve a salir. */
+const NOVEDADES = {
+  version: '2026-12-08-fondos-botones',
+  titulo: '🎉 ¡Novedades!',
+  items: [
+    ['🎨','Fondo de pantalla a tu gusto','Elige el color que quieras en ⚙️ Metas → Personalización de fondo.'],
+    ['🖼️','Pon tu propia foto de fondo','Sube una imagen desde tus archivos y se aplica a toda la app.'],
+    ['✨','Botones que combinan con tu fondo','Con color, los botones toman ese color. Con foto, tienen el efecto transparente de Metas.'],
+    ['⬅️','Volver al inicio en todas partes','Ahora también en Configurar metas y en la Galería de fotos.']
+  ]
+};
+const NOVEDADES_KEY = 'claro_novedades_v1';
+const NOVEDADES_MS = 24 * 60 * 60 * 1000;
+function verificarNovedades(){
+  try{
+    const b = document.getElementById('bienvenida');
+    if(b && b.classList.contains('ver')) return;
+    const ahora = Date.now();
+    let est = null;
+    try{ est = JSON.parse(localStorage.getItem(NOVEDADES_KEY) || 'null'); }catch(e){}
+    if(!est || est.version !== NOVEDADES.version){
+      est = { version: NOVEDADES.version, primera: ahora };
+      try{ localStorage.setItem(NOVEDADES_KEY, JSON.stringify(est)); }catch(e){}
+    }
+    if(ahora - est.primera > NOVEDADES_MS) return;
+    const box = document.getElementById('novedadesBox');
+    if(!box) return;
+    box.innerHTML = `<h3>${NOVEDADES.titulo}</h3>
+      <p class="sub">Esto es lo nuevo que se agregó a la app</p>
+      ${NOVEDADES.items.map(i=>`<div class="nov"><span class="em">${i[0]}</span><div><b>${i[1]}</b><small>${i[2]}</small></div></div>`).join('')}
+      <div class="pie">Este aviso se muestra solo por hoy.</div>
+      <button type="button" class="btn btn-rojo-grad btn-bloque" onclick="cerrarNovedades()">¡Entendido! 👍</button>`;
+    document.getElementById('novedadesModal').classList.add('ver');
+  }catch(e){}
+}
+function cerrarNovedades(){ const m = document.getElementById('novedadesModal'); if(m) m.classList.remove('ver'); }
+setTimeout(verificarNovedades, 900);
+</script>
 </body>
 </html>
+
 
 
 
