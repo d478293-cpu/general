@@ -211,7 +211,7 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .inv-edit{background:#eef0f3;color:#374151}
 .inv-mover{background:#fdeceb;color:var(--rojo)}
 .inv-del{background:#fdeceb;color:#b91c1c}
-.inv-total{color:#fff;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 4px 12px rgba(218,41,28,.35);background:linear-gradient(135deg,#DA291C,#6b0f08)}
+.inv-total{color:var(--auto-text,#fff);border-radius:14px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 4px 12px rgba(218,41,28,.35);background:var(--auto-fill,linear-gradient(135deg,#DA291C,#6b0f08))}
 .inv-total .t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.9}
 .inv-total .n{font-size:38px;font-weight:900;margin-top:4px;line-height:1}
 .inv-total .mini-stats{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-size:12px;flex-wrap:wrap;justify-content:center}
@@ -277,7 +277,7 @@ main{padding:14px;max-width:640px;margin:0 auto}
 #previewModal tbody td{padding:8px;border-bottom:1px solid var(--line);font-weight:700;font-size:13.5px}
 #previewModal tbody tr:last-child td{border-bottom:none}
 #previewModal tbody .cant{text-align:center;font-family:monospace;font-size:15px;font-weight:900;color:var(--rojo)}
-#previewModal .gran-total{margin-top:16px;padding:14px;background:linear-gradient(135deg,#DA291C,#6b0f08);color:#fff;border-radius:12px;text-align:center;font-weight:800}
+#previewModal .gran-total{margin-top:16px;padding:14px;background:var(--auto-fill,linear-gradient(135deg,#DA291C,#6b0f08));color:var(--auto-text,#fff);border-radius:12px;text-align:center;font-weight:800}
 #previewModal .gran-total .t{font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:.9}
 #previewModal .gran-total .n{font-size:30px;font-weight:900;margin-top:4px;font-family:monospace}
 #previewModal .acciones{display:flex;gap:10px;margin-top:16px}
@@ -689,19 +689,21 @@ body.bg-foto .btn-foto-chip:not(.btn-foto-imei){
   -webkit-backdrop-filter:blur(8px);
 }
 
-/* 🎉 Anuncio de novedades */
-#novedadesModal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9100;display:none;align-items:center;justify-content:center;padding:16px}
-#novedadesModal.ver{display:flex}
-#novedadesModal .box{background:#fff;color:var(--txt);border-radius:20px;padding:22px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;animation:pop .2s ease-out}
-html[data-theme="dark"] #novedadesModal .box{background:var(--card)}
-#novedadesModal h3{margin:0 0 4px;font-size:20px;font-weight:900;text-align:center}
-#novedadesModal .sub{margin:0 0 16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.45}
-#novedadesModal .nov{display:flex;align-items:flex-start;gap:12px;padding:11px 12px;background:#f7f8fa;border-radius:14px;margin-bottom:9px;line-height:1.4}
-html[data-theme="dark"] #novedadesModal .nov{background:#0f1115}
-#novedadesModal .nov .em{font-size:22px;flex:0 0 auto}
-#novedadesModal .nov b{display:block;font-size:14px;margin-bottom:2px}
-#novedadesModal .nov small{font-size:12.5px;color:var(--muted)}
-#novedadesModal .pie{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 12px}
+
+/* === INVENTARIO: total y tiendas se adaptan al fondo === */
+.inv-grupo-header .btn-color{color:inherit}
+body.bg-color .inv-total,body.bg-color .inv-grupo-header.auto{border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* === BOTONES + − EDITAR MOVER ELIMINAR: mismo efecto cristal que "Volver al inicio" === */
+.inv-menos,.inv-mas,.inv-edit,.inv-mover,.inv-del{
+  background:var(--glass-btn-bg,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),rgba(218,41,28,.92)) !important;
+  border:1px solid rgba(255,255,255,.28) !important;
+  color:var(--btn-text,#fff) !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.inv-edit:active,.inv-mover:active,.inv-del:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -859,8 +861,6 @@ html[data-theme="dark"] #novedadesModal .nov{background:#0f1115}
 </div>
 
 
-<!-- 🎉 Novedades (aparece solo tras una actualización, 1 día) -->
-<div id="novedadesModal"><div class="box" id="novedadesBox"></div></div>
 
 <!-- 👋 Bienvenida -->
 <div id="bienvenida">
@@ -919,7 +919,7 @@ let filtroTienda = 'todas';
 
 const TIENDAS_DEFAULT = [];
 const PALETA_COLORES = [
-  { nombre:'Rojo Claro', valor:'#DA291C' },{ nombre:'Amarillo', valor:'#eab308' },
+  { nombre:'Automático (sigue tu fondo)', valor:'#DA291C' },{ nombre:'Amarillo', valor:'#eab308' },
   { nombre:'Verde', valor:'#16a34a' },{ nombre:'Azul', valor:'#2563eb' },
   { nombre:'Morado', valor:'#7c3aed' },{ nombre:'Naranja', valor:'#f97316' },
   { nombre:'Rosa', valor:'#ec4899' },{ nombre:'Turquesa', valor:'#06b6d4' },
@@ -1072,7 +1072,7 @@ function previsualizarImagenBg(input){
 }
 function oscurecerHex(hex,f){const c=String(hex||'').replace('#','').trim();if(c.length!==6)return'#8f170e';const h=i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-f)).toString(16).padStart(2,'0');return'#'+h(0)+h(2)+h(4)}
 function esColorClaro(hex){const c=String(hex||'').replace('#','').trim();if(c.length!==6)return false;const r=parseInt(c.slice(0,2),16),g=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16);return(0.299*r+0.587*g+0.114*b)>170}
-const VARS_BOTONES=['--btn-accent','--btn-accent2','--btn-soft','--btn-text','--glass-btn-bg'];
+const VARS_BOTONES=['--btn-accent','--btn-accent2','--btn-soft','--btn-text','--glass-btn-bg','--auto-fill','--auto-solid','--auto-text'];
 function aplicarFondoGuardado(){
   const cfg=obtenerConfigFondo();
   const root=document.documentElement.style;
@@ -1090,6 +1090,9 @@ function aplicarFondoGuardado(){
     root.setProperty('--btn-soft',hexToRgba(cfg.valor,0.14));
     root.setProperty('--btn-text',esColorClaro(cfg.valor)?'#17191c':'#fff');
     root.setProperty('--glass-btn-bg','linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),'+hexToRgba(cfg.valor,0.9));
+    root.setProperty('--auto-fill','linear-gradient(135deg,'+cfg.valor+','+oscurecerHex(cfg.valor,0.35)+')');
+    root.setProperty('--auto-solid',cfg.valor);
+    root.setProperty('--auto-text',esColorClaro(cfg.valor)?'#17191c':'#fff');
   }else if(cfg.tipo==='imagen'&&cfg.valor){
     document.body.classList.add('fondo-custom','bg-foto');
     document.body.style.background=`url("${cfg.valor}") center/cover fixed no-repeat`;
@@ -1098,6 +1101,9 @@ function aplicarFondoGuardado(){
     root.setProperty('--hero-bg','rgba(15, 23, 42, 0.48)');
     root.setProperty('--filtro-bg','rgba(255, 255, 255, 0.22)');
     root.setProperty('--glass-btn-bg','linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)),rgba(15,23,42,.62)');
+    root.setProperty('--auto-fill','linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)),rgba(15,23,42,.62)');
+    root.setProperty('--auto-solid','#334155');
+    root.setProperty('--auto-text','#fff');
   }else{
     document.body.classList.remove('fondo-custom');
     document.body.style.background='';
@@ -1343,6 +1349,10 @@ const TIENDAS_LIMPIEZA_KEY='claro_tiendas_limpieza_v1';
 function limpiarTiendasAntiguas(){if(localStorage.getItem(TIENDAS_LIMPIEZA_KEY)==='1')return;localStorage.setItem(TIENDAS_LIMPIEZA_KEY,'1');const a=['Tecno','Kiosko Máx'];const b=tiendas.length;tiendas=tiendas.filter(t=>!(a.includes(t.nombre)&&!inventario.some(m=>m.tienda===t.nombre)));if(tiendas.length!==b)guardarTiendas()}
 function guardarTiendas(){try{localStorage.setItem(TIENDAS_STORE,JSON.stringify(tiendas))}catch(e){}}
 function colorDeTienda(n){const t=tiendas.find(x=>x.nombre===n);return t?t.color:'#DA291C'}
+function esTiendaAuto(c){return !c||c==='auto'||String(c).toLowerCase()==='#da291c'}
+function bgTienda(c){return esTiendaAuto(c)?'var(--auto-fill,#DA291C)':c}
+function solidoTienda(c){return esTiendaAuto(c)?'var(--auto-solid,#DA291C)':c}
+function txtTienda(c){return esTiendaAuto(c)?'var(--auto-text,#fff)':'#fff'}
 function nombreTiendas(){return tiendas.map(t=>t.nombre)}
 
 /* INVENTARIO */
@@ -1353,32 +1363,32 @@ function renderEstadoInventario(){const c=$('#inv-estado');if(!c)return;const t=
 function renderBotonesInv(){const a=$('#btnAgregarInv'),g=$('#btnGuardarInv'),d=$('#btnDesbloquearInv');if(inventarioBloqueado){if(a)a.style.display='none';if(g)g.style.display='none';if(d)d.style.display='flex'}else{if(a)a.style.display='flex';if(g)g.style.display='flex';if(d)d.style.display='none'}}
 function guardarInventarioBloqueado(){if(!inventario.length){toast('⚠️ No hay teléfonos para guardar');return}if(!confirm('¿Guardar el inventario?\n\nNo podrás agregar más teléfonos hasta que lo desbloquees.'))return;inventarioBloqueado=true;guardarEstadoBloqueo();renderEstadoInventario();renderBotonesInv();renderInventario();toast('✅ Inventario guardado y bloqueado',2400)}
 function desbloquearInventario(){if(!confirm('¿Desbloquear el inventario para editarlo otra vez?'))return;inventarioBloqueado=false;guardarEstadoBloqueo();renderEstadoInventario();renderBotonesInv();renderInventario();toast('🔓 Desbloqueado. Ya puedes editar.')}
-function renderTiendaFiltros(){const c=$('#tienda-filtros');if(!c)return;if(!tiendas.length){c.innerHTML='';return}const l=['todas'].concat(nombreTiendas());c.innerHTML=l.map(t=>{const a=filtroTienda===t;if(t==='todas'){const bg=a?'background:#DA291C;color:#fff;border-color:transparent':'';const pb=a?'#fff':'#DA291C';return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('todas')"><span class="punto" style="background:${pb}"></span>Todas</button>`}const color=colorDeTienda(t);const bg=a?`background:${color};color:#fff;border-color:transparent`:'';const pb=a?'#fff':color;return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('${esc(t)}')"><span class="punto" style="background:${pb}"></span>${esc(t)}</button>`}).join('')}
+function renderTiendaFiltros(){const c=$('#tienda-filtros');if(!c)return;if(!tiendas.length){c.innerHTML='';return}const l=['todas'].concat(nombreTiendas());c.innerHTML=l.map(t=>{const a=filtroTienda===t;if(t==='todas'){const bg=a?'background:var(--auto-fill,#DA291C);color:var(--auto-text,#fff);border-color:transparent':'';const pb=a?'var(--auto-text,#fff)':'var(--auto-solid,#DA291C)';return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('todas')"><span class="punto" style="background:${pb}"></span>Todas</button>`}const color=colorDeTienda(t);const bg=a?`background:${bgTienda(color)};color:${txtTienda(color)};border-color:transparent`:'';const pb=a?txtTienda(color):solidoTienda(color);return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('${esc(t)}')"><span class="punto" style="background:${pb}"></span>${esc(t)}</button>`}).join('')}
 function cambiarFiltroTienda(t){filtroTienda=t;renderTiendaFiltros();renderInventario()}
-function renderGestionTiendas(){const c=document.getElementById('tiendas-gestion-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div class="tienda-gestion-vacio">Aún no hay tiendas.<br>Toca <b>➕ Agregar tienda</b> para crear la primera.</div>`;return}c.innerHTML=tiendas.map((t,i)=>`<div class="tienda-gestion-item"><span class="punto" style="background:${t.color}"></span><span class="nombre">${esc(t.nombre)}</span><button class="mini" title="Cambiar color" onclick="abrirColorModalIdx(${i})">🎨</button><button class="mini del" title="Eliminar tienda" onclick="eliminarTiendaIdx(${i})">🗑️</button></div>`).join('')}
+function renderGestionTiendas(){const c=document.getElementById('tiendas-gestion-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div class="tienda-gestion-vacio">Aún no hay tiendas.<br>Toca <b>➕ Agregar tienda</b> para crear la primera.</div>`;return}c.innerHTML=tiendas.map((t,i)=>`<div class="tienda-gestion-item"><span class="punto" style="background:${solidoTienda(t.color)}"></span><span class="nombre">${esc(t.nombre)}</span><button class="mini" title="Cambiar color" onclick="abrirColorModalIdx(${i})">🎨</button><button class="mini del" title="Eliminar tienda" onclick="eliminarTiendaIdx(${i})">🗑️</button></div>`).join('')}
 function abrirColorModalIdx(i){const t=tiendas[i];if(t)abrirColorModal(t.nombre)}
 function eliminarTiendaIdx(i){const t=tiendas[i];if(t)eliminarTienda(t.nombre)}
 function eliminarTienda(n){const t=tiendas.find(x=>x.nombre===n);if(!t)return;const e=inventario.filter(m=>m.tienda===n);const te=e.reduce((s,m)=>s+(Number(m.cantidad)||0),0);if(e.length){if(!confirm(`"${n}" tiene ${e.length} modelo(s) con ${te} equipo(s) en stock.\n\nSi eliminas la tienda, también se eliminarán esos teléfonos del inventario.\n\n¿Continuar?`))return;inventario=inventario.filter(m=>m.tienda!==n);guardarInventario()}else{if(!confirm(`¿Eliminar la tienda "${n}"?`))return}tiendas=tiendas.filter(x=>x.nombre!==n);guardarTiendas();if(filtroTienda===n)filtroTienda='todas';renderInventario();toast('🗑️ Tienda eliminada')}
-function renderInventario(){const c=$('#inv-lista');if(!c)return;const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);$('#inv-total-num').textContent=t;const ms=$('#inv-mini-stats');if(ms){if(tiendas.length){ms.innerHTML=tiendas.map(t=>{const s=inventario.filter(m=>m.tienda===t.nombre).reduce((a,m)=>a+(Number(m.cantidad)||0),0);return`<div><span class="punto" style="background:${t.color}"></span><b>${s}</b>${esc(t.nombre)}</div>`}).join('')}else{ms.innerHTML=''}}renderTiendaFiltros();renderGestionTiendas();renderEstadoInventario();renderBotonesInv();let l=inventario.slice();if(filtroTienda!=='todas')l=l.filter(m=>m.tienda===filtroTienda);if(!l.length){const st=!tiendas.length;c.innerHTML=`<div class="vacio"><span class="em">📦</span>${st?'Aún no hay tiendas.<br>Crea una con <b>➕ Agregar tienda</b> y después agrega teléfonos.':(filtroTienda==='todas'?'No hay teléfonos en el inventario.<br>Toca <b>➕ Agregar teléfono</b>.':`No hay teléfonos en <b>${esc(filtroTienda)}</b>.`)}</div>`;return}const g={};l.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));const bl=inventarioBloqueado;c.innerHTML=o.map(t=>{const it=g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const sg=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const col=colorDeTienda(t);return`<div class="inv-grupo"><div class="inv-grupo-header" style="background:${col}"><div class="lado-izq"><span>🏪 ${esc(t)}</span><button class="btn-color" onclick="abrirColorModal('${esc(t)}')" title="Cambiar color">🎨</button></div><span class="n">${sg}</span></div>${it.map(m=>`<div class="inv-item ${bl?'bloqueado':''}" style="border-left:4px solid ${col}"><div style="display:flex;align-items:center;gap:10px"><div class="inv-nombre">${esc(m.modelo)}</div><div class="inv-controles"><button class="inv-btn inv-menos" onclick="cambiarStock('${m.id}',-1)" ${bl?'disabled':''}>−</button><input type="number" class="inv-cant" value="${Number(m.cantidad)||0}" min="0" onchange="setStockDirecto('${m.id}',this.value)" onfocus="this.select()" ${bl?'disabled':''}><button class="inv-btn inv-mas" onclick="cambiarStock('${m.id}',1)" ${bl?'disabled':''}>+</button></div></div><div class="inv-acciones"><button class="inv-edit" onclick="abrirInvModalEditar('${m.id}')" ${bl?'disabled':''}>✏️ Editar</button><button class="inv-mover" onclick="abrirInvModalMover('${m.id}')" ${bl?'disabled':''}>🏪 Mover</button><button class="inv-del" onclick="eliminarModeloInv('${m.id}')" ${bl?'disabled':''}>🗑️ Eliminar</button></div></div>`).join('')}</div>`}).join('')}
+function renderInventario(){const c=$('#inv-lista');if(!c)return;const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);$('#inv-total-num').textContent=t;const ms=$('#inv-mini-stats');if(ms){if(tiendas.length){ms.innerHTML=tiendas.map(t=>{const s=inventario.filter(m=>m.tienda===t.nombre).reduce((a,m)=>a+(Number(m.cantidad)||0),0);return`<div><span class="punto" style="background:${solidoTienda(t.color)}"></span><b>${s}</b>${esc(t.nombre)}</div>`}).join('')}else{ms.innerHTML=''}}renderTiendaFiltros();renderGestionTiendas();renderEstadoInventario();renderBotonesInv();let l=inventario.slice();if(filtroTienda!=='todas')l=l.filter(m=>m.tienda===filtroTienda);if(!l.length){const st=!tiendas.length;c.innerHTML=`<div class="vacio"><span class="em">📦</span>${st?'Aún no hay tiendas.<br>Crea una con <b>➕ Agregar tienda</b> y después agrega teléfonos.':(filtroTienda==='todas'?'No hay teléfonos en el inventario.<br>Toca <b>➕ Agregar teléfono</b>.':`No hay teléfonos en <b>${esc(filtroTienda)}</b>.`)}</div>`;return}const g={};l.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));const bl=inventarioBloqueado;c.innerHTML=o.map(t=>{const it=g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const sg=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const col=colorDeTienda(t);return`<div class="inv-grupo"><div class="inv-grupo-header${esTiendaAuto(col)?' auto':''}" style="background:${bgTienda(col)};color:${txtTienda(col)}"><div class="lado-izq"><span>🏪 ${esc(t)}</span><button class="btn-color" onclick="abrirColorModal('${esc(t)}')" title="Cambiar color">🎨</button></div><span class="n">${sg}</span></div>${it.map(m=>`<div class="inv-item ${bl?'bloqueado':''}" style="border-left:4px solid ${solidoTienda(col)}"><div style="display:flex;align-items:center;gap:10px"><div class="inv-nombre">${esc(m.modelo)}</div><div class="inv-controles"><button class="inv-btn inv-menos" onclick="cambiarStock('${m.id}',-1)" ${bl?'disabled':''}>−</button><input type="number" class="inv-cant" value="${Number(m.cantidad)||0}" min="0" onchange="setStockDirecto('${m.id}',this.value)" onfocus="this.select()" ${bl?'disabled':''}><button class="inv-btn inv-mas" onclick="cambiarStock('${m.id}',1)" ${bl?'disabled':''}>+</button></div></div><div class="inv-acciones"><button class="inv-edit" onclick="abrirInvModalEditar('${m.id}')" ${bl?'disabled':''}>✏️ Editar</button><button class="inv-mover" onclick="abrirInvModalMover('${m.id}')" ${bl?'disabled':''}>🏪 Mover</button><button class="inv-del" onclick="eliminarModeloInv('${m.id}')" ${bl?'disabled':''}>🗑️ Eliminar</button></div></div>`).join('')}</div>`}).join('')}
 function cambiarStock(id,d){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;m.cantidad=Math.max(0,(Number(m.cantidad)||0)+d);guardarInventario();renderInventario();if(navigator.vibrate){try{navigator.vibrate(15)}catch(e){}}}
 function setStockDirecto(id,v){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');renderInventario();return}const m=inventario.find(x=>x.id===id);if(!m)return;m.cantidad=Math.max(0,Math.floor(Number(v)||0));guardarInventario();renderInventario()}
 function eliminarModeloInv(id){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;if(!confirm(`¿Eliminar "${m.modelo}" de ${m.tienda}?`))return;inventario=inventario.filter(x=>x.id!==id);guardarInventario();renderInventario();toast('🗑️ Eliminado')}
 let _tiendaColorActual='';
-function abrirColorModal(n){_tiendaColorActual=n;const a=colorDeTienda(n);$('#colorModalBox').innerHTML=`<h3>🎨 Color de "${esc(n)}"</h3><p class="sub">Toca un color para asignarlo a esta tienda.</p><div class="paleta">${PALETA_COLORES.map(c=>`<button class="color-opt ${c.valor.toLowerCase()===a.toLowerCase()?'activo':''}" style="background:${c.valor}" onclick="setColorTienda('${c.valor}')" title="${esc(c.nombre)}"></button>`).join('')}</div><div class="btns"><button onclick="cerrarColorModal()">Cerrar</button></div>`;$('#colorModal').classList.add('ver')}
+function abrirColorModal(n){_tiendaColorActual=n;const a=colorDeTienda(n);$('#colorModalBox').innerHTML=`<h3>🎨 Color de "${esc(n)}"</h3><p class="sub">Toca un color para esta tienda. El primero cambia solo con el fondo que elijas.</p><div class="paleta">${PALETA_COLORES.map(c=>`<button class="color-opt ${c.valor.toLowerCase()===a.toLowerCase()?'activo':''}" style="background:${solidoTienda(c.valor)}" onclick="setColorTienda('${c.valor}')" title="${esc(c.nombre)}"></button>`).join('')}</div><div class="btns"><button onclick="cerrarColorModal()">Cerrar</button></div>`;$('#colorModal').classList.add('ver')}
 function setColorTienda(c){const t=tiendas.find(x=>x.nombre===_tiendaColorActual);if(!t)return;t.color=c;guardarTiendas();cerrarColorModal();renderInventario();toast('✅ Color actualizado')}
 function cerrarColorModal(){$('#colorModal').classList.remove('ver')}
 function abrirInvModalNuevo(){if(inventarioBloqueado){toast('🔒 Desbloquea primero el inventario');return}if(!tiendas.length){toast('⚠️ Agrega una tienda primero',2600);ir('inventario');return}abrirInvModal(null)}
 function abrirInvModalEditar(id){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;abrirInvModal(m)}
 function abrirInvModal(m){const e=!!m;const ma=m?m.modelo:'';const ta=m?m.tienda:(tiendas[0]?tiendas[0].nombre:'');const ca=m?(Number(m.cantidad)||0):0;$('#invModalBox').innerHTML=`<h3>${e?'✏️ Editar teléfono':'➕ Agregar teléfono'}</h3><div class="campo"><label>Modelo</label><input id="inv-f-modelo" type="text" placeholder="Ej: Redmi 15, Samsung A05..." value="${esc(ma)}" autocapitalize="words"></div><div class="campo"><label>Tienda</label><div class="tiendas-lista" id="inv-tiendas-lista"></div><button type="button" class="btn btn-gris" style="margin-top:10px;padding:12px;font-size:14px" onclick="agregarNuevaTienda()">➕ Agregar nueva tienda</button></div><div class="campo"><label>Cantidad</label><div style="display:flex;align-items:center;gap:8px"><button type="button" class="inv-btn inv-menos" onclick="invModalCant(-1)">−</button><input id="inv-f-cant" type="number" min="0" value="${ca}" style="flex:1;text-align:center;font-size:20px;font-weight:900;font-family:monospace;padding:14px;border:2px solid var(--line);border-radius:12px"><button type="button" class="inv-btn inv-mas" onclick="invModalCant(1)">+</button></div></div><div class="btns"><button class="cancelar" onclick="cerrarInvModal()">Cancelar</button><button class="guardar" onclick="guardarInvModal(${e?`'${m.id}'`:'null'})">${e?'💾 Guardar':'✅ Agregar'}</button></div>`;pintarTiendasModal(ta);$('#invModal').classList.add('ver');setTimeout(()=>{const i=$('#inv-f-modelo');if(i)i.focus()},100)}
 let _tiendaSeleccionada='';
-function pintarTiendasModal(s){_tiendaSeleccionada=s||(tiendas[0]?tiendas[0].nombre:'');const c=$('#inv-tiendas-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div style="font-size:13px;color:#9aa3ad;padding:6px 2px;line-height:1.5">No hay tiendas todavía. Toca <b>➕ Agregar nueva tienda</b> para crear una.</div>`;return}c.innerHTML=tiendas.map(t=>{const a=t.nombre===_tiendaSeleccionada;const bg=a?t.color:'#fff';const ct=a?'#fff':'#17191c';const b=a?'transparent':'#e6e8eb';return`<button type="button" class="tienda-chip" style="background:${bg};color:${ct};border-color:${b}" onclick="seleccionarTienda('${esc(t.nombre)}')"><span class="punto" style="background:${a?'#fff':t.color}"></span>${esc(t.nombre)}</button>`}).join('')}
+function pintarTiendasModal(s){_tiendaSeleccionada=s||(tiendas[0]?tiendas[0].nombre:'');const c=$('#inv-tiendas-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div style="font-size:13px;color:#9aa3ad;padding:6px 2px;line-height:1.5">No hay tiendas todavía. Toca <b>➕ Agregar nueva tienda</b> para crear una.</div>`;return}c.innerHTML=tiendas.map(t=>{const a=t.nombre===_tiendaSeleccionada;const bg=a?bgTienda(t.color):'#fff';const ct=a?txtTienda(t.color):'#17191c';const b=a?'transparent':'#e6e8eb';return`<button type="button" class="tienda-chip" style="background:${bg};color:${ct};border-color:${b}" onclick="seleccionarTienda('${esc(t.nombre)}')"><span class="punto" style="background:${a?txtTienda(t.color):solidoTienda(t.color)}"></span>${esc(t.nombre)}</button>`}).join('')}
 function seleccionarTienda(t){_tiendaSeleccionada=t;pintarTiendasModal(t)}
-function agregarNuevaTienda(){const n=prompt('Nombre de la nueva tienda:');if(n===null)return;const l=n.trim();if(!l){toast('⚠️ Nombre vacío');return}if(tiendas.some(t=>t.nombre.toLowerCase()===l.toLowerCase())){toast('⚠️ Ya existe esa tienda');const m=document.getElementById('invModal');if(m&&m.classList.contains('ver'))seleccionarTienda(l);return}const u=tiendas.map(t=>t.color.toLowerCase());const d=PALETA_COLORES.find(c=>!u.includes(c.valor.toLowerCase()));const cn=d?d.valor:PALETA_COLORES[0].valor;tiendas.push({nombre:l,color:cn});guardarTiendas();const m=document.getElementById('invModal');if(m&&m.classList.contains('ver'))pintarTiendasModal(l);renderInventario();toast('✅ Tienda agregada')}
+function agregarNuevaTienda(){const n=prompt('Nombre de la nueva tienda:');if(n===null)return;const l=n.trim();if(!l){toast('⚠️ Nombre vacío');return}if(tiendas.some(t=>t.nombre.toLowerCase()===l.toLowerCase())){toast('⚠️ Ya existe esa tienda');const m=document.getElementById('invModal');if(m&&m.classList.contains('ver'))seleccionarTienda(l);return}tiendas.push({nombre:l,color:'#DA291C'});guardarTiendas();const m=document.getElementById('invModal');if(m&&m.classList.contains('ver'))pintarTiendasModal(l);renderInventario();toast('✅ Tienda agregada')}
 function invModalCant(d){const i=$('#inv-f-cant');if(!i)return;i.value=Math.max(0,(Number(i.value)||0)+d)}
 function cerrarInvModal(){$('#invModal').classList.remove('ver')}
 function guardarInvModal(id){const mo=($('#inv-f-modelo').value||'').trim();const ca=Math.max(0,Math.floor(Number($('#inv-f-cant').value)||0));const ti=_tiendaSeleccionada||(tiendas[0]?tiendas[0].nombre:'');if(!mo){toast('⚠️ Escribe el modelo');$('#inv-f-modelo').focus();return}if(!ti){toast('⚠️ Selecciona la tienda');return}const d=inventario.find(m=>m.id!==id&&m.tienda.toLowerCase()===ti.toLowerCase()&&m.modelo.toLowerCase()===mo.toLowerCase());if(d){toast(`⚠️ "${mo}" ya existe en ${ti}`,3200);return}if(id){const m=inventario.find(x=>x.id===id);if(!m){cerrarInvModal();return}m.modelo=mo;m.tienda=ti;m.cantidad=ca;guardarInventario();toast('✅ Actualizado')}else{inventario.push({id:uid(),modelo:mo,tienda:ti,cantidad:ca});guardarInventario();toast('✅ Agregado')}cerrarInvModal();renderInventario()}
 function abrirInvModalMover(id){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;const o=tiendas.filter(t=>t.nombre!==m.tienda);if(!o.length){toast('⚠️ Solo tienes una tienda. Agrega otra primero.');return}const msg=`Mover "${m.modelo}" de ${m.tienda} a:\n\n`+o.map((t,i)=>`${i+1}. ${t.nombre}`).join('\n')+`\n\nEscribe el número:`;const r=prompt(msg);if(r===null)return;const idx=parseInt(r,10)-1;if(isNaN(idx)||idx<0||idx>=o.length){toast('⚠️ Opción inválida');return}const d=o[idx].nombre;const dup=inventario.find(x=>x.id!==m.id&&x.tienda===d&&x.modelo.toLowerCase()===m.modelo.toLowerCase());if(dup){if(!confirm(`"${m.modelo}" ya existe en ${d}. ¿Juntar las cantidades?`))return;dup.cantidad=(Number(dup.cantidad)||0)+(Number(m.cantidad)||0);inventario=inventario.filter(x=>x.id!==m.id)}else{m.tienda=d}guardarInventario();renderInventario();toast('✅ Movido a '+d)}
-function mostrarVistaPrevia(){const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const f=new Date().toLocaleString('es-MX',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});let c='';if(!inventario.length){c=`<tr><td colspan="2" style="text-align:center;color:#9aa3ad;padding:24px">Sin teléfonos registrados</td></tr>`}else{const g={};inventario.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));c=o.map(t=>{const it=g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const st=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const col=colorDeTienda(t);return`<div class="grupo"><div class="grupo-titulo" style="background:${col}"><span>🏪 ${esc(t)}</span><span>${st}</span></div><table><thead><tr><th>Modelo</th><th style="text-align:center;width:80px">Cant.</th></tr></thead><tbody>${it.map(m=>`<tr><td>${esc(m.modelo)}</td><td class="cant">${Number(m.cantidad)||0}</td></tr>`).join('')}</tbody></table></div>`}).join('')}const e=inventarioBloqueado?`<div style="background:#d1fae5;color:#065f46;padding:8px 12px;border-radius:10px;text-align:center;font-size:12px;font-weight:800;margin-bottom:12px">🔒 INVENTARIO GUARDADO</div>`:'';$('#previewBox').innerHTML=`<h3>📋 Inventario actual</h3><div class="fecha">Actualizado: ${esc(f)}</div>${e}${c}${inventario.length?`<div class="gran-total"><div class="t">Total general</div><div class="n">${t}</div></div>`:''}<div class="acciones"><button class="seg" onclick="cerrarPreview()">Cerrar</button><button class="prim" onclick="copiarInventarioTexto()">📋 Copiar</button></div>`;$('#previewModal').classList.add('ver')}
+function mostrarVistaPrevia(){const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const f=new Date().toLocaleString('es-MX',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});let c='';if(!inventario.length){c=`<tr><td colspan="2" style="text-align:center;color:#9aa3ad;padding:24px">Sin teléfonos registrados</td></tr>`}else{const g={};inventario.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));c=o.map(t=>{const it=g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const st=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const col=colorDeTienda(t);return`<div class="grupo"><div class="grupo-titulo" style="background:${bgTienda(col)};color:${txtTienda(col)}"><span>🏪 ${esc(t)}</span><span>${st}</span></div><table><thead><tr><th>Modelo</th><th style="text-align:center;width:80px">Cant.</th></tr></thead><tbody>${it.map(m=>`<tr><td>${esc(m.modelo)}</td><td class="cant">${Number(m.cantidad)||0}</td></tr>`).join('')}</tbody></table></div>`}).join('')}const e=inventarioBloqueado?`<div style="background:#d1fae5;color:#065f46;padding:8px 12px;border-radius:10px;text-align:center;font-size:12px;font-weight:800;margin-bottom:12px">🔒 INVENTARIO GUARDADO</div>`:'';$('#previewBox').innerHTML=`<h3>📋 Inventario actual</h3><div class="fecha">Actualizado: ${esc(f)}</div>${e}${c}${inventario.length?`<div class="gran-total"><div class="t">Total general</div><div class="n">${t}</div></div>`:''}<div class="acciones"><button class="seg" onclick="cerrarPreview()">Cerrar</button><button class="prim" onclick="copiarInventarioTexto()">📋 Copiar</button></div>`;$('#previewModal').classList.add('ver')}
 function cerrarPreview(){$('#previewModal').classList.remove('ver')}
 function copiarInventarioTexto(){if(!inventario.length){toast('Sin datos');return}const g={};inventario.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);let txt='📦 INVENTARIO\n\n';o.forEach(ti=>{const it=g[ti].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const st=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);txt+=`🏪 ${ti}\n`;it.forEach(m=>{txt+=`  ${m.modelo}: ${Number(m.cantidad)||0}\n`});txt+=`  Subtotal: ${st}\n\n`});txt+=`Total: ${t}`;copiar(txt)}
 function exportarInventarioCSV(){if(!inventario.length)return toast('Sin datos para exportar');const f=[['Tienda','Modelo','Cantidad']];inventario.slice().sort((a,b)=>{const t=(a.tienda||'').localeCompare(b.tienda||'','es');if(t!==0)return t;return a.modelo.localeCompare(b.modelo,'es')}).forEach(m=>{f.push([m.tienda||'',m.modelo,Number(m.cantidad)||0])});f.push([]);const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);f.push(['TOTAL','',t]);const csv=f.map(x=>x.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');descargar(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'inventario_claro.csv');toast('📊 Inventario exportado')}
@@ -1705,50 +1715,9 @@ window.borrarTodasLasFotos = function() {
   if (navigator.vibrate) { try { navigator.vibrate([100, 50, 100]); } catch(e){} }
 };
 </script>
-<script>
-/* 🎉 ANUNCIO DE NOVEDADES
-   Para mostrar uno nuevo en la próxima actualización: cambia "version" y la lista "items".
-   Se muestra durante 1 día desde la primera vez que se abre la app con esa versión; después ya no vuelve a salir. */
-const NOVEDADES = {
-  version: '2026-12-08-fondos-botones',
-  titulo: '🎉 ¡Novedades!',
-  items: [
-    ['🎨','Fondo de pantalla a tu gusto','Elige el color que quieras en ⚙️ Metas → Personalización de fondo.'],
-    ['🖼️','Pon tu propia foto de fondo','Sube una imagen desde tus archivos y se aplica a toda la app.'],
-    ['✨','Botones que combinan con tu fondo','Con color, los botones toman ese color. Con foto, tienen el efecto transparente de Metas.'],
-    ['⬅️','Volver al inicio en todas partes','Ahora también en Configurar metas y en la Galería de fotos.']
-  ]
-};
-const NOVEDADES_KEY = 'claro_novedades_v1';
-const NOVEDADES_MS = 24 * 60 * 60 * 1000;
-function verificarNovedades(){
-  try{
-    const b = document.getElementById('bienvenida');
-    if(b && b.classList.contains('ver')) return;
-    const ahora = Date.now();
-    let est = null;
-    try{ est = JSON.parse(localStorage.getItem(NOVEDADES_KEY) || 'null'); }catch(e){}
-    if(!est || est.version !== NOVEDADES.version){
-      est = { version: NOVEDADES.version, primera: ahora };
-      try{ localStorage.setItem(NOVEDADES_KEY, JSON.stringify(est)); }catch(e){}
-    }
-    if(ahora - est.primera > NOVEDADES_MS) return;
-    const box = document.getElementById('novedadesBox');
-    if(!box) return;
-    box.innerHTML = `<h3>${NOVEDADES.titulo}</h3>
-      <p class="sub">Esto es lo nuevo que se agregó a la app</p>
-      ${NOVEDADES.items.map(i=>`<div class="nov"><span class="em">${i[0]}</span><div><b>${i[1]}</b><small>${i[2]}</small></div></div>`).join('')}
-      <div class="pie">Este aviso se muestra solo por hoy.</div>
-      <button type="button" class="btn btn-rojo-grad btn-bloque" onclick="cerrarNovedades()">¡Entendido! 👍</button>`;
-    document.getElementById('novedadesModal').classList.add('ver');
-  }catch(e){}
-}
-function cerrarNovedades(){ const m = document.getElementById('novedadesModal'); if(m) m.classList.remove('ver'); }
-setTimeout(verificarNovedades, 900);
-</script>
+
 </body>
 </html>
-
 
 
 
