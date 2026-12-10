@@ -1,4 +1,4 @@
-const VERSION = 29;
+const VERSION = 20;
 
 const CACHE = 'claro-v' + VERSION;
 
