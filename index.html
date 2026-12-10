@@ -1541,9 +1541,12 @@ ${r.nota?`<div class="dato" style="display:block"><span class="k">Nota</span><di
 <button class="btn btn-rosa" onclick="abrirForm('${r.tipo}','${r.id}')">✏️ Editar</button>
 <button class="btn btn-gris" onclick="compartir('${r.id}')">📤 Compartir</button>
 </div>
+${(fe||fc||r.fotoFactura)?`<button class="btn btn-azul btn-bloque" style="margin-bottom:10px" onclick="descargarImagenes('${r.id}')">🖼️ Descargar imágenes</button>`:''}
 <button class="btn btn-gris btn-bloque" style="color:#b91c1c" onclick="eliminar('${r.id}')">🗑️ Eliminar</button>
 <div style="height:20px"></div>`;ir('detalle')}
 function compartir(id){const r=registros.find(x=>x.id===id);if(!r)return;const t=`*${r.tipo==='chip'?'CHIP':'TELÉFONO'} CLARO*\nNúmero: ${r.numero}\nIMSI: ${r.imsi||'—'}\n`+(r.imei?`IMEI: ${r.imei}\n`:'')+(r.nota?`Nota: ${r.nota}\n`:'')+`Fecha: ${fmt(r.fecha)}`;if(navigator.share)navigator.share({title:'Registro Claro',text:t}).catch(()=>{});else copiar(t.replace(/\*/g,''))}
+function dataUrlABlob(d){const p=d.split(',');const m=(p[0].match(/:(.*?);/)||[])[1]||'image/jpeg';const bin=atob(p[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m})}
+async function descargarImagenes(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);const imgs=[];if(fe)imgs.push({src:fe,n:'telefono'});if(fc)imgs.push({src:fc,n:'chip'});if(r.fotoFactura)imgs.push({src:r.fotoFactura,n:'factura'});if(!imgs.length){toast('⚠️ No hay imágenes');return}let files;try{files=imgs.map(i=>{const b=dataUrlABlob(i.src);const ext=(b.type.split('/')[1]||'jpg').replace('jpeg','jpg');return new File([b],`claro_${r.numero}_${i.n}.${ext}`,{type:b.type})})}catch(e){toast('⚠️ No se pudieron preparar las imágenes');return}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}files.forEach((f,i)=>setTimeout(()=>descargar(f,f.name),i*600));toast(`🖼️ Descargando ${files.length} ${files.length===1?'imagen':'imágenes'}…`,2800)}
 function eliminar(id){const r=registros.find(x=>x.id===id);if(!r)return;if(!confirm(`¿Eliminar ${r.numero}?`))return;registros=registros.filter(x=>x.id!==id);guardarLS();toast('🗑️ Eliminado');ir('home')}
 function renderFotos(){let fotos=[];registros.forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);if(c)fotos.push({src:c,id:r.id,label:'CHIP'});const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);if(e)fotos.push({src:e,id:r.id,label:'EQUIPO'});if(r.fotoFactura)fotos.push({src:r.fotoFactura,id:r.id,label:'FACTURA'})});fotos.sort((a,b)=>{const ra=registros.find(x=>x.id===a.id),rb=registros.find(x=>x.id===b.id);return new Date(rb.fecha)-new Date(ra.fecha)});const cont=$('#grid-fotos');if(!fotos.length){cont.innerHTML=`<div class="vacio"><span class="em">🖼️</span>Sin fotos.</div>`;return}cont.className='grid-fotos';cont.innerHTML=fotos.map(f=>`<div class="f" onclick="abrirDetalle('${f.id}')"><img src="${f.src}" loading="lazy"><span class="tag">${f.label}</span></div>`).join('')}
 function descargar(b,n){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
@@ -1734,6 +1737,9 @@ window.borrarTodasLasFotos = function() {
 
 </body>
 </html>
+
+
+
 
 
 
