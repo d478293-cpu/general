@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Registro de chips, equipos e inventario por tienda.">
 <meta name="theme-color" content="#DA291C" id="metaTema">
 <title>Registro Claro</title>
 <script data-goatcounter="https://mapacheoficial.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{--rojo:#DA291C;--rojo2:#a81c12;--bg:#f2f3f5;--card:#fff;--txt:#17191c;--muted:#6b7280;--line:#e6e8eb;--ok:#16a34a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -706,12 +707,18 @@ body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgb
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .inv-edit:active,.inv-mover:active,.inv-del:active{transform:scale(.96)}
+/* === Calidad: accesibilidad y movimiento === */
+html[data-theme="dark"]{color-scheme:dark}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.item:focus-visible{outline-offset:-3px}
+.btn,.filtro,.tienda-filtro,.inv-btn,.nav button{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-brand" onclick="ir('home')">
+  <div class="header-brand" role="button" tabindex="0" aria-label="Ir al inicio" onclick="ir('home')">
     <div class="logo">C</div>
     <div>
       <div class="h-t">Registro Claro</div>
@@ -721,7 +728,7 @@ body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgb
   <nav class="header-nav" aria-label="Navegación principal">
     <button data-v="respaldo" onclick="ir('respaldo')"><i>💾</i><span>Resp.</span></button>
   </nav>
-  <button id="btnTema" class="btn-tema" onclick="toggleTema()" title="Cambiar tema">🌙</button>
+  <button id="btnTema" class="btn-tema" onclick="toggleTema()" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
 </header>
 
 <main>
@@ -733,8 +740,8 @@ body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgb
       </div>
       <div class="buscador home-buscador">
         <span class="lupa">🔍</span>
-        <input id="buscar" type="search" placeholder="Buscar número, IMSI, IMEI o nota…" oninput="renderLista();toggleClearSearch()">
-        <button type="button" class="limpiar-busqueda" id="btnLimpiarBusqueda" onclick="limpiarBusqueda()" title="Limpiar búsqueda" style="display:none">✕</button>
+        <input id="buscar" type="search" aria-label="Buscar registros" placeholder="Buscar número, IMSI, IMEI o nota…" oninput="renderLista();toggleClearSearch()">
+        <button type="button" class="limpiar-busqueda" id="btnLimpiarBusqueda" onclick="limpiarBusqueda()" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" style="display:none">✕</button>
       </div>
       <div class="filtros home-filtros" id="filtros">
         <button class="filtro activo" data-f="hoy">HOY</button>
@@ -745,8 +752,8 @@ body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgb
       </div>
       <div class="fecha-custom home-fecha">
         <label>📅 Otro día:</label>
-        <input type="date" id="fechaPicker">
-        <button class="limpiar" id="btnLimpiarFecha" style="display:none">✕</button>
+        <input type="date" id="fechaPicker" aria-label="Elegir otro día">
+        <button class="limpiar" id="btnLimpiarFecha" aria-label="Quitar fecha" style="display:none">✕</button>
       </div>
     </div>
 
@@ -822,6 +829,7 @@ body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgb
 </section>
 
   <section id="vista-respaldo" class="vista">
+    <button class="btn-volver" onclick="ir('home')">← Volver al inicio</button>
     <h2 class="titulo-vista">💾 Respaldo y datos</h2>
     <div id="storage-info" class="storage-info"></div>
     <div class="card">
@@ -840,19 +848,19 @@ body.bg-foto .inv-total,body.bg-foto .inv-grupo-header.auto{border:1px solid rgb
 
 
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div id="overlay"><div class="box"><div class="spinner"></div><div id="overlayTxt">Analizando…</div><div class="sub" id="overlaySub"></div><div class="barra"><div id="overlayBarra"></div></div></div></div>
 
-<div id="selectorModal"><div class="box"><h3 id="selTitulo">Códigos encontrados</h3><p class="sub" id="selSub">Toca el que quieras usar.</p><div id="selLista"></div><button class="cerrar" onclick="cerrarSelector()">Cancelar</button></div></div>
+<div id="selectorModal" role="dialog" aria-modal="true" aria-label="Códigos encontrados"><div class="box"><h3 id="selTitulo">Códigos encontrados</h3><p class="sub" id="selSub">Toca el que quieras usar.</p><div id="selLista"></div><button class="cerrar" onclick="cerrarSelector()">Cancelar</button></div></div>
 
-<div id="invModal"><div class="box" id="invModalBox"></div></div>
-<div id="colorModal"><div class="box" id="colorModalBox"></div></div>
-<div id="previewModal"><div class="box" id="previewBox"></div></div>
+<div id="invModal" role="dialog" aria-modal="true" aria-label="Teléfono de inventario"><div class="box" id="invModalBox"></div></div>
+<div id="colorModal" role="dialog" aria-modal="true" aria-label="Color de tienda"><div class="box" id="colorModalBox"></div></div>
+<div id="previewModal" role="dialog" aria-modal="true" aria-label="Vista previa del inventario"><div class="box" id="previewBox"></div></div>
 <div id="avisoMesModal"></div>
 
 <!-- 📱 Pasar por QR -->
-<div id="qrModal">
+<div id="qrModal" role="dialog" aria-modal="true" aria-label="Pasar por QR">
   <div class="box">
     <h3>📱 Pasar por QR</h3>
     <p class="sub">En el otro celular toca <b>📷 Escanear QR</b> y apunta a este código.</p>
@@ -944,7 +952,7 @@ function fmtBytes(b){if(!b||b<=0)return'0 B';if(b<1024)return b+' B';if(b<104857
 const TEMA_KEY='claro_tema_v1';
 function aplicarTema(t){document.documentElement.setAttribute('data-theme',t);const b=document.getElementById('btnTema');if(b)b.textContent=(t==='dark')?'☀️':'🌙';const m=document.getElementById('metaTema');if(m)m.setAttribute('content',(t==='dark')?'#14171c':'#DA291C')}
 function toggleTema(){const a=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(TEMA_KEY,a)}catch(e){}aplicarTema(a);toast(a==='dark'?'🌙 Modo oscuro activado':'☀️ Modo claro activado',1500)}
-function cargarTema(){let t='light';try{const s=localStorage.getItem(TEMA_KEY);if(s==='dark'||s==='light')t=s}catch(e){}aplicarTema(t)}
+function cargarTema(){let t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';try{const s=localStorage.getItem(TEMA_KEY);if(s==='dark'||s==='light')t=s}catch(e){}aplicarTema(t)}
 
 /* META */
 const META_KEY='claro_meta_v2';
@@ -1067,9 +1075,7 @@ function previsualizarImagenBg(input){
   if(!file)return;
   const reader=new FileReader();
   reader.onload=ev=>{
-    _bgTemp={tipo:'imagen',valor:ev.target.result};
-    document.querySelectorAll('#paletaBg .color-chip').forEach(el=>el.classList.remove('activo'));
-    toast('🖼️ Imagen lista para aplicar');
+    const im=new Image();im.onerror=()=>toast('⚠️ No se pudo leer la imagen');im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);_bgTemp={tipo:'imagen',valor:c.toDataURL('image/jpeg',.72)};document.querySelectorAll('#paletaBg .color-chip').forEach(el=>el.classList.remove('activo'));toast('🖼️ Imagen lista para aplicar')};im.src=ev.target.result;
   };
   reader.readAsDataURL(file);
 }
@@ -1150,6 +1156,7 @@ function borrarMeta(){if(!confirm('¿Quitar todas las metas y el avance inicial?
 let filtroFecha='hoy',fechaCustom=null;
 const soloDigitos=s=>String(s||'').replace(/\D/g,'');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jq=t=>esc(JSON.stringify(String(t??'')));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fmt=iso=>{const d=new Date(iso);return d.toLocaleString('es-MX',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
 function pad(n){return String(n).padStart(2,'0')}
@@ -1322,7 +1329,7 @@ function importarQR(textoQR){
     tiendas = data.tiendas || [];
     inventarioBloqueado = !!data.inventarioBloqueado;
     if(data.metaConfig && typeof data.metaConfig === 'object'){
-      metaConfig = data.metaConfig;
+      const mc=data.metaConfig;metaConfig = {mes:{chips:parseInt(mc.mes?.chips)||0,tels:parseInt(mc.mes?.tels)||0},dia:{chips:parseInt(mc.dia?.chips)||0,tels:parseInt(mc.dia?.tels)||0},inicial:{mes:mc.inicial?.mes||null,chips:parseInt(mc.inicial?.chips)||0,tels:parseInt(mc.inicial?.tels)||0}};
       guardarMeta();
     }
 
@@ -1366,13 +1373,13 @@ function renderEstadoInventario(){const c=$('#inv-estado');if(!c)return;const t=
 function renderBotonesInv(){const a=$('#btnAgregarInv'),g=$('#btnGuardarInv'),d=$('#btnDesbloquearInv');if(inventarioBloqueado){if(a)a.style.display='none';if(g)g.style.display='none';if(d)d.style.display='flex'}else{if(a)a.style.display='flex';if(g)g.style.display='flex';if(d)d.style.display='none'}}
 function guardarInventarioBloqueado(){if(!inventario.length){toast('⚠️ No hay teléfonos para guardar');return}if(!confirm('¿Guardar el inventario?\n\nNo podrás agregar más teléfonos hasta que lo desbloquees.'))return;inventarioBloqueado=true;guardarEstadoBloqueo();renderEstadoInventario();renderBotonesInv();renderInventario();toast('✅ Inventario guardado y bloqueado',2400)}
 function desbloquearInventario(){if(!confirm('¿Desbloquear el inventario para editarlo otra vez?'))return;inventarioBloqueado=false;guardarEstadoBloqueo();renderEstadoInventario();renderBotonesInv();renderInventario();toast('🔓 Desbloqueado. Ya puedes editar.')}
-function renderTiendaFiltros(){const c=$('#tienda-filtros');if(!c)return;if(!tiendas.length){c.innerHTML='';return}const l=['todas'].concat(nombreTiendas());c.innerHTML=l.map(t=>{const a=filtroTienda===t;if(t==='todas'){const bg=a?'background:var(--auto-fill,#DA291C);color:var(--auto-text,#fff);border-color:transparent':'';const pb=a?'var(--auto-text,#fff)':'var(--auto-solid,#DA291C)';return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('todas')"><span class="punto" style="background:${pb}"></span>Todas</button>`}const color=colorDeTienda(t);const bg=a?`background:${bgTienda(color)};color:${txtTienda(color)};border-color:transparent`:'';const pb=a?txtTienda(color):solidoTienda(color);return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('${esc(t)}')"><span class="punto" style="background:${pb}"></span>${esc(t)}</button>`}).join('')}
+function renderTiendaFiltros(){const c=$('#tienda-filtros');if(!c)return;if(!tiendas.length){c.innerHTML='';return}const l=['todas'].concat(nombreTiendas());c.innerHTML=l.map(t=>{const a=filtroTienda===t;if(t==='todas'){const bg=a?'background:var(--auto-fill,#DA291C);color:var(--auto-text,#fff);border-color:transparent':'';const pb=a?'var(--auto-text,#fff)':'var(--auto-solid,#DA291C)';return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda('todas')"><span class="punto" style="background:${pb}"></span>Todas</button>`}const color=colorDeTienda(t);const bg=a?`background:${bgTienda(color)};color:${txtTienda(color)};border-color:transparent`:'';const pb=a?txtTienda(color):solidoTienda(color);return`<button class="tienda-filtro" style="${bg}" onclick="cambiarFiltroTienda(${jq(t)})"><span class="punto" style="background:${pb}"></span>${esc(t)}</button>`}).join('')}
 function cambiarFiltroTienda(t){filtroTienda=t;renderTiendaFiltros();renderInventario()}
 function renderGestionTiendas(){const c=document.getElementById('tiendas-gestion-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div class="tienda-gestion-vacio">Aún no hay tiendas.<br>Toca <b>➕ Agregar tienda</b> para crear la primera.</div>`;return}c.innerHTML=tiendas.map((t,i)=>`<div class="tienda-gestion-item"><span class="punto" style="background:${solidoTienda(t.color)}"></span><span class="nombre">${esc(t.nombre)}</span><button class="mini" title="Cambiar color" onclick="abrirColorModalIdx(${i})">🎨</button><button class="mini del" title="Eliminar tienda" onclick="eliminarTiendaIdx(${i})">🗑️</button></div>`).join('')}
 function abrirColorModalIdx(i){const t=tiendas[i];if(t)abrirColorModal(t.nombre)}
 function eliminarTiendaIdx(i){const t=tiendas[i];if(t)eliminarTienda(t.nombre)}
 function eliminarTienda(n){const t=tiendas.find(x=>x.nombre===n);if(!t)return;const e=inventario.filter(m=>m.tienda===n);const te=e.reduce((s,m)=>s+(Number(m.cantidad)||0),0);if(e.length){if(!confirm(`"${n}" tiene ${e.length} modelo(s) con ${te} equipo(s) en stock.\n\nSi eliminas la tienda, también se eliminarán esos teléfonos del inventario.\n\n¿Continuar?`))return;inventario=inventario.filter(m=>m.tienda!==n);guardarInventario()}else{if(!confirm(`¿Eliminar la tienda "${n}"?`))return}tiendas=tiendas.filter(x=>x.nombre!==n);guardarTiendas();if(filtroTienda===n)filtroTienda='todas';renderInventario();toast('🗑️ Tienda eliminada')}
-function renderInventario(){const c=$('#inv-lista');if(!c)return;const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);$('#inv-total-num').textContent=t;const ms=$('#inv-mini-stats');if(ms){if(tiendas.length){ms.innerHTML=tiendas.map(t=>{const s=inventario.filter(m=>m.tienda===t.nombre).reduce((a,m)=>a+(Number(m.cantidad)||0),0);return`<div><span class="punto" style="background:${solidoTienda(t.color)}"></span><b>${s}</b>${esc(t.nombre)}</div>`}).join('')}else{ms.innerHTML=''}}renderTiendaFiltros();renderGestionTiendas();renderEstadoInventario();renderBotonesInv();let l=inventario.slice();if(filtroTienda!=='todas')l=l.filter(m=>m.tienda===filtroTienda);if(!l.length){const st=!tiendas.length;c.innerHTML=`<div class="vacio"><span class="em">📦</span>${st?'Aún no hay tiendas.<br>Crea una con <b>➕ Agregar tienda</b> y después agrega teléfonos.':(filtroTienda==='todas'?'No hay teléfonos en el inventario.<br>Toca <b>➕ Agregar teléfono</b>.':`No hay teléfonos en <b>${esc(filtroTienda)}</b>.`)}</div>`;return}const g={};l.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));const bl=inventarioBloqueado;c.innerHTML=o.map(t=>{const it=g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const sg=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const col=colorDeTienda(t);return`<div class="inv-grupo"><div class="inv-grupo-header${esTiendaAuto(col)?' auto':''}" style="background:${bgTienda(col)};color:${txtTienda(col)}"><div class="lado-izq"><span>🏪 ${esc(t)}</span><button class="btn-color" onclick="abrirColorModal('${esc(t)}')" title="Cambiar color">🎨</button></div><span class="n">${sg}</span></div>${it.map(m=>`<div class="inv-item ${bl?'bloqueado':''}" style="border-left:4px solid ${solidoTienda(col)}"><div style="display:flex;align-items:center;gap:10px"><div class="inv-nombre">${esc(m.modelo)}</div><div class="inv-controles"><button class="inv-btn inv-menos" onclick="cambiarStock('${m.id}',-1)" ${bl?'disabled':''}>−</button><input type="number" class="inv-cant" value="${Number(m.cantidad)||0}" min="0" onchange="setStockDirecto('${m.id}',this.value)" onfocus="this.select()" ${bl?'disabled':''}><button class="inv-btn inv-mas" onclick="cambiarStock('${m.id}',1)" ${bl?'disabled':''}>+</button></div></div><div class="inv-acciones"><button class="inv-edit" onclick="abrirInvModalEditar('${m.id}')" ${bl?'disabled':''}>✏️ Editar</button><button class="inv-mover" onclick="abrirInvModalMover('${m.id}')" ${bl?'disabled':''}>🏪 Mover</button><button class="inv-del" onclick="eliminarModeloInv('${m.id}')" ${bl?'disabled':''}>🗑️ Eliminar</button></div></div>`).join('')}</div>`}).join('')}
+function renderInventario(){const c=$('#inv-lista');if(!c)return;const t=inventario.reduce((s,m)=>s+(Number(m.cantidad)||0),0);$('#inv-total-num').textContent=t;const ms=$('#inv-mini-stats');if(ms){if(tiendas.length){ms.innerHTML=tiendas.map(t=>{const s=inventario.filter(m=>m.tienda===t.nombre).reduce((a,m)=>a+(Number(m.cantidad)||0),0);return`<div><span class="punto" style="background:${solidoTienda(t.color)}"></span><b>${s}</b>${esc(t.nombre)}</div>`}).join('')}else{ms.innerHTML=''}}renderTiendaFiltros();renderGestionTiendas();renderEstadoInventario();renderBotonesInv();let l=inventario.slice();if(filtroTienda!=='todas')l=l.filter(m=>m.tienda===filtroTienda);if(!l.length){const st=!tiendas.length;c.innerHTML=`<div class="vacio"><span class="em">📦</span>${st?'Aún no hay tiendas.<br>Crea una con <b>➕ Agregar tienda</b> y después agrega teléfonos.':(filtroTienda==='todas'?'No hay teléfonos en el inventario.<br>Toca <b>➕ Agregar teléfono</b>.':`No hay teléfonos en <b>${esc(filtroTienda)}</b>.`)}</div>`;return}const g={};l.forEach(m=>{const t=m.tienda||'Sin tienda';if(!g[t])g[t]=[];g[t].push(m)});const o=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));const bl=inventarioBloqueado;c.innerHTML=o.map(t=>{const it=g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es'));const sg=it.reduce((s,m)=>s+(Number(m.cantidad)||0),0);const col=colorDeTienda(t);return`<div class="inv-grupo"><div class="inv-grupo-header${esTiendaAuto(col)?' auto':''}" style="background:${bgTienda(col)};color:${txtTienda(col)}"><div class="lado-izq"><span>🏪 ${esc(t)}</span><button class="btn-color" onclick="abrirColorModal(${jq(t)})" title="Cambiar color">🎨</button></div><span class="n">${sg}</span></div>${it.map(m=>`<div class="inv-item ${bl?'bloqueado':''}" style="border-left:4px solid ${solidoTienda(col)}"><div style="display:flex;align-items:center;gap:10px"><div class="inv-nombre">${esc(m.modelo)}</div><div class="inv-controles"><button class="inv-btn inv-menos" onclick="cambiarStock('${m.id}',-1)" ${bl?'disabled':''}>−</button><input type="number" class="inv-cant" aria-label="Cantidad en stock" value="${Number(m.cantidad)||0}" min="0" onchange="setStockDirecto('${m.id}',this.value)" onfocus="this.select()" ${bl?'disabled':''}><button class="inv-btn inv-mas" onclick="cambiarStock('${m.id}',1)" ${bl?'disabled':''}>+</button></div></div><div class="inv-acciones"><button class="inv-edit" onclick="abrirInvModalEditar('${m.id}')" ${bl?'disabled':''}>✏️ Editar</button><button class="inv-mover" onclick="abrirInvModalMover('${m.id}')" ${bl?'disabled':''}>🏪 Mover</button><button class="inv-del" onclick="eliminarModeloInv('${m.id}')" ${bl?'disabled':''}>🗑️ Eliminar</button></div></div>`).join('')}</div>`}).join('')}
 function cambiarStock(id,d){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;m.cantidad=Math.max(0,(Number(m.cantidad)||0)+d);guardarInventario();renderInventario();if(navigator.vibrate){try{navigator.vibrate(15)}catch(e){}}}
 function setStockDirecto(id,v){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');renderInventario();return}const m=inventario.find(x=>x.id===id);if(!m)return;m.cantidad=Math.max(0,Math.floor(Number(v)||0));guardarInventario();renderInventario()}
 function eliminarModeloInv(id){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;if(!confirm(`¿Eliminar "${m.modelo}" de ${m.tienda}?`))return;inventario=inventario.filter(x=>x.id!==id);guardarInventario();renderInventario();toast('🗑️ Eliminado')}
@@ -1384,7 +1391,7 @@ function abrirInvModalNuevo(){if(inventarioBloqueado){toast('🔒 Desbloquea pri
 function abrirInvModalEditar(id){if(inventarioBloqueado){toast('🔒 Inventario bloqueado');return}const m=inventario.find(x=>x.id===id);if(!m)return;abrirInvModal(m)}
 function abrirInvModal(m){const e=!!m;const ma=m?m.modelo:'';const ta=m?m.tienda:(tiendas[0]?tiendas[0].nombre:'');const ca=m?(Number(m.cantidad)||0):0;$('#invModalBox').innerHTML=`<h3>${e?'✏️ Editar teléfono':'➕ Agregar teléfono'}</h3><div class="campo"><label>Modelo</label><input id="inv-f-modelo" type="text" placeholder="Ej: Redmi 15, Samsung A05..." value="${esc(ma)}" autocapitalize="words"></div><div class="campo"><label>Tienda</label><div class="tiendas-lista" id="inv-tiendas-lista"></div><button type="button" class="btn btn-gris" style="margin-top:10px;padding:12px;font-size:14px" onclick="agregarNuevaTienda()">➕ Agregar nueva tienda</button></div><div class="campo"><label>Cantidad</label><div style="display:flex;align-items:center;gap:8px"><button type="button" class="inv-btn inv-menos" onclick="invModalCant(-1)">−</button><input id="inv-f-cant" type="number" min="0" value="${ca}" style="flex:1;text-align:center;font-size:20px;font-weight:900;font-family:monospace;padding:14px;border:2px solid var(--line);border-radius:12px"><button type="button" class="inv-btn inv-mas" onclick="invModalCant(1)">+</button></div></div><div class="btns"><button class="cancelar" onclick="cerrarInvModal()">Cancelar</button><button class="guardar" onclick="guardarInvModal(${e?`'${m.id}'`:'null'})">${e?'💾 Guardar':'✅ Agregar'}</button></div>`;pintarTiendasModal(ta);$('#invModal').classList.add('ver');setTimeout(()=>{const i=$('#inv-f-modelo');if(i)i.focus()},100)}
 let _tiendaSeleccionada='';
-function pintarTiendasModal(s){_tiendaSeleccionada=s||(tiendas[0]?tiendas[0].nombre:'');const c=$('#inv-tiendas-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div style="font-size:13px;color:#9aa3ad;padding:6px 2px;line-height:1.5">No hay tiendas todavía. Toca <b>➕ Agregar nueva tienda</b> para crear una.</div>`;return}c.innerHTML=tiendas.map(t=>{const a=t.nombre===_tiendaSeleccionada;const bg=a?bgTienda(t.color):'#fff';const ct=a?txtTienda(t.color):'#17191c';const b=a?'transparent':'#e6e8eb';return`<button type="button" class="tienda-chip" style="background:${bg};color:${ct};border-color:${b}" onclick="seleccionarTienda('${esc(t.nombre)}')"><span class="punto" style="background:${a?txtTienda(t.color):solidoTienda(t.color)}"></span>${esc(t.nombre)}</button>`}).join('')}
+function pintarTiendasModal(s){_tiendaSeleccionada=s||(tiendas[0]?tiendas[0].nombre:'');const c=$('#inv-tiendas-lista');if(!c)return;if(!tiendas.length){c.innerHTML=`<div style="font-size:13px;color:#9aa3ad;padding:6px 2px;line-height:1.5">No hay tiendas todavía. Toca <b>➕ Agregar nueva tienda</b> para crear una.</div>`;return}c.innerHTML=tiendas.map(t=>{const a=t.nombre===_tiendaSeleccionada;const bg=a?bgTienda(t.color):'#fff';const ct=a?txtTienda(t.color):'#17191c';const b=a?'transparent':'#e6e8eb';return`<button type="button" class="tienda-chip" style="background:${bg};color:${ct};border-color:${b}" onclick="seleccionarTienda(${jq(t.nombre)})"><span class="punto" style="background:${a?txtTienda(t.color):solidoTienda(t.color)}"></span>${esc(t.nombre)}</button>`}).join('')}
 function seleccionarTienda(t){_tiendaSeleccionada=t;pintarTiendasModal(t)}
 function agregarNuevaTienda(){const n=prompt('Nombre de la nueva tienda:');if(n===null)return;const l=n.trim();if(!l){toast('⚠️ Nombre vacío');return}if(tiendas.some(t=>t.nombre.toLowerCase()===l.toLowerCase())){toast('⚠️ Ya existe esa tienda');const m=document.getElementById('invModal');if(m&&m.classList.contains('ver'))seleccionarTienda(l);return}tiendas.push({nombre:l,color:'#DA291C'});guardarTiendas();const m=document.getElementById('invModal');if(m&&m.classList.contains('ver'))pintarTiendasModal(l);renderInventario();toast('✅ Tienda agregada')}
 function invModalCant(d){const i=$('#inv-f-cant');if(!i)return;i.value=Math.max(0,(Number(i.value)||0)+d)}
@@ -1523,7 +1530,7 @@ function quitarFoto(t){if(t==='chip')fotoChipTemp=null;else if(t==='factura')fot
 function guardarRegistro(){const num=soloDigitos($('#f-numero').value);const imsi=soloDigitos($('#f-imsi').value);const imei=formTipo==='telefono'?soloDigitos($('#f-imei').value):'';const nota=$('#f-nota').value.trim();if(num.length<7)return toast('⚠️ Número inválido');if(imsi.length<10)return toast('⚠️ IMSI incompleto');if(formTipo==='telefono'&&imei.length<10)return toast('⚠️ IMEI incompleto');const d=registros.find(r=>r.id!==editId&&((imsi&&r.imsi===imsi)||(imei&&r.imei&&r.imei===imei)));if(d){const c=(d.imsi===imsi)?'IMSI':'IMEI';if(!confirm(`Ya existe con ese ${c} (${d.numero}).\n\n¿Guardar?`))return}let msj='';if(editId){const r=registros.find(x=>x.id===editId);Object.assign(r,{numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoEquipo:formTipo==='telefono'?fotoEquipoTemp:undefined,fotoFactura:fotoFacturaTemp,editado:new Date().toISOString()});delete r.foto;msj='✅ Actualizado'}else{const n={id:uid(),tipo:formTipo,numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoFactura:fotoFacturaTemp,fecha:new Date().toISOString(),fechaLocal:fechaLocalHoy()};if(formTipo==='telefono')n.fotoEquipo=fotoEquipoTemp;registros.push(n);msj='✅ Guardado'}guardarLS();volverAlInicio(msj)}
 function toggleClearSearch(){const b=document.getElementById('btnLimpiarBusqueda');const i=document.getElementById('buscar');if(b&&i)b.style.display=i.value.trim()?'grid':'none'}
 function limpiarBusqueda(){const i=document.getElementById('buscar');if(i){i.value='';renderLista();toggleClearSearch();i.focus()}}
-function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();let lista=registros.filter(r=>registroEnRango(r,rango));if(q)lista=lista.filter(r=>[r.numero,r.imsi,r.imei,r.nota].join(' ').toLowerCase().includes(q));lista.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));const lr=registros.filter(r=>registroEnRango(r,rango));const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+new Date(r.fecha).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});return`<div class="item b-item" onclick="abrirDetalle('${r.id}')"><div class="thumb">${src?`<img src="${src}" loading="lazy">`:(r.tipo==='chip'?'📶':'📱')}</div><div class="info"><div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items}
+function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();let lista=registros.filter(r=>registroEnRango(r,rango));if(q)lista=lista.filter(r=>[r.numero,r.imsi,r.imei,r.nota].join(' ').toLowerCase().includes(q));lista.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));const lr=registros.filter(r=>registroEnRango(r,rango));const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+new Date(r.fecha).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});return`<div class="item b-item" role="button" tabindex="0" onclick="abrirDetalle('${r.id}')"><div class="thumb">${src?`<img src="${src}" loading="lazy">`:(r.tipo==='chip'?'📶':'📱')}</div><div class="info"><div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items}
 function abrirDetalle(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);$('#vista-detalle').innerHTML=`
 <button class="btn-volver" onclick="ir('home')">← Volver al inicio</button>
 <h2 class="titulo-vista">${r.tipo==='chip'?'📶 Chip':'📱 Teléfono'}</h2>
@@ -1531,9 +1538,9 @@ ${fe?`<div class="det-foto-label">📱 Foto del Teléfono</div><img class="det-f
 ${fc?`<div class="det-foto-label">📶 Foto del Chip</div><img class="det-foto" src="${fc}">`:''}
 ${r.fotoFactura?`<div class="det-foto-label">🧾 Factura</div><img class="det-foto" src="${r.fotoFactura}">`:''}
 <div class="card">
-<div class="dato"><span class="k">Número</span><span class="v">${esc(r.numero)}<button class="mini" onclick="event.stopPropagation();copiar('${esc(r.numero)}')">Copiar</button></span></div>
-<div class="dato"><span class="k">IMSI</span><span class="v">${esc(r.imsi||'—')}${r.imsi?`<button class="mini" onclick="event.stopPropagation();copiar('${esc(r.imsi)}')">Copiar</button>`:''}</span></div>
-${r.imei?`<div class="dato"><span class="k">IMEI</span><span class="v">${esc(r.imei)}<button class="mini" onclick="event.stopPropagation();copiar('${esc(r.imei)}')">Copiar</button></span></div>`:''}
+<div class="dato"><span class="k">Número</span><span class="v">${esc(r.numero)}<button class="mini" onclick="event.stopPropagation();copiar(${jq(r.numero)})">Copiar</button></span></div>
+<div class="dato"><span class="k">IMSI</span><span class="v">${esc(r.imsi||'—')}${r.imsi?`<button class="mini" onclick="event.stopPropagation();copiar(${jq(r.imsi)})">Copiar</button>`:''}</span></div>
+${r.imei?`<div class="dato"><span class="k">IMEI</span><span class="v">${esc(r.imei)}<button class="mini" onclick="event.stopPropagation();copiar(${jq(r.imei)})">Copiar</button></span></div>`:''}
 <div class="dato"><span class="k">Fecha</span><span class="v" style="font-size:13px;font-weight:600">${fmt(r.fecha)}</span></div>
 ${r.nota?`<div class="dato" style="display:block"><span class="k">Nota</span><div style="margin-top:6px;font-size:14px;line-height:1.5">${esc(r.nota)}</div></div>`:''}
 </div>
@@ -1548,13 +1555,14 @@ function compartir(id){const r=registros.find(x=>x.id===id);if(!r)return;const t
 function dataUrlABlob(d){const p=d.split(',');const m=(p[0].match(/:(.*?);/)||[])[1]||'image/jpeg';const bin=atob(p[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m})}
 async function descargarImagenes(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);const imgs=[];if(fe)imgs.push({src:fe,n:'telefono'});if(fc)imgs.push({src:fc,n:'chip'});if(r.fotoFactura)imgs.push({src:r.fotoFactura,n:'factura'});if(!imgs.length){toast('⚠️ No hay imágenes');return}let files;try{files=imgs.map(i=>{const b=dataUrlABlob(i.src);const ext=(b.type.split('/')[1]||'jpg').replace('jpeg','jpg');return new File([b],`claro_${r.numero}_${i.n}.${ext}`,{type:b.type})})}catch(e){toast('⚠️ No se pudieron preparar las imágenes');return}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}files.forEach((f,i)=>setTimeout(()=>descargar(f,f.name),i*600));toast(`🖼️ Descargando ${files.length} ${files.length===1?'imagen':'imágenes'}…`,2800)}
 function eliminar(id){const r=registros.find(x=>x.id===id);if(!r)return;if(!confirm(`¿Eliminar ${r.numero}?`))return;registros=registros.filter(x=>x.id!==id);guardarLS();toast('🗑️ Eliminado');ir('home')}
-function renderFotos(){let fotos=[];registros.forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);if(c)fotos.push({src:c,id:r.id,label:'CHIP'});const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);if(e)fotos.push({src:e,id:r.id,label:'EQUIPO'});if(r.fotoFactura)fotos.push({src:r.fotoFactura,id:r.id,label:'FACTURA'})});fotos.sort((a,b)=>{const ra=registros.find(x=>x.id===a.id),rb=registros.find(x=>x.id===b.id);return new Date(rb.fecha)-new Date(ra.fecha)});const cont=$('#grid-fotos');if(!fotos.length){cont.innerHTML=`<div class="vacio"><span class="em">🖼️</span>Sin fotos.</div>`;return}cont.className='grid-fotos';cont.innerHTML=fotos.map(f=>`<div class="f" onclick="abrirDetalle('${f.id}')"><img src="${f.src}" loading="lazy"><span class="tag">${f.label}</span></div>`).join('')}
+function renderFotos(){let fotos=[];registros.forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);if(c)fotos.push({src:c,id:r.id,label:'CHIP'});const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);if(e)fotos.push({src:e,id:r.id,label:'EQUIPO'});if(r.fotoFactura)fotos.push({src:r.fotoFactura,id:r.id,label:'FACTURA'})});fotos.sort((a,b)=>{const ra=registros.find(x=>x.id===a.id),rb=registros.find(x=>x.id===b.id);return new Date(rb.fecha)-new Date(ra.fecha)});const cont=$('#grid-fotos');if(!fotos.length){cont.className='';cont.innerHTML=`<div class="vacio"><span class="em">🖼️</span>Sin fotos.</div>`;return}cont.className='grid-fotos';cont.innerHTML=fotos.map(f=>`<div class="f" onclick="abrirDetalle('${f.id}')"><img src="${f.src}" loading="lazy"><span class="tag">${f.label}</span></div>`).join('')}
 function descargar(b,n){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-function exportarCSV(){if(!registros.length)return toast('Sin registros');const f=[['Tipo','Numero','IMSI','IMEI','Nota','Fecha','Dia','Foto chip','Foto equipo']];registros.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);f.push([r.tipo==='chip'?'Chip':'Telefono',r.numero,r.imsi||'',r.imei||'',r.nota||'',fmt(r.fecha),r.fechaLocal||derivarFechaLocal(r.fecha),c?'Si':'No',e?'Si':'No'])});const csv=f.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');descargar(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'registros_claro.csv');toast('📊 CSV exportado')}
+function exportarCSV(){if(!registros.length)return toast('Sin registros');const f=[['Tipo','Numero','IMSI','IMEI','Nota','Fecha','Dia','Foto chip','Foto equipo','Factura']];registros.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);f.push([r.tipo==='chip'?'Chip':'Telefono',r.numero,r.imsi||'',r.imei||'',r.nota||'',fmt(r.fecha),r.fechaLocal||derivarFechaLocal(r.fecha),c?'Si':'No',e?'Si':'No',r.fotoFactura?'Si':'No'])});const csv=f.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');descargar(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'registros_claro.csv');toast('📊 CSV exportado')}
 function exportarJSON(){const data={app:'Registro Claro',version:23,exportado:new Date().toISOString(),registros, inventario,tiendas,inventarioBloqueado,metaConfig};descargar(new Blob([JSON.stringify(data)],{type:'application/json'}),'respaldo_claro.json');toast('📦 Respaldo creado')}
-$('#inpImport').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=ev=>{try{const data=JSON.parse(ev.target.result);const nuevos=Array.isArray(data)?data:(data.registros||[]);const inv=data.inventario||[];const tien=data.tiendas||[];const bloq=data.inventarioBloqueado;const meta=data.metaConfig;if(!nuevos.length&&!inv.length)return toast('Sin datos');
+$('#inpImport').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=ev=>{try{const data=JSON.parse(ev.target.result);const nuevos=(Array.isArray(data)?data:(data.registros||[])).filter(x=>x&&typeof x==='object'&&x.id&&(x.tipo==='chip'||x.tipo==='telefono'));const inv=data.inventario||[];const tien=data.tiendas||[];const bloq=data.inventarioBloqueado;const meta=data.metaConfig;if(!nuevos.length&&!inv.length)return toast('Sin datos');
 
-const reemplazar = confirm(`📥 Respaldo detectado\n\n• ${nuevos.length} registros\n• ${inv.length} equipos\n• ${tien.length} tiendas\n\n✅ ACEPTAR = REEMPLAZAR todo\n❌ CANCELAR = AGREGAR solo nuevos`);
+const reemplazar = confirm(`📥 Respaldo detectado\n\n• ${nuevos.length} registros\n• ${inv.length} equipos\n• ${tien.length} tiendas\n\nACEPTAR = REEMPLAZAR todo lo actual\nCANCELAR = ver otra opción`);
+if(!reemplazar && !confirm('¿Agregar solo los registros que aún no tienes?\n\nCANCELAR = no importar nada')) return;
 
 if(reemplazar){
   registros = nuevos.map(x => {
@@ -1590,7 +1598,7 @@ if(reemplazar){
 }
 
 // Modo AGREGAR (comportamiento anterior)
-const ex=new Set(registros.map(x=>x.id));let ag=0;nuevos.forEach(x=>{if(x&&x.id&&!ex.has(x.id)){if(x.tipo==='chip'&&x.foto&&!x.fotoChip)x.fotoChip=x.foto;if(x.tipo==='telefono'&&x.foto&&!x.fotoEquipo)x.fotoEquipo=x.foto;if(!x.fechaLocal)x.fechaLocal=derivarFechaLocal(x.fecha);registros.push(x);ag++}});if(inv.length){const exInv=new Set(inventario.map(x=>x.id));inv.forEach(x=>{if(x&&x.id&&!exInv.has(x.id))inventario.push(x)});guardarInventario()}if(tien.length){if(typeof tien[0]==='string')tiendas=tien.map((n,i)=>({nombre:n,color:PALETA_COLORES[i%PALETA_COLORES.length].valor}));else tiendas=tien;guardarTiendas()}if(typeof bloq==='boolean'){inventarioBloqueado=bloq;guardarEstadoBloqueo()}if(meta&&typeof meta==='object'){if(typeof meta.mes==='number'||typeof meta.dia==='number'){metaConfig.mes={chips:parseInt(meta.mes)||0,tels:0};metaConfig.dia={chips:parseInt(meta.dia)||0,tels:0};metaConfig.inicial={mes:null,chips:0,tels:0}}else{metaConfig.mes={chips:parseInt(meta.mes?.chips)||0,tels:parseInt(meta.mes?.tels)||0};metaConfig.dia={chips:parseInt(meta.dia?.chips)||0,tels:parseInt(meta.dia?.tels)||0};metaConfig.inicial={mes:meta.inicial?.mes||null,chips:parseInt(meta.inicial?.chips)||0,tels:parseInt(meta.inicial?.tels)||0}}guardarMeta()}guardarLS();toast(`📥 ${ag} registros agregados`);renderLista();renderFotos();renderInventario();renderMeta();if(typeof actualizarStorageInfo==='function')actualizarStorageInfo()}catch(err){toast('⚠️ Archivo inválido')}};r.readAsText(file);e.target.value=''};
+const ex=new Set(registros.map(x=>x.id));let ag=0;nuevos.forEach(x=>{if(x&&x.id&&!ex.has(x.id)){if(x.tipo==='chip'&&x.foto&&!x.fotoChip)x.fotoChip=x.foto;if(x.tipo==='telefono'&&x.foto&&!x.fotoEquipo)x.fotoEquipo=x.foto;if(!x.fechaLocal)x.fechaLocal=derivarFechaLocal(x.fecha);registros.push(x);ag++}});if(inv.length){const exInv=new Set(inventario.map(x=>x.id));inv.forEach(x=>{if(x&&x.id&&!exInv.has(x.id))inventario.push(x)});guardarInventario()}if(tien.length){tien.forEach((t,i)=>{const o=typeof t==='string'?{nombre:t,color:PALETA_COLORES[i%PALETA_COLORES.length].valor}:t;if(o&&o.nombre&&!tiendas.some(x=>x.nombre===o.nombre))tiendas.push(o)});guardarTiendas()}if(typeof bloq==='boolean'){inventarioBloqueado=bloq;guardarEstadoBloqueo()}if(meta&&typeof meta==='object'){if(typeof meta.mes==='number'||typeof meta.dia==='number'){metaConfig.mes={chips:parseInt(meta.mes)||0,tels:0};metaConfig.dia={chips:parseInt(meta.dia)||0,tels:0};metaConfig.inicial={mes:null,chips:0,tels:0}}else{metaConfig.mes={chips:parseInt(meta.mes?.chips)||0,tels:parseInt(meta.mes?.tels)||0};metaConfig.dia={chips:parseInt(meta.dia?.chips)||0,tels:parseInt(meta.dia?.tels)||0};metaConfig.inicial={mes:meta.inicial?.mes||null,chips:parseInt(meta.inicial?.chips)||0,tels:parseInt(meta.inicial?.tels)||0}}guardarMeta()}guardarLS();toast(`📥 ${ag} registros agregados`);renderLista();renderFotos();renderInventario();renderMeta();if(typeof actualizarStorageInfo==='function')actualizarStorageInfo()}catch(err){toast('⚠️ Archivo inválido')}};r.readAsText(file);e.target.value=''};
 async function borrarTodo(){if(!confirm('¿Borrar TODOS los registros, fotos e inventario?\n\nRespalda antes.'))return;if(!confirm('Confirma de nuevo.'))return;registros=[];inventario=[];inventarioBloqueado=false;try{await idbClear()}catch(e){}localStorage.removeItem(STORE);localStorage.removeItem(INV_STORE);localStorage.removeItem(INV_BLOQ_STORE);toast('🗑️ Todo borrado');renderLista();renderFotos();renderInventario();renderMeta();if(typeof actualizarStorageInfo==='function')actualizarStorageInfo()}
 let _diaActualGuardado=fechaLocalHoy();
 setInterval(()=>{const h=fechaLocalHoy();if(h!==_diaActualGuardado){_diaActualGuardado=h;if(filtroFecha==='hoy')renderLista();renderMeta();toast('📅 Nuevo día',2500)}},60000);
@@ -1603,9 +1611,9 @@ cargar().then(()=>{renderLista();renderMeta();renderInventario();setTimeout(()=>
 </script>
 
 <script>
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('./sw.js').then(reg => {
-    setInterval(() => reg.update(), 30000);
+    setInterval(() => reg.update(), 300000);
     reg.addEventListener('updatefound', () => {
       const nuevo = reg.installing;
       if (!nuevo) return;
@@ -1618,7 +1626,7 @@ if ('serviceWorker' in navigator) {
         }
       });
     });
-  });
+  }).catch(() => {});
 }
 </script>
 <script>
@@ -1668,8 +1676,9 @@ if ('serviceWorker' in navigator) {
             m.cantidad = Math.max(0, (Number(m.cantidad) || 0) - 1);
             guardarInventario(); renderInventario(); 
             toast(`✅ ${m.modelo} actualizado (${m.cantidad} restantes)`, 2500);
+            const cb = _modeloSelCallback;
             window.cerrarSelectorModelo();
-            if (_modeloSelCallback) { const cb = _modeloSelCallback; _modeloSelCallback = null; cb(); }
+            if (cb) cb();
       };
 
       window.cerrarSelectorModelo = function() { document.getElementById('selectorModeloModal').style.display = 'none'; _modeloSelCallback = null; };
@@ -1686,8 +1695,9 @@ if ('serviceWorker' in navigator) {
       const origGuardarRegistro = window.guardarRegistro;
       window.guardarRegistro = function() {
             const esNuevoTelefono = formTipo === 'telefono' && !editId;
+            const antes = registros.length;
             origGuardarRegistro();
-            if (esNuevoTelefono && inventario.length > 0) {
+            if (esNuevoTelefono && registros.length > antes && inventario.length > 0) {
                     setTimeout(() => window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?', 'Selecciona el modelo que salió del inventario.', null), 400);
             }
       };
@@ -1708,7 +1718,7 @@ if ('serviceWorker' in navigator) {
 // FUNCIÓN PARA BORRAR TODAS LAS FOTOS
 window.borrarTodasLasFotos = function() {
   // Verificamos si realmente hay fotos antes de preguntar
-  const hayFotos = registros.some(r => r.fotoChip || r.fotoEquipo || r.foto);
+  const hayFotos = registros.some(r => r.fotoChip || r.fotoEquipo || r.fotoFactura || r.foto);
   if (!hayFotos) {
     toast('⚠️ No hay fotos para borrar');
     return;
@@ -1722,6 +1732,7 @@ window.borrarTodasLasFotos = function() {
   registros.forEach(r => {
     if (r.fotoChip) { r.fotoChip = null; cont++; }
     if (r.fotoEquipo) { r.fotoEquipo = null; cont++; }
+    if (r.fotoFactura) { r.fotoFactura = null; cont++; }
     if (r.foto) { delete r.foto; cont++; } 
   });
 
@@ -1735,6 +1746,14 @@ window.borrarTodasLasFotos = function() {
 };
 </script>
 
+<script>
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    const c={'cropModal':cerrarCrop,'camModal':cerrarCamara,'selectorModeloModal':()=>window.cerrarSelectorModelo(),'qrModal':cerrarQR,'colorModal':cerrarColorModal,'invModal':cerrarInvModal,'previewModal':cerrarPreview,'metaModal':cerrarMetaModal,'selectorModal':cerrarSelector,'avisoMesModal':cerrarAvisoMes};
+    for(const id in c){const m=document.getElementById(id);if(m&&(id==='cropModal'||id==='camModal'||m.classList.contains('ver')||m.style.display==='flex')){c[id]();break}}
+  }else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click()}
+});
+</script>
 </body>
 </html>
 
