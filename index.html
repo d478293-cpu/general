@@ -732,6 +732,36 @@ body.bg-foto{background:transparent!important}
 /* Fondo con foto: capa propia (antes la imagen vivía dentro de una variable CSS en :root, que se re-evaluaba en todos los elementos) */
 #capaFondoFoto{display:none;position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;transform:translateZ(0);pointer-events:none}
 body.bg-foto #capaFondoFoto{display:block}
+
+/* ===== Venta de teléfonos: modelo vendido ===== */
+.item .t0{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800;font-size:15px;line-height:1.25;margin-bottom:3px}
+.item .t0n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill-donado{background:#fef3c7;color:#92400e;flex:0 0 auto}
+html[data-theme="dark"] .pill-donado{background:#3a2f0a;color:#fcd34d}
+.det-modelo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rojo);border-radius:14px;padding:12px 14px;margin:-6px 0 14px}
+.det-modelo .dm-o{font-size:13px;font-weight:700;color:var(--muted);flex:1;min-width:150px}
+.det-modelo .dm-btn{border:none;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--rojo);color:#fff}
+.det-modelo.sin{border-left-color:#f59e0b}
+#selectorModeloModal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+#selectorModeloModal.ver{display:flex}
+#selectorModeloModal [hidden]{display:none!important}
+#selectorModeloModal .box{background:var(--card);color:var(--txt);border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:92vh;overflow-y:auto;animation:pop .2s ease-out}
+#selectorModeloModal h3{margin:0 0 6px;font-size:18px}
+#selectorModeloModal .sub{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.45}
+#selectorModeloModal input[type=search],#selectorModeloModal input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--card);color:var(--txt);margin-bottom:10px}
+#selectorModeloModal input:focus{outline:none;border-color:var(--rojo)}
+.selmod-tienda{padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;margin:10px 0 6px}
+.selmod-op{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--card);color:var(--txt);cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;text-align:left}
+.selmod-op:active{transform:scale(.98);border-color:var(--rojo)}
+.selmod-op:disabled{opacity:.4;cursor:not-allowed}
+.selmod-op b{font-family:monospace;font-size:16px;font-weight:900;color:var(--rojo)}
+.selmod-op:disabled b{color:var(--muted)}
+.selmod-op small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.selmod-donado{border-style:dashed;border-color:#f59e0b;margin-top:12px}
+.selmod-omitir{width:100%;margin-top:6px;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;background:#eef0f3;color:#374151}
+html[data-theme="dark"] .selmod-omitir{background:#262b33;color:#e8eaee}
+button:focus-visible,[role="button"]:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.vista.activa,#selectorModeloModal .box{animation:none!important}.toast{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1186,6 +1216,10 @@ const soloDigitos=s=>String(s||'').replace(/\D/g,'');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jq=t=>esc(JSON.stringify(String(t??'')));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const tituloVenta=r=>!r||r.tipo!=='telefono'||!r.modeloVendido?'':`<div class="t0"><span class="t0n">📱 ${esc(r.modeloVendido)}</span>${r.origenVenta==='donado'?'<span class="pill pill-donado">DONADO</span>':''}</div>`;
+const heroModeloHTML=r=>{if(!r||r.tipo!=='telefono')return'';const b=`onclick="cambiarModeloVenta(${jq(r.id)})"`;
+if(!r.modeloVendido)return`<div class="det-modelo sin"><div class="dm-o">Aún no indicas qué modelo se vendió.</div><button type="button" class="dm-btn" ${b}>📱 Asignar modelo</button></div>`;
+return`<div class="det-modelo"><div class="dm-o">${r.origenVenta==='donado'?'🎁 Donado / de otra tienda':'📦 Salió del inventario'+(r.tiendaVenta?' · '+esc(r.tiendaVenta):'')}</div><button type="button" class="dm-btn" ${b}>Cambiar modelo</button></div>`};
 const _fFechaHora=new Intl.DateTimeFormat('es-MX',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),_fHora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit'}),_fDiaMes=new Intl.DateTimeFormat('es-MX',{day:'2-digit',month:'short'});
 const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'':_fFechaHora.format(d)};
 const horaCorta=iso=>{const d=new Date(iso);return isNaN(d)?'':_fHora.format(d)};
@@ -1236,7 +1270,8 @@ function abrirQRExportar(){
     exportado:new Date().toISOString(),
     registros: registros.map(r => ({
       id:r.id, tipo:r.tipo, numero:r.numero, imsi:r.imsi||'', imei:r.imei||'',
-      nota:r.nota||'', fecha:r.fecha, fechaLocal:r.fechaLocal
+      nota:r.nota||'', fecha:r.fecha, fechaLocal:r.fechaLocal,
+      ...(r.modeloVendido?{modeloVendido:r.modeloVendido,origenVenta:r.origenVenta,tiendaVenta:r.tiendaVenta}:{})
     })),
     inventario: inventario.map(m => ({
       id:m.id, modelo:m.modelo, tienda:m.tienda, cantidad:m.cantidad
@@ -1741,10 +1776,11 @@ function quitarFoto(t){if(t==='chip')fotoChipTemp=null;else if(t==='factura')fot
 function guardarRegistro(){const num=soloDigitos($('#f-numero').value);const imsi=soloDigitos($('#f-imsi').value);const imei=formTipo==='telefono'?soloDigitos($('#f-imei').value):'';const nota=$('#f-nota').value.trim();if(num.length<7)return toast('⚠️ Número inválido');if(imsi.length<10)return toast('⚠️ IMSI incompleto');if(formTipo==='telefono'&&imei.length<10)return toast('⚠️ IMEI incompleto');const d=registros.find(r=>r.id!==editId&&((imsi&&r.imsi===imsi)||(imei&&r.imei&&r.imei===imei)));if(d){const c=(d.imsi===imsi)?'IMSI':'IMEI';if(!confirm(`Ya existe con ese ${c} (${d.numero}).\n\n¿Guardar?`))return}let msj='';if(editId){const r=registros.find(x=>x.id===editId);Object.assign(r,{numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoEquipo:formTipo==='telefono'?fotoEquipoTemp:undefined,fotoFactura:fotoFacturaTemp,editado:new Date().toISOString()});delete r.foto;msj='✅ Actualizado'}else{const n={id:uid(),tipo:formTipo,numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoFactura:fotoFacturaTemp,fecha:new Date().toISOString(),fechaLocal:fechaLocalHoy()};if(formTipo==='telefono')n.fotoEquipo=fotoEquipoTemp;registros.push(n);msj='✅ Guardado'}guardarLS();volverAlInicio(msj)}
 function toggleClearSearch(){const b=document.getElementById('btnLimpiarBusqueda');const i=document.getElementById('buscar');if(b&&i)b.style.display=i.value.trim()?'grid':'none'}
 function limpiarBusqueda(){const i=document.getElementById('buscar');if(i){i.value='';renderLista();toggleClearSearch();i.focus()}}
-function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();const lr=registros.filter(r=>registroEnRango(r,rango));let lista=q?lr.filter(r=>[r.numero,r.imsi,r.imei,r.nota].join(' ').toLowerCase().includes(q)):lr.slice();lista=lista.map(r=>[Date.parse(r.fecha)||0,r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.slice(0,_limiteLista).map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+horaCorta(r.fecha);return`<div class="item b-item" role="button" tabindex="0" onclick="abrirDetalle(${jq(r.id)})"><div class="thumb" data-tid="${esc(r.id)}">${(src&&miniaturaHTML(r,src))||(r.tipo==='chip'?'📶':'📱')}</div><div class="info"><div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items+(lista.length>_limiteLista?`<button type="button" class="btn btn-gris btn-bloque" onclick="_limiteLista+=60;renderLista()">Ver más (${lista.length-_limiteLista} restantes)</button>`:'')}
-function abrirDetalle(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);$('#vista-detalle').innerHTML=`
+function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();const lr=registros.filter(r=>registroEnRango(r,rango));let lista=q?lr.filter(r=>[r.numero,r.imsi,r.imei,r.nota,r.modeloVendido].join(' ').toLowerCase().includes(q)):lr.slice();lista=lista.map(r=>[Date.parse(r.fecha)||0,r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.slice(0,_limiteLista).map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+horaCorta(r.fecha);return`<div class="item b-item" role="button" tabindex="0" onclick="abrirDetalle(${jq(r.id)})"><div class="thumb" data-tid="${esc(r.id)}">${(src&&miniaturaHTML(r,src))||(r.tipo==='chip'?'📶':'📱')}</div><div class="info">${tituloVenta(r)}<div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items+(lista.length>_limiteLista?`<button type="button" class="btn btn-gris btn-bloque" onclick="_limiteLista+=60;renderLista()">Ver más (${lista.length-_limiteLista} restantes)</button>`:'')}
+function abrirDetalle(id){const r=registros.find(x=>x.id===id);if(!r)return;window._detId=id;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);$('#vista-detalle').innerHTML=`
 <button class="btn-volver" onclick="ir('home')">← Volver al inicio</button>
-<h2 class="titulo-vista">${r.tipo==='chip'?'📶 Chip':'📱 Teléfono'}</h2>
+<h2 class="titulo-vista">${r.tipo==='chip'?'📶 Chip':'📱 '+esc(r.modeloVendido||'Teléfono')}</h2>
+${heroModeloHTML(r)}
 ${fe?`<div class="det-foto-label">📱 Foto del Teléfono</div><img class="det-foto" src="${fe}">`:''}
 ${fc?`<div class="det-foto-label">📶 Foto del Chip</div><img class="det-foto" src="${fc}">`:''}
 ${r.fotoFactura?`<div class="det-foto-label">🧾 Factura</div><img class="det-foto" src="${r.fotoFactura}">`:''}
@@ -1762,13 +1798,13 @@ ${r.nota?`<div class="dato" style="display:block"><span class="k">Nota</span><di
 ${(fe||fc||r.fotoFactura)?`<button class="btn btn-azul btn-bloque" style="margin-bottom:10px" onclick="descargarImagenes(${jq(r.id)})">🖼️ Descargar imágenes</button>`:''}
 <button class="btn btn-gris btn-bloque" style="color:#b91c1c" onclick="eliminar(${jq(r.id)})">🗑️ Eliminar</button>
 <div style="height:20px"></div>`;ir('detalle')}
-function compartir(id){const r=registros.find(x=>x.id===id);if(!r)return;const t=`*${r.tipo==='chip'?'CHIP':'TELÉFONO'} CLARO*\nNúmero: ${r.numero}\nIMSI: ${r.imsi||'—'}\n`+(r.imei?`IMEI: ${r.imei}\n`:'')+(r.nota?`Nota: ${r.nota}\n`:'')+`Fecha: ${fmt(r.fecha)}`;if(navigator.share)navigator.share({title:'Registro Claro',text:t}).catch(()=>{});else copiar(t.replace(/\*/g,''))}
+function compartir(id){const r=registros.find(x=>x.id===id);if(!r)return;const t=`*${r.tipo==='chip'?'CHIP':'TELÉFONO'} CLARO*\nNúmero: ${r.numero}\nIMSI: ${r.imsi||'—'}\n`+(r.modeloVendido?`Modelo: ${r.modeloVendido}${r.origenVenta==='donado'?' (donado)':''}\n`:'')+(r.imei?`IMEI: ${r.imei}\n`:'')+(r.nota?`Nota: ${r.nota}\n`:'')+`Fecha: ${fmt(r.fecha)}`;if(navigator.share)navigator.share({title:'Registro Claro',text:t}).catch(()=>{});else copiar(t.replace(/\*/g,''))}
 function dataUrlABlob(d){const p=d.split(',');const m=(p[0].match(/:(.*?);/)||[])[1]||'image/jpeg';const bin=atob(p[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m})}
 async function descargarImagenes(id){const r=registros.find(x=>x.id===id);if(!r)return;const fc=r.fotoChip||(r.tipo==='chip'?r.foto:null);const fe=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);const imgs=[];if(fe)imgs.push({src:fe,n:'telefono'});if(fc)imgs.push({src:fc,n:'chip'});if(r.fotoFactura)imgs.push({src:r.fotoFactura,n:'factura'});if(!imgs.length){toast('⚠️ No hay imágenes');return}let files;try{files=imgs.map(i=>{const b=dataUrlABlob(i.src);const ext=(b.type.split('/')[1]||'jpg').replace('jpeg','jpg');return new File([b],`claro_${r.numero}_${i.n}.${ext}`,{type:b.type})})}catch(e){toast('⚠️ No se pudieron preparar las imágenes');return}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}files.forEach((f,i)=>setTimeout(()=>descargar(f,f.name),i*600));toast(`🖼️ Descargando ${files.length} ${files.length===1?'imagen':'imágenes'}…`,2800)}
-function eliminar(id){const r=registros.find(x=>x.id===id);if(!r)return;if(!confirm(`¿Eliminar ${r.numero}?`))return;registros=registros.filter(x=>x.id!==id);guardarLS();toast('🗑️ Eliminado');ir('home')}
+function eliminar(id){const r=registros.find(x=>x.id===id);if(!r)return;if(!confirm(`¿Eliminar ${r.numero}?`))return;if(r.origenVenta==='inventario'&&r.invId){const m=inventario.find(x=>x.id===r.invId);if(m&&confirm(`¿Devolver 1 ${m.modelo} al inventario de ${m.tienda}?`)){m.cantidad=(Number(m.cantidad)||0)+1;guardarInventario()}}registros=registros.filter(x=>x.id!==id);guardarLS();toast('🗑️ Eliminado');ir('home')}
 function renderFotos(){let fotos=[];registros.forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);if(c)fotos.push({src:c,id:r.id,label:'CHIP'});const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);if(e)fotos.push({src:e,id:r.id,label:'EQUIPO'});if(r.fotoFactura)fotos.push({src:r.fotoFactura,id:r.id,label:'FACTURA'})});fotos.sort((a,b)=>{const ra=registros.find(x=>x.id===a.id),rb=registros.find(x=>x.id===b.id);return new Date(rb.fecha)-new Date(ra.fecha)});const cont=$('#grid-fotos');if(!fotos.length){cont.className='';cont.innerHTML=`<div class="vacio"><span class="em">🖼️</span>Sin fotos.</div>`;return}cont.className='grid-fotos';cont.innerHTML=fotos.map(f=>`<div class="f" onclick="abrirDetalle(${jq(f.id)})"><img src="${f.src}" loading="lazy"><span class="tag">${f.label}</span></div>`).join('')}
 function descargar(b,n){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-function exportarCSV(){if(!registros.length)return toast('Sin registros');const f=[['Tipo','Numero','IMSI','IMEI','Nota','Fecha','Dia','Foto chip','Foto equipo','Factura']];registros.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);f.push([r.tipo==='chip'?'Chip':'Telefono',r.numero,r.imsi||'',r.imei||'',r.nota||'',fmt(r.fecha),r.fechaLocal||derivarFechaLocal(r.fecha),c?'Si':'No',e?'Si':'No',r.fotoFactura?'Si':'No'])});const csv=f.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');descargar(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'registros_claro.csv');toast('📊 CSV exportado')}
+function exportarCSV(){if(!registros.length)return toast('Sin registros');const f=[['Tipo','Numero','IMSI','IMEI','Nota','Fecha','Dia','Foto chip','Foto equipo','Factura','Modelo vendido','Origen']];registros.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(r=>{const c=r.fotoChip||(r.tipo==='chip'?r.foto:null);const e=r.fotoEquipo||(r.tipo==='telefono'?r.foto:null);f.push([r.tipo==='chip'?'Chip':'Telefono',r.numero,r.imsi||'',r.imei||'',r.nota||'',fmt(r.fecha),r.fechaLocal||derivarFechaLocal(r.fecha),c?'Si':'No',e?'Si':'No',r.fotoFactura?'Si':'No',r.modeloVendido||'',r.origenVenta==='donado'?'Donado / otra tienda':(r.origenVenta==='inventario'?'Inventario':'')])});const csv=f.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');descargar(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'registros_claro.csv');toast('📊 CSV exportado')}
 function exportarJSON(){const data={app:'Registro Claro',version:23,exportado:new Date().toISOString(),registros, inventario,tiendas,inventarioBloqueado,metaConfig};descargar(new Blob([JSON.stringify(data)],{type:'application/json'}),'respaldo_claro.json');toast('📦 Respaldo creado')}
 $('#inpImport').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=ev=>{try{const data=JSON.parse(ev.target.result);const nuevos=(Array.isArray(data)?data:(data.registros||[])).filter(x=>x&&typeof x==='object'&&x.id&&(x.tipo==='chip'||x.tipo==='telefono')).map(sanearRegistro);const inv=data.inventario||[];const tien=data.tiendas||[];const bloq=data.inventarioBloqueado;const meta=data.metaConfig;if(!nuevos.length&&!inv.length)return toast('Sin datos');
 
@@ -1841,89 +1877,100 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 }
 </script>
 <script>
-  // PARCHE DE MEJORAS (Ventas automáticas)
-  (function(){
-      let _modeloSelCallback = null;
-      const modalHTML = `
-        <div id="selectorModeloModal" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px">
-            <div style="background:#fff;border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:92vh;overflow-y:auto;animation:pop .2s ease-out;color:var(--txt)">
-                  <h3 id="selModTitulo" style="margin:0 0 6px;font-size:18px">¿Qué modelo se vendió?</h3>
-                        <p id="selModSub" style="margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.45">Selecciona el modelo que salió del inventario.</p>
-                              <div id="selModLista"></div>
-                                    <div style="display:flex;gap:10px;margin-top:16px">
-                                            <button type="button" onclick="cerrarSelectorModelo()" style="flex:1;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;background:#eef0f3;color:#374151">Omitir</button>
-                                                  </div>
-                                                      </div>
-                                                        </div>`;
-      document.body.insertAdjacentHTML('beforeend', modalHTML);
+/* VENTA DE TELÉFONOS: elegir del inventario o marcar como donado / de otra tienda */
+(function(){
+  'use strict';
+  let _cb=null,_regId=null;
+  const $m=id=>document.getElementById(id);
+  document.body.insertAdjacentHTML('beforeend',`<div id="selectorModeloModal" role="dialog" aria-modal="true" aria-labelledby="selModTitulo"><div class="box">
+<h3 id="selModTitulo"></h3><p class="sub" id="selModSub"></p>
+<input type="search" id="selModBuscar" placeholder="Buscar modelo…" aria-label="Buscar modelo" autocomplete="off">
+<div id="selModLista"></div>
+<button type="button" class="selmod-op selmod-donado" id="selModDonado"><span>🎁 Donado / de otra tienda<small>No está en mi inventario</small></span></button>
+<div id="selModDonadoForm" hidden><input type="text" id="selModNombre" maxlength="80" placeholder="Modelo del teléfono (ej. Samsung A15)" aria-label="Modelo del teléfono donado" autocomplete="off"><button type="button" class="btn btn-guardar btn-bloque" id="selModConfirmar">Confirmar teléfono donado</button></div>
+<button type="button" class="selmod-omitir" id="selModOmitir">Omitir</button></div></div>`);
+  function dibujar(){
+    const q=$m('selModBuscar').value.trim().toLowerCase(),lista=$m('selModLista');
+    const inv=(inventario||[]).filter(m=>!q||m.modelo.toLowerCase().includes(q));
+    if(!inv.length){lista.innerHTML=`<div class="vacio" style="padding:16px">${q?'Sin resultados.':'No hay teléfonos en el inventario.'}</div>`;return}
+    const g={};inv.forEach(m=>{const t=m.tienda||'Sin tienda';(g[t]=g[t]||[]).push(m)});
+    lista.innerHTML=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es')).map(t=>{const c=colorDeTienda(t);
+      return`<div class="selmod-tienda" style="background:${bgTienda(c)};color:${txtTienda(c)}">🏪 ${esc(t)}</div>`+g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es')).map(m=>{const n=Number(m.cantidad)||0;return`<button type="button" class="selmod-op" data-id="${esc(m.id)}" ${n<=0?'disabled':''}><span>${esc(m.modelo)}</span><b>${n}</b></button>`}).join('')}).join('');
+  }
+  function refrescar(id){const a=document.querySelector('.vista.activa');if(!a||!id)return;
+    if(a.id==='vista-home')renderLista();else if(a.id==='vista-detalle'&&window._detId===id)abrirDetalle(id)}
+  function cerrar(){$m('selectorModeloModal').classList.remove('ver')}
+  function finalizar(id){const cb=_cb;_cb=null;_regId=null;cerrar();refrescar(id);if(cb)cb()}
 
-      window.abrirSelectorModelo = function(titulo, subtitulo, callback) {
-            _modeloSelCallback = callback;
-            document.getElementById('selectorModeloModal').style.display = 'flex';
-            document.getElementById('selModTitulo').textContent = titulo || '¿Qué modelo se vendió?';
-            document.getElementById('selModSub').textContent = subtitulo || 'Selecciona el modelo que salió del inventario.';
-            const lista = document.getElementById('selModLista');
-            if (!inventario || !inventario.length) {
-                    lista.innerHTML = '<div style="text-align:center;color:#9aa3ad;padding:24px;font-size:14px">No hay teléfonos en el inventario.</div>';
-            } else {
-                    const grupos = {};
-                    inventario.forEach(m => { const t = m.tienda || 'Sin tienda'; if (!grupos[t]) grupos[t] = []; grupos[t].push(m); });
-                    let html = '';
-                    Object.keys(grupos).sort((a,b)=>a.localeCompare(b,'es')).forEach(tienda => {
-                              html += `<div style="margin-bottom:12px"><div style="background:${colorDeTienda(tienda)};color:#fff;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;margin-bottom:6px">🏪 ${esc(tienda)}</div>`;
-                              grupos[tienda].sort((a,b) => a.modelo.localeCompare(b.modelo)).forEach(m => {
-                                          const cant = Number(m.cantidad) || 0;
-                                          html += `<button type="button" onclick="seleccionarModeloVendido(${jq(m.id)})" ${cant<=0?'disabled':''} style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;text-align:left;opacity:${cant<=0?'0.4':'1'}"><span style="flex:1;min-width:0">${esc(m.modelo)}</span><span style="font-family:monospace;font-size:16px;font-weight:900;color:${cant>0?'var(--rojo)':'#9ca3af'};margin-left:10px">${cant}</span></button>`;
-                              });
-                              html += '</div>';
-                    });
-                    lista.innerHTML = html;
-            }
-      };
+  window.abrirSelectorModelo=function(titulo,sub,cb,regId){
+    _cb=cb||null;_regId=regId||null;
+    $m('selModTitulo').textContent=titulo||'📱 ¿Qué modelo se vendió?';
+    $m('selModSub').textContent=sub||'Selecciona el modelo que salió del inventario.';
+    $m('selModBuscar').value='';$m('selModNombre').value='';
+    $m('selModDonadoForm').hidden=true;$m('selModDonado').hidden=false;
+    $m('selModOmitir').textContent=cb?'Omitir este':'Omitir';
+    dibujar();$m('selectorModeloModal').classList.add('ver');
+  };
+  window.cerrarSelectorModelo=function(){const id=_regId;_cb=null;_regId=null;cerrar();refrescar(id)};
 
-      window.seleccionarModeloVendido = function(id) {
-            const m = inventario.find(x => x.id === id);
-            if (!m || (Number(m.cantidad) || 0) <= 0) return;
-            m.cantidad = Math.max(0, (Number(m.cantidad) || 0) - 1);
-            guardarInventario(); if(document.getElementById('vista-inventario').classList.contains('activa')) renderInventario();
-            toast(`✅ ${m.modelo} actualizado (${m.cantidad} restantes)`, 2500);
-            const cb = _modeloSelCallback;
-            window.cerrarSelectorModelo();
-            if (cb) cb();
-      };
+  $m('selModBuscar').oninput=dibujar;
+  $m('selModOmitir').onclick=()=>finalizar(_regId);
+  $m('selectorModeloModal').addEventListener('click',e=>{if(e.target.id==='selectorModeloModal')window.cerrarSelectorModelo()});
+  $m('selModLista').addEventListener('click',e=>{
+    const b=e.target.closest('.selmod-op[data-id]');if(!b||b.disabled)return;
+    const m=inventario.find(x=>x.id===b.dataset.id);if(!m||(Number(m.cantidad)||0)<=0)return;
+    const id=_regId;m.cantidad=Math.max(0,(Number(m.cantidad)||0)-1);guardarInventario();
+    const r=id&&registros.find(x=>x.id===id);
+    if(r){Object.assign(r,{modeloVendido:m.modelo,origenVenta:'inventario',tiendaVenta:m.tienda,invId:m.id});guardarLS()}
+    if($('#vista-inventario').classList.contains('activa'))renderInventario();
+    toast(`✅ Vendido: ${m.modelo} (quedan ${m.cantidad})`,2800);finalizar(id);
+  });
+  $m('selModDonado').onclick=()=>{
+    if(!_regId){toast('🎁 Donado: no descuenta inventario',2200);finalizar(null);return}
+    $m('selModDonadoForm').hidden=false;$m('selModDonado').hidden=true;$m('selModNombre').focus();
+  };
+  function confirmarDonado(){
+    const nombre=$m('selModNombre').value.trim().slice(0,80);
+    if(!nombre){toast('⚠️ Escribe el modelo del teléfono');$m('selModNombre').focus();return}
+    const id=_regId,r=registros.find(x=>x.id===id);
+    if(r){Object.assign(r,{modeloVendido:nombre,origenVenta:'donado'});delete r.tiendaVenta;delete r.invId;guardarLS()}
+    toast(`🎁 Vendido (donado): ${nombre}`,2800);finalizar(id);
+  }
+  $m('selModConfirmar').onclick=confirmarDonado;
+  $m('selModNombre').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();confirmarDonado()}});
 
-      window.cerrarSelectorModelo = function() { document.getElementById('selectorModeloModal').style.display = 'none'; _modeloSelCallback = null; };
-
-      window.preguntarModelosVendidos = function(cantidad) {
-            let remaining = cantidad;
-            const askNext = () => {
-                    if (remaining <= 0) return;
-                    window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?', `Avance inicial: Selecciona el modelo vendido (${remaining} restante${remaining!==1?'s':''}).`, () => { remaining--; askNext(); });
-            };
-            askNext();
-      };
-
-      const origGuardarRegistro = window.guardarRegistro;
-      window.guardarRegistro = function() {
-            const esNuevoTelefono = formTipo === 'telefono' && !editId;
-            const antes = registros.length;
-            origGuardarRegistro();
-            if (esNuevoTelefono && registros.length > antes && inventario.length > 0) {
-                    setTimeout(() => window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?', 'Selecciona el modelo que salió del inventario.', null), 400);
-            }
-      };
-
-      const origGuardarMetaModal = window.guardarMetaModal;
-      window.guardarMetaModal = function() {
-            const oldIniTels = (metaConfig.inicial && metaConfig.inicial.mes === mesActualPrefijo()) ? (metaConfig.inicial.tels || 0) : 0;
-            const iTel = Math.max(0, parseInt(document.getElementById('meta-ini-tels').value) || 0);
-            const iCh = Math.max(0, parseInt(document.getElementById('meta-ini-chips').value) || 0);
-            origGuardarMetaModal();
-            const newIniTels = (iCh > 0 || iTel > 0) ? iTel : 0;
-            const diff = newIniTels - oldIniTels;
-            if (diff > 0 && inventario.length > 0) setTimeout(() => window.preguntarModelosVendidos(diff), 400);
-      };
-  })();
+  /* Cambiar o asignar el modelo de una venta ya guardada (devuelve el stock si salió del inventario) */
+  window.cambiarModeloVenta=function(id){
+    const r=registros.find(x=>x.id===id);if(!r)return;
+    if(r.origenVenta==='inventario'&&r.invId){const m=inventario.find(x=>x.id===r.invId);if(m){m.cantidad=(Number(m.cantidad)||0)+1;guardarInventario()}}
+    delete r.modeloVendido;delete r.origenVenta;delete r.tiendaVenta;delete r.invId;guardarLS();
+    window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?',`Teléfono ${r.numero}`,null,id);
+  };
+  /* Avance inicial de metas: varios equipos ya llevados */
+  window.preguntarModelosVendidos=function(cantidad){
+    let restantes=cantidad;
+    const sig=()=>{if(restantes<=0)return;const n=restantes;
+      window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?',`Avance inicial: elige el modelo (${n} pendiente${n!==1?'s':''}).`,()=>{restantes--;sig()},null)};
+    sig();
+  };
+  /* Al guardar un teléfono nuevo, preguntar qué modelo fue */
+  const origGuardar=window.guardarRegistro;
+  window.guardarRegistro=function(){
+    const nuevoTel=formTipo==='telefono'&&!editId,antes=registros.length;
+    origGuardar.apply(this,arguments);
+    if(nuevoTel&&registros.length>antes){const n=registros[registros.length-1];
+      setTimeout(()=>window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?',`Teléfono ${n.numero}: elige del inventario o márcalo como donado.`,null,n.id),350)}
+  };
+  const origMeta=window.guardarMetaModal;
+  window.guardarMetaModal=function(){
+    const oldIni=(metaConfig.inicial&&metaConfig.inicial.mes===mesActualPrefijo())?(metaConfig.inicial.tels||0):0;
+    const iTel=Math.max(0,parseInt(document.getElementById('meta-ini-tels').value)||0);
+    const iCh=Math.max(0,parseInt(document.getElementById('meta-ini-chips').value)||0);
+    origMeta.apply(this,arguments);
+    const diff=((iCh>0||iTel>0)?iTel:0)-oldIni;
+    if(diff>0&&inventario.length>0)setTimeout(()=>window.preguntarModelosVendidos(diff),400);
+  };
+})();
 </script>
   <script>
 // FUNCIÓN PARA BORRAR TODAS LAS FOTOS
@@ -1967,19 +2014,3 @@ document.addEventListener('keydown',e=>{
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
