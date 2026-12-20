@@ -757,6 +757,9 @@ html[data-theme="dark"] .pill-donado{background:#3a2f0a;color:#fcd34d}
 .selmod-op b{font-family:monospace;font-size:16px;font-weight:900;color:var(--rojo)}
 .selmod-op:disabled b{color:var(--muted)}
 .selmod-op small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.selmod-op.sugerido{border-color:#16a34a;background:rgba(22,163,74,.08)}
+.selmod-op.grande{padding:16px 14px;font-size:15px}
+.selmod-sec{font-size:12px;font-weight:800;color:var(--muted);margin:10px 0 6px}
 .selmod-donado{border-style:dashed;border-color:#f59e0b;margin-top:12px}
 .selmod-omitir{width:100%;margin-top:6px;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;background:#eef0f3;color:#374151}
 html[data-theme="dark"] .selmod-omitir{background:#262b33;color:#e8eaee}
@@ -1880,22 +1883,27 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 /* VENTA DE TELÉFONOS: elegir del inventario o marcar como donado / de otra tienda */
 (function(){
   'use strict';
-  let _cb=null,_regId=null;
+  let _cb=null,_regId=null,_sug=[],_ocr={};
   const $m=id=>document.getElementById(id);
   document.body.insertAdjacentHTML('beforeend',`<div id="selectorModeloModal" role="dialog" aria-modal="true" aria-labelledby="selModTitulo"><div class="box">
 <h3 id="selModTitulo"></h3><p class="sub" id="selModSub"></p>
+<div id="selModOrigen" hidden><button type="button" class="selmod-op grande" id="selOrigenInv"><span>📦 No, es de mi inventario<small>Detecto el modelo con la foto y lo descuento</small></span></button><button type="button" class="selmod-op grande" id="selOrigenOtra"><span>🎁 Sí, es de otra tienda / donado<small>No descuenta de mi inventario</small></span></button></div>
 <input type="search" id="selModBuscar" placeholder="Buscar modelo…" aria-label="Buscar modelo" autocomplete="off">
 <div id="selModLista"></div>
 <button type="button" class="selmod-op selmod-donado" id="selModDonado"><span>🎁 Donado / de otra tienda<small>No está en mi inventario</small></span></button>
 <div id="selModDonadoForm" hidden><input type="text" id="selModNombre" maxlength="80" placeholder="Modelo del teléfono (ej. Samsung A15)" aria-label="Modelo del teléfono donado" autocomplete="off"><button type="button" class="btn btn-guardar btn-bloque" id="selModConfirmar">Confirmar teléfono donado</button></div>
 <button type="button" class="selmod-omitir" id="selModOmitir">Omitir</button></div></div>`);
+  function fila(m,sug){const n=Number(m.cantidad)||0;return`<button type="button" class="selmod-op${sug?' sugerido':''}" data-id="${esc(m.id)}" ${n<=0?'disabled':''}><span>${esc(m.modelo)}${sug?`<small>🏪 ${esc(m.tienda||'Sin tienda')}</small>`:''}</span><b>${n}</b></button>`}
   function dibujar(){
     const q=$m('selModBuscar').value.trim().toLowerCase(),lista=$m('selModLista');
-    const inv=(inventario||[]).filter(m=>!q||m.modelo.toLowerCase().includes(q));
-    if(!inv.length){lista.innerHTML=`<div class="vacio" style="padding:16px">${q?'Sin resultados.':'No hay teléfonos en el inventario.'}</div>`;return}
+    const sug=q?[]:_sug.map(id=>inventario.find(x=>x.id===id)).filter(Boolean),ids=new Set(sug.map(m=>m.id));
+    const inv=(inventario||[]).filter(m=>!ids.has(m.id)&&(!q||m.modelo.toLowerCase().includes(q)));
+    let h=sug.length?`<div class="selmod-sec">🔎 Detectado en la foto</div>${sug.map(m=>fila(m,true)).join('')}${inv.length?'<div class="selmod-sec">Todos los modelos</div>':''}`:'';
+    if(!inv.length&&!sug.length)h=`<div class="vacio" style="padding:16px">${q?'Sin resultados.':'No hay teléfonos en el inventario.'}</div>`;
     const g={};inv.forEach(m=>{const t=m.tienda||'Sin tienda';(g[t]=g[t]||[]).push(m)});
-    lista.innerHTML=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es')).map(t=>{const c=colorDeTienda(t);
-      return`<div class="selmod-tienda" style="background:${bgTienda(c)};color:${txtTienda(c)}">🏪 ${esc(t)}</div>`+g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es')).map(m=>{const n=Number(m.cantidad)||0;return`<button type="button" class="selmod-op" data-id="${esc(m.id)}" ${n<=0?'disabled':''}><span>${esc(m.modelo)}</span><b>${n}</b></button>`}).join('')}).join('');
+    h+=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es')).map(t=>{const c=colorDeTienda(t);
+      return`<div class="selmod-tienda" style="background:${bgTienda(c)};color:${txtTienda(c)}">🏪 ${esc(t)}</div>`+g[t].sort((a,b)=>a.modelo.localeCompare(b.modelo,'es')).map(m=>fila(m,false)).join('')}).join('');
+    lista.innerHTML=h;
   }
   function refrescar(id){const a=document.querySelector('.vista.activa');if(!a||!id)return;
     if(a.id==='vista-home')renderLista();else if(a.id==='vista-detalle'&&window._detId===id)abrirDetalle(id)}
@@ -1903,13 +1911,13 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function finalizar(id){const cb=_cb;_cb=null;_regId=null;cerrar();refrescar(id);if(cb)cb()}
 
   window.abrirSelectorModelo=function(titulo,sub,cb,regId){
-    _cb=cb||null;_regId=regId||null;
+    _cb=cb||null;_regId=regId||null;_sug=[];
     $m('selModTitulo').textContent=titulo||'📱 ¿Qué modelo se vendió?';
     $m('selModSub').textContent=sub||'Selecciona el modelo que salió del inventario.';
     $m('selModBuscar').value='';$m('selModNombre').value='';
     $m('selModDonadoForm').hidden=true;$m('selModDonado').hidden=false;
     $m('selModOmitir').textContent=cb?'Omitir este':'Omitir';
-    dibujar();$m('selectorModeloModal').classList.add('ver');
+    vista('lista');dibujar();$m('selectorModeloModal').classList.add('ver');
   };
   window.cerrarSelectorModelo=function(){const id=_regId;_cb=null;_regId=null;cerrar();refrescar(id)};
 
@@ -1927,7 +1935,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   });
   $m('selModDonado').onclick=()=>{
     if(!_regId){toast('🎁 Donado: no descuenta inventario',2200);finalizar(null);return}
-    $m('selModDonadoForm').hidden=false;$m('selModDonado').hidden=true;$m('selModNombre').focus();
+    vista('donado');
   };
   function confirmarDonado(){
     const nombre=$m('selModNombre').value.trim().slice(0,80);
@@ -1938,6 +1946,59 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
   $m('selModConfirmar').onclick=confirmarDonado;
   $m('selModNombre').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();confirmarDonado()}});
+
+  /* Pantallas del selector: origen (¿otra tienda?), lista de inventario y teléfono donado */
+  function vista(m){
+    $m('selModOrigen').hidden=m!=='origen';$m('selModBuscar').hidden=m!=='lista';$m('selModLista').hidden=m!=='lista';
+    $m('selModDonado').hidden=m!=='lista';$m('selModDonadoForm').hidden=m!=='donado';
+    if(m==='donado'){$m('selModTitulo').textContent='🎁 Teléfono de otra tienda / donado';$m('selModNombre').focus()}
+  }
+  /* Lectura de la caja (OCR con Tesseract.js, se descarga solo al tomar la foto) */
+  const STOP=new Set(['galaxy','smartphone','celular','telefono','phone','con','de','dual','sim','lte','4g']);
+  const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  function lev(a,b){let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+  function tokensDe(t){const a=norm(t).split(' ').filter(Boolean),s=new Set(a);for(let i=0;i<a.length-1;i++){s.add(a[i]+a[i+1]);if(i<a.length-2)s.add(a[i]+a[i+1]+a[i+2])}return s}
+  function hay(t,set){if(set.has(t))return true;if(t.length<4||/\d/.test(t))return false;for(const x of set)if(Math.abs(x.length-t.length)<=1&&1-lev(t,x)/Math.max(t.length,x.length)>=.8)return true;return false}
+  function puntuar(modelo,set,comp){
+    const toks=norm(modelo).split(' ').filter(t=>t&&!STOP.has(t));if(!toks.length)return{s:0,w:0};
+    let tot=0,got=0,dig=0,digTot=0;
+    toks.forEach(t=>{const num=/\d/.test(t),w=num?2:1;tot+=w;if(num)digTot++;if(hay(t,set)){got+=w;if(num)dig++}});
+    const cm=toks.join('');if(cm.length>=4&&comp.includes(cm)){got=tot;dig=digTot}
+    return digTot&&!dig?{s:0,w:tot}:{s:got/tot,w:tot};
+  }
+  function sugerirModelos(texto){
+    const comp=norm(texto).replace(/ /g,'');if(!comp)return[];const set=tokensDe(texto);
+    const r=(inventario||[]).map(m=>({m,...puntuar(m.modelo,set,comp)})).filter(x=>x.s>=.5);
+    r.sort((a,b)=>b.s-a.s||b.w-a.w||((Number(b.m.cantidad)>0)-(Number(a.m.cantidad)>0)));
+    return r.length?r.filter(x=>x.s>=r[0].s-.2).slice(0,4).map(x=>x.m.id):[];
+  }
+  let _tp=null,_wp=null;
+  function cargarTess(){return window.Tesseract?Promise.resolve(window.Tesseract):(_tp||(_tp=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';e.onload=()=>ok(window.Tesseract);e.onerror=()=>{_tp=null;no(new Error('sin conexión'))};document.head.appendChild(e)})))}
+  async function ocrImagen(d){const T=await cargarTess();if(!_wp)_wp=T.createWorker('eng').catch(e=>{_wp=null;throw e});const w=await _wp;return(await w.recognize(d)).data.text||''}
+  function lanzarOCR(k,d){
+    const o=_ocr;toast('🔎 Leyendo el modelo de la caja…',2200);
+    o[k.toLowerCase()]=ocrImagen(d).then(t=>{o['txt'+k]=t;const s=sugerirModelos(t),m=s.length&&inventario.find(x=>x.id===s[0]);if(m&&o===_ocr)toast(`🔎 Detecté: ${m.modelo}`,2800);return t}).catch(()=>{toast('⚠️ No pude leer la foto (¿sin internet?)',2800);return''});
+  }
+  const oEq=window.procesarDataUrlEquipo;window.procesarDataUrlEquipo=async function(d){await oEq.apply(this,arguments);lanzarOCR('Eq',fotoEquipoTemp||d)};
+  const oIm=window.procesarDataUrlIMEI;window.procesarDataUrlIMEI=async function(d){await oIm.apply(this,arguments);lanzarOCR('Im',fotoEquipoTemp||d)};
+  const oAF=window.abrirForm;window.abrirForm=function(){_ocr={};return oAF.apply(this,arguments)};
+  const oQF=window.quitarFoto;window.quitarFoto=function(t){if(t==='equipo'){_ocr.eq=null;_ocr.txtEq=''}return oQF.apply(this,arguments)};
+
+  /* Venta de un teléfono nuevo: 1) ¿es de otra tienda?  2) si no, detectar el modelo en el inventario */
+  window.flujoVentaTelefono=function(n){
+    window.abrirSelectorModelo('🏪 ¿Es de otra tienda?',`Teléfono ${n.numero}`,null,n.id);vista('origen');
+  };
+  $m('selOrigenOtra').onclick=()=>vista('donado');
+  $m('selOrigenInv').onclick=async()=>{
+    const b1=$m('selOrigenInv'),b2=$m('selOrigenOtra'),ps=[_ocr.eq,_ocr.im].filter(Boolean),id=_regId;
+    if(ps.length){b1.disabled=b2.disabled=true;$m('selModSub').textContent='🔎 Leyendo la foto de la caja…';
+      await Promise.race([Promise.allSettled(ps),new Promise(r=>setTimeout(r,25000))]);b1.disabled=b2.disabled=false}
+    if(_regId!==id||!$m('selectorModeloModal').classList.contains('ver'))return;
+    _sug=sugerirModelos([_ocr.txtEq,_ocr.txtIm].join(' '));
+    $m('selModTitulo').textContent='📱 ¿Qué modelo se vendió?';
+    $m('selModSub').textContent=_sug.length?'Detecté estos modelos en la foto. Toca el correcto.':(ps.length?'No pude reconocer el modelo en la foto. Elígelo de la lista.':'Elige el modelo del inventario. Si tomas foto de la caja, lo detecto solo.');
+    vista('lista');dibujar();
+  };
 
   /* Cambiar o asignar el modelo de una venta ya guardada (devuelve el stock si salió del inventario) */
   window.cambiarModeloVenta=function(id){
@@ -1959,7 +2020,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const nuevoTel=formTipo==='telefono'&&!editId,antes=registros.length;
     origGuardar.apply(this,arguments);
     if(nuevoTel&&registros.length>antes){const n=registros[registros.length-1];
-      setTimeout(()=>window.abrirSelectorModelo('📱 ¿Qué modelo se vendió?',`Teléfono ${n.numero}: elige del inventario o márcalo como donado.`,null,n.id),350)}
+      setTimeout(()=>window.flujoVentaTelefono(n),350)}
   };
   const origMeta=window.guardarMetaModal;
   window.guardarMetaModal=function(){
