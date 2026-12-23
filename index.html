@@ -766,6 +766,23 @@ html[data-theme="dark"] .selmod-omitir{background:#262b33;color:#e8eaee}
 button:focus-visible,[role="button"]:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.vista.activa,#selectorModeloModal .box{animation:none!important}.toast{transition:none!important}}
 </style>
+<style id="estilo-pro">
+.home-hero{border-radius:20px;background:linear-gradient(160deg,#c8210f,#7c1209);box-shadow:0 10px 26px rgba(124,18,9,.25)}
+.bento-acciones{gap:12px}
+.bento-tile,.bento-tile.b-tile-chip,.bento-tile.b-tile-tel,.bento-tile.b-tile-fotos,.bento-tile.b-tile-inv{background:var(--card);color:var(--txt);border:1px solid var(--line);border-top:4px solid var(--ac);box-shadow:0 2px 8px rgba(16,24,40,.07);border-radius:14px}
+.b-tile-chip{--ac:#DA291C}.b-tile-tel{--ac:#475569}.b-tile-fotos{--ac:#7c3aed}.b-tile-inv{--ac:#16a34a}
+.bento-tile .b-tile-plus{background:var(--ac);color:#fff}
+.bento-tile .b-tile-mini-ico{background:var(--bg)}
+.bento-tile .b-tile-sub{color:var(--muted);opacity:1;font-weight:500}
+.b-stats .stat b{color:var(--txt);font-size:24px}
+.b-stats .stat span,.campo label{text-transform:none;letter-spacing:0;font-size:12.5px}
+.nota-atraso{margin:-2px 0 14px;font-size:12.5px;color:var(--muted);text-align:center}
+.dias{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dias button{padding:10px 4px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.dias button small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.dias button[aria-pressed="true"]{border-color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo)}
+button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -778,7 +795,7 @@ button:focus-visible,[role="button"]:focus-visible,select:focus-visible{outline:
     </div>
   </div>
   <nav class="header-nav" aria-label="Navegación principal">
-    <button data-v="respaldo" onclick="ir('respaldo')"><i>💾</i><span>Resp.</span></button>
+    <button data-v="respaldo" onclick="ir('respaldo')"><i>💾</i><span>Respaldo</span></button>
   </nav>
   <button id="btnTema" class="btn-tema" onclick="toggleTema()" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
 </header>
@@ -831,6 +848,8 @@ button:focus-visible,[role="button"]:focus-visible,select:focus-visible{outline:
         <span class="b-tile-sub">Stock por tienda</span>
       </button>
     </div>
+
+    <p class="nota-atraso">¿Se te pasó una venta? Al registrar puedes elegir ayer o anteayer.</p>
 
     <div class="stats b-stats">
       <div class="stat"><b id="st-total">0</b><span>Total Registros</span></div>
@@ -1273,7 +1292,7 @@ function abrirQRExportar(){
     exportado:new Date().toISOString(),
     registros: registros.map(r => ({
       id:r.id, tipo:r.tipo, numero:r.numero, imsi:r.imsi||'', imei:r.imei||'',
-      nota:r.nota||'', fecha:r.fecha, fechaLocal:r.fechaLocal,
+      nota:r.nota||'', fecha:r.fecha, fechaLocal:r.fechaLocal, capturado:r.capturado,
       ...(r.modeloVendido?{modeloVendido:r.modeloVendido,origenVenta:r.origenVenta,tiendaVenta:r.tiendaVenta}:{})
     })),
     inventario: inventario.map(m => ({
@@ -1395,7 +1414,7 @@ function importarQR(textoQR){
       return {
         id: r.id, tipo: r.tipo, numero: r.numero,
         imsi: r.imsi || '', imei: r.imei || '', nota: r.nota || '',
-        fecha: r.fecha, fechaLocal: r.fechaLocal || derivarFechaLocal(r.fecha),
+        fecha: r.fecha, fechaLocal: r.fechaLocal || derivarFechaLocal(r.fecha), capturado: r.capturado,
         fotoChip: fotos.fotoChip || null,
         fotoEquipo: fotos.fotoEquipo || null,
         fotoFactura: fotos.fotoFactura || null
@@ -1722,10 +1741,19 @@ function comprimirImagen(img,max=1400,cal=0.75){let w=img.width,h=img.height;if(
 function leerArchivoYProcesar(f,t){if(!f.type.startsWith('image/'))return toast('No es imagen');const r=new FileReader();r.onload=ev=>{const d=ev.target.result;if(t==='chip')procesarDataUrlChip(d);else if(t==='imei')procesarDataUrlIMEI(d);else if(t==='factura')procesarDataUrlFactura(d);else procesarDataUrlEquipo(d)};r.readAsDataURL(f)}
 
 /* FORM */
-function abrirForm(t,id=null){formTipo=t;editId=id;const r=id?registros.find(x=>x.id===id):null;if(t==='chip'){fotoChipTemp=r?(r.fotoChip||r.foto):null;fotoEquipoTemp=null}else{fotoEquipoTemp=r?(r.fotoEquipo||r.foto):null;fotoChipTemp=r?r.fotoChip:null}fotoFacturaTemp=r?(r.fotoFactura||null):null;const esTel=t==='telefono';$('#vista-form').innerHTML=`
+const DIAS_ATRASO=2;
+let fechaForm=null;
+function fechaPermitida(f){const h=fechaLocalHoy();return f>=sumarDias(h,-DIAS_ATRASO)&&f<=h}
+function campoFecha(r){const h=fechaLocalHoy(),actual=r?(r.fechaLocal||derivarFechaLocal(r.fecha)):h;
+if(r&&!fechaPermitida(actual))return`<div class="campo"><label>Fecha de activación</label><div>🔒 ${esc(nombreFechaCorta(actual))} (ya no se puede cambiar)</div></div>`;
+return`<div class="campo"><label>Fecha de activación</label><div class="dias">${['Hoy','Ayer','Anteayer'].map((n,i)=>{const f=sumarDias(h,-i);return`<button type="button" aria-pressed="${f===actual}" onclick="elegirDia(this,'${f}')">${n}<small>${esc(nombreFechaCorta(f))}</small></button>`}).join('')}</div></div>`}
+function elegirDia(b,f){fechaForm=f;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function fechaISODe(f){const[y,m,d]=f.split('-').map(Number),n=new Date();return new Date(y,m-1,d,n.getHours(),n.getMinutes(),n.getSeconds()).toISOString()}
+function abrirForm(t,id=null){fechaForm=null;formTipo=t;editId=id;const r=id?registros.find(x=>x.id===id):null;if(t==='chip'){fotoChipTemp=r?(r.fotoChip||r.foto):null;fotoEquipoTemp=null}else{fotoEquipoTemp=r?(r.fotoEquipo||r.foto):null;fotoChipTemp=r?r.fotoChip:null}fotoFacturaTemp=r?(r.fotoFactura||null):null;const esTel=t==='telefono';$('#vista-form').innerHTML=`
 <button class="btn-volver" onclick="volverAlInicio()">← Volver al inicio</button>
 <h2 class="titulo-vista">${esTel?'📱 Registrar Teléfono':'📶 Registrar Chip'}</h2>
 <div class="card">
+${campoFecha(r)}
 <div class="campo"><label>Número de línea</label><input id="f-numero" type="tel" inputmode="numeric" placeholder="Ej. 5512345678" value="${r?esc(r.numero):''}"></div>
 <div class="campo"><label>IMSI</label><input id="f-imsi" type="tel" inputmode="numeric" placeholder="Se llena al leer el chip" value="${r?esc(r.imsi):''}"><div class="ayuda">Toca el botón rojo 👇</div></div>
 ${esTel?`<div class="campo"><label>IMEI</label><input id="f-imei" type="tel" inputmode="numeric" placeholder="Se llena al leer la etiqueta" value="${r?esc(r.imei||''):''}"><div class="ayuda">Toca el botón oscuro 👇</div></div>`:''}
@@ -1776,7 +1804,7 @@ function tomarFotoIMEI(){tomarFoto('Foto de la etiqueta',d=>procesarDataUrlIMEI(
 function tomarFotoEquipo(){tomarFoto('Foto del Teléfono',d=>procesarDataUrlEquipo(d))}
 function pintarFotos(){const fb=$('#fotoFacturaBox');if(fb){const b=$('#btnQuitarFotoFactura');if(fotoFacturaTemp){fb.innerHTML=`<img src="${fotoFacturaTemp}">`;if(b)b.style.display='flex'}else{fb.innerHTML=`<div class="ph">🧾<br>Sin factura</div>`;if(b)b.style.display='none'}}const cb=$('#fotoChipBox');if(cb){if(fotoChipTemp){cb.innerHTML=`<img src="${fotoChipTemp}">`;const b=$('#btnQuitarFotoChip');if(b)b.style.display='flex'}else{cb.innerHTML=`<div class="ph">📷<br>Sin foto</div>`;const b=$('#btnQuitarFotoChip');if(b)b.style.display='none'}}const eb=$('#fotoEquipoBox');if(eb){if(fotoEquipoTemp){eb.innerHTML=`<img src="${fotoEquipoTemp}">`;const b=$('#btnQuitarFotoEquipo');if(b)b.style.display='flex'}else{eb.innerHTML=`<div class="ph">📷<br>Sin foto</div>`;const b=$('#btnQuitarFotoEquipo');if(b)b.style.display='none'}}}
 function quitarFoto(t){if(t==='chip')fotoChipTemp=null;else if(t==='factura')fotoFacturaTemp=null;else fotoEquipoTemp=null;pintarFotos()}
-function guardarRegistro(){const num=soloDigitos($('#f-numero').value);const imsi=soloDigitos($('#f-imsi').value);const imei=formTipo==='telefono'?soloDigitos($('#f-imei').value):'';const nota=$('#f-nota').value.trim();if(num.length<7)return toast('⚠️ Número inválido');if(imsi.length<10)return toast('⚠️ IMSI incompleto');if(formTipo==='telefono'&&imei.length<10)return toast('⚠️ IMEI incompleto');const d=registros.find(r=>r.id!==editId&&((imsi&&r.imsi===imsi)||(imei&&r.imei&&r.imei===imei)));if(d){const c=(d.imsi===imsi)?'IMSI':'IMEI';if(!confirm(`Ya existe con ese ${c} (${d.numero}).\n\n¿Guardar?`))return}let msj='';if(editId){const r=registros.find(x=>x.id===editId);Object.assign(r,{numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoEquipo:formTipo==='telefono'?fotoEquipoTemp:undefined,fotoFactura:fotoFacturaTemp,editado:new Date().toISOString()});delete r.foto;msj='✅ Actualizado'}else{const n={id:uid(),tipo:formTipo,numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoFactura:fotoFacturaTemp,fecha:new Date().toISOString(),fechaLocal:fechaLocalHoy()};if(formTipo==='telefono')n.fotoEquipo=fotoEquipoTemp;registros.push(n);msj='✅ Guardado'}guardarLS();volverAlInicio(msj)}
+function guardarRegistro(){const num=soloDigitos($('#f-numero').value);const imsi=soloDigitos($('#f-imsi').value);const imei=formTipo==='telefono'?soloDigitos($('#f-imei').value):'';const nota=$('#f-nota').value.trim();if(num.length<7)return toast('⚠️ Número inválido');if(imsi.length<10)return toast('⚠️ IMSI incompleto');if(formTipo==='telefono'&&imei.length<10)return toast('⚠️ IMEI incompleto');const d=registros.find(r=>r.id!==editId&&((imsi&&r.imsi===imsi)||(imei&&r.imei&&r.imei===imei)));if(d){const c=(d.imsi===imsi)?'IMSI':'IMEI';if(!confirm(`Ya existe con ese ${c} (${d.numero}).\n\n¿Guardar?`))return}const hoy=fechaLocalHoy();if(fechaForm&&!fechaPermitida(fechaForm))return toast('⛔ Ya pasaron más de 2 días, elige otra fecha',3500);let msj='';if(editId){const r=registros.find(x=>x.id===editId);Object.assign(r,{numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoEquipo:formTipo==='telefono'?fotoEquipoTemp:undefined,fotoFactura:fotoFacturaTemp,editado:new Date().toISOString()});if(fechaForm&&fechaForm!==(r.fechaLocal||derivarFechaLocal(r.fecha))){r.capturado=r.capturado||r.fecha;r.fecha=fechaISODe(fechaForm);r.fechaLocal=fechaForm}delete r.foto;msj='✅ Actualizado'}else{const n={id:uid(),tipo:formTipo,numero:num,imsi:imsi,imei:imei,nota:nota,fotoChip:fotoChipTemp,fotoFactura:fotoFacturaTemp,fecha:fechaForm?fechaISODe(fechaForm):new Date().toISOString(),fechaLocal:fechaForm||hoy};if(n.fechaLocal!==hoy)n.capturado=new Date().toISOString();if(formTipo==='telefono')n.fotoEquipo=fotoEquipoTemp;registros.push(n);msj=n.fechaLocal===hoy?'✅ Guardado':'✅ Guardado con fecha '+nombreFechaCorta(n.fechaLocal)}guardarLS();volverAlInicio(msj)}
 function toggleClearSearch(){const b=document.getElementById('btnLimpiarBusqueda');const i=document.getElementById('buscar');if(b&&i)b.style.display=i.value.trim()?'grid':'none'}
 function limpiarBusqueda(){const i=document.getElementById('buscar');if(i){i.value='';renderLista();toggleClearSearch();i.focus()}}
 function renderLista(){const rango=obtenerRangoFechas();const q=($('#buscar').value||'').trim().toLowerCase();const lr=registros.filter(r=>registroEnRango(r,rango));let lista=q?lr.filter(r=>[r.numero,r.imsi,r.imei,r.nota,r.modeloVendido].join(' ').toLowerCase().includes(q)):lr.slice();lista=lista.map(r=>[Date.parse(r.fecha)||0,r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);const chips=lr.filter(r=>r.tipo==='chip').length;$('#st-total').textContent=lr.length;$('#st-chips').textContent=chips;$('#st-tels').textContent=lr.length-chips;const info=$('#filtroInfo');if(filtroFecha==='todo')info.innerHTML=`📊 <b>Todos</b>`;else if(filtroFecha==='custom')info.innerHTML=`📅 <b>${esc(nombreFechaCorta(fechaCustom))}</b>`;else if(filtroFecha==='hoy')info.innerHTML=`📅 Hoy · <b>${esc(nombreFechaCorta(fechaLocalHoy()))}</b>`;else if(filtroFecha==='ayer'){const a=sumarDias(fechaLocalHoy(),-1);info.innerHTML=`📅 Ayer · <b>${esc(nombreFechaCorta(a))}</b>`}else if(filtroFecha==='semana')info.innerHTML=`📅 <b>Esta semana</b>`;else if(filtroFecha==='mes')info.innerHTML=`📅 <b>Este mes</b>`;const cont=$('#lista');if(!lista.length){cont.innerHTML=`<div class="vacio"><span class="em">${q?'🔍':'📋'}</span>${q?'Sin resultados.':'Sin registros.'}</div>`;return}const conteo=lista.length;const headerHTML=`<div class="lista-header"><span>${filtroFecha==='hoy'?'📅 HOY':filtroFecha==='ayer'?'📅 AYER':filtroFecha==='custom'?'📅 '+nombreFechaCorta(fechaCustom).toUpperCase():filtroFecha==='semana'?'📅 SEMANA':filtroFecha==='mes'?'📅 MES':'📋 TODOS'}</span><span class="count">${conteo} ${conteo===1?'venta':'ventas'}</span></div>`;const items=lista.slice(0,_limiteLista).map(r=>{let src=null;if(r.tipo==='chip')src=r.fotoChip||r.foto;else src=r.fotoEquipo||r.fotoChip||r.foto;const mh=filtroFecha==='todo'||filtroFecha==='semana'||filtroFecha==='mes';const fm=mh?fmt(r.fecha):nombreFechaCorta(r.fechaLocal||derivarFechaLocal(r.fecha))+' · '+horaCorta(r.fecha);return`<div class="item b-item" role="button" tabindex="0" onclick="abrirDetalle(${jq(r.id)})"><div class="thumb" data-tid="${esc(r.id)}">${(src&&miniaturaHTML(r,src))||(r.tipo==='chip'?'📶':'📱')}</div><div class="info">${tituloVenta(r)}<div class="t1">${esc(r.numero)}<span class="pill ${r.tipo==='chip'?'pill-chip':'pill-tel'}">${r.tipo==='chip'?'CHIP':'EQUIPO'}</span></div><div class="t2">IMSI: ${esc(r.imsi||'—')}</div>${r.imei?`<div class="t2">IMEI: ${esc(r.imei)}</div>`:''}<div class="t3">${esc(fm)}</div></div><div style="color:#9aa3ad;font-size:20px">›</div></div>`}).join('');cont.innerHTML=headerHTML+items+(lista.length>_limiteLista?`<button type="button" class="btn btn-gris btn-bloque" onclick="_limiteLista+=60;renderLista()">Ver más (${lista.length-_limiteLista} restantes)</button>`:'')}
@@ -1792,6 +1820,7 @@ ${r.fotoFactura?`<div class="det-foto-label">🧾 Factura</div><img class="det-f
 <div class="dato"><span class="k">IMSI</span><span class="v">${esc(r.imsi||'—')}${r.imsi?`<button class="mini" onclick="event.stopPropagation();copiar(${jq(r.imsi)})">Copiar</button>`:''}</span></div>
 ${r.imei?`<div class="dato"><span class="k">IMEI</span><span class="v">${esc(r.imei)}<button class="mini" onclick="event.stopPropagation();copiar(${jq(r.imei)})">Copiar</button></span></div>`:''}
 <div class="dato"><span class="k">Fecha</span><span class="v" style="font-size:13px;font-weight:600">${fmt(r.fecha)}</span></div>
+${r.capturado?`<div class="dato"><span class="k">Capturado el</span><span class="v" style="font-size:13px;font-weight:600">${fmt(r.capturado)}</span></div>`:''}
 ${r.nota?`<div class="dato" style="display:block"><span class="k">Nota</span><div style="margin-top:6px;font-size:14px;line-height:1.5">${esc(r.nota)}</div></div>`:''}
 </div>
 <div class="fila-botones" style="margin-bottom:10px">
@@ -2066,6 +2095,8 @@ window.borrarTodasLasFotos = function() {
 </script>
 
 <script>
+let diaVisto=fechaLocalHoy();
+document.addEventListener('visibilitychange',()=>{if(document.hidden||diaVisto===fechaLocalHoy())return;diaVisto=fechaLocalHoy();if(document.querySelector('#vista-home.activa')){renderLista();renderMeta()}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     const c={'cropModal':cerrarCrop,'camModal':cerrarCamara,'selectorModeloModal':()=>window.cerrarSelectorModelo(),'qrModal':cerrarQR,'colorModal':cerrarColorModal,'invModal':cerrarInvModal,'previewModal':cerrarPreview,'metaModal':cerrarMetaModal,'selectorModal':cerrarSelector,'avisoMesModal':cerrarAvisoMes};
@@ -2075,3 +2106,6 @@ document.addEventListener('keydown',e=>{
 </script>
 </body>
 </html>
+
+
+
