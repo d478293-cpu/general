@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Registro de chips, equipos e inventario por tienda.">
 <meta name="theme-color" content="#DA291C" id="metaTema">
@@ -794,6 +794,7 @@ button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
       <div class="h-s">Chips, equipos e inventario</div>
     </div>
   </div>
+  <div id="mono-casa" style="flex:1 1 0;min-width:0;align-self:stretch"></div>
   <nav class="header-nav" aria-label="Navegación principal">
     <button data-v="respaldo" onclick="ir('respaldo')"><i>💾</i><span>Respaldo</span></button>
   </nav>
@@ -2104,8 +2105,690 @@ document.addEventListener('keydown',e=>{
   }else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click()}
 });
 </script>
+<style>
+html{touch-action:pan-x pan-y}
+#nervy{position:fixed;left:0;top:0;width:38px;height:56px;z-index:31;pointer-events:none;transition:transform 1.6s linear;will-change:transform}
+#nervy svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+#nervy g{transform-box:view-box}
+#nervy .feliz,#nervy .chispas,#nervy .chip{display:none}
+#nervy .todo{transform-origin:20px 56px;animation:nRespira 3s ease-in-out infinite}
+#nervy .p1,#nervy .p2{transform-origin:20px 42px}
+#nervy .b1{transform-origin:13px 29px}#nervy .b2{transform-origin:27px 29px}
+#nervy.izq svg{transform:scaleX(-1)}
+#nervy.tel .feliz,#nervy.chipf .feliz,#nervy.meta .feliz,#nervy.contento .feliz{display:inline}
+#nervy.tel .seria,#nervy.chipf .seria,#nervy.meta .seria,#nervy.contento .seria{display:none}
+#nervy.tel .todo{animation:nSalta .6s ease-in-out infinite}
+#nervy.tel .b1,#nervy.meta .b1{animation:none;transform:rotate(145deg)}
+#nervy.tel .b2,#nervy.meta .b2{animation:none;transform:rotate(-145deg)}
+#nervy.chipf .todo{animation:nGira .9s linear infinite;transform-origin:20px 35px}
+#nervy.chipf .b2{animation:none;transform:rotate(-130deg)}
+#nervy.chipf .chip{display:inline}
+#nervy.meta .todo{animation:nFiesta 1.2s ease-in-out infinite}
+#nervy.meta .chispas{display:inline;animation:nBrilla .4s infinite alternate}
+@keyframes nRespira{50%{transform:translateY(-1px)}}
+@keyframes nPaso{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes nSalta{50%{transform:translateY(-9px)}}
+@keyframes nGira{50%{transform:scaleX(-1) translateY(-3px)}}
+@keyframes nFiesta{25%{transform:translateY(-8px) rotate(-12deg)}50%{transform:none}75%{transform:translateY(-8px) rotate(12deg)}}
+@keyframes nBrilla{to{opacity:.2}}
+#nervy .libreta,#nervy .cel,#nervy .flash{display:none}
+#nervy .tronco{transition:transform .35s}
+#nervy .p1,#nervy .p2{transition:transform .35s}
+#nervy .ojos{transform-origin:20px 17px;animation:nParpa 3s infinite}
+#nervy .cabeza{transform-origin:20px 26px}
+#nervy.mira .tronco,#nervy.escribe .tronco{transform:translateY(9px)}
+#nervy.mira .cabeza{animation:nCurioso 3.5s ease-in-out infinite}
+#nervy.mira .b1{transform:rotate(-30deg)}#nervy.mira .b2{transform:rotate(30deg)}
+#nervy.escribe .libreta{display:inline}
+#nervy.escribe .b1{transform:rotate(-45deg)}
+#nervy.escribe .b2{animation:nMano .25s infinite alternate}
+#nervy.escribe .lapiz{animation:nLapiz .25s infinite alternate}
+#nervy.escribe .renglon{animation:nLinea 3s linear infinite}
+#nervy.escribe .cabeza{animation:nAsiente 1.5s ease-in-out infinite}
+#nervy.selfie .cel{display:inline}
+#nervy.selfie .b2{transform:rotate(-110deg)}
+#nervy.selfie .b1{animation:nPaz 4s infinite}
+#nervy.selfie .cabeza{animation:nPosa 4s infinite}
+#nervy.selfie .flash{display:inline;opacity:0;animation:nFlash 2s infinite}
+#nervy.saluda .b2{animation:nSaluda .35s ease-in-out infinite alternate}
+@keyframes nParpa{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes nCurioso{0%,100%{transform:translateY(1px) rotate(-10deg)}50%{transform:translateY(2px) rotate(10deg)}}
+@keyframes nMano{from{transform:rotate(35deg)}to{transform:rotate(52deg)}}
+@keyframes nLapiz{to{transform:translate(-3px,1px)}}
+@keyframes nLinea{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes nAsiente{50%{transform:translateY(2px)}}
+@keyframes nPaz{0%,45%{transform:none}55%,95%{transform:rotate(130deg)}}
+@keyframes nPosa{0%,45%{transform:rotate(-10deg)}55%,95%{transform:rotate(12deg)}}
+@keyframes nFlash{0%,80%,100%{opacity:0}86%{opacity:1}}
+@keyframes nSaluda{from{transform:rotate(-120deg)}to{transform:rotate(-155deg)}}
+#nervy{transition-timing-function:linear}
+#nervy .p1,#nervy .p2,#nervy .r1,#nervy .r2,#nervy .a1,#nervy .a2,#nervy .b1,#nervy .b2{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+#nervy .tronco{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+#nervy .pelo{transform-box:view-box;transform-origin:20px 14px;animation:nPelo 3s ease-in-out infinite}
+#nervy .falda{transform-box:view-box;transform-origin:20px 36px;animation:nFalda 3s ease-in-out infinite}
+#nervy .cabeza{transition:transform .3s}
+#nervy.camina .p1{animation:nMuslo .8s linear infinite}
+#nervy.camina .p2{animation:nMuslo .8s linear -.4s infinite}
+#nervy.camina .r1{animation:nRodilla .8s linear infinite}
+#nervy.camina .r2{animation:nRodilla .8s linear -.4s infinite}
+#nervy.camina .b1{animation:nBrazo .8s ease-in-out -.4s infinite}
+#nervy.camina .b2{animation:nBrazo .8s ease-in-out infinite}
+#nervy.camina .a1,#nervy.camina .a2{animation:nCodo .4s ease-in-out infinite alternate}
+#nervy.camina .tronco{animation:nRebote .4s ease-in-out infinite}
+#nervy.camina .cabeza{transform:translateX(1.5px) rotate(4deg)}
+#nervy.camina .pelo,#nervy.camina .falda{animation-duration:.4s}
+#nervy.mira .tronco,#nervy.escribe .tronco{transform:translateY(8px)}
+#nervy.mira .p1,#nervy.escribe .p1{transform:rotate(65deg)}
+#nervy.mira .r1,#nervy.escribe .r1{transform:rotate(-120deg)}
+#nervy.mira .p2,#nervy.escribe .p2{transform:rotate(-65deg)}
+#nervy.mira .r2,#nervy.escribe .r2{transform:rotate(120deg)}
+#nervy.mira .a1{transform:rotate(-55deg)}#nervy.mira .a2{transform:rotate(55deg)}
+#nervy.escribe .a1{transform:rotate(-50deg)}
+#nervy.selfie .a2{transform:rotate(-25deg)}
+#nervy.saluda .a2{animation:nAntebrazo .3s ease-in-out infinite alternate}
+#nervy.tel .todo{animation:nBrinco .8s ease-in-out infinite}
+#nervy.tel .p1,#nervy.meta .p1{animation:nEncoge .8s ease-in-out infinite}
+#nervy.tel .p2,#nervy.meta .p2{animation:nEncoge .8s ease-in-out infinite reverse}
+@keyframes nMuslo{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+@keyframes nRodilla{0%,50%,100%{transform:rotate(5deg)}75%{transform:rotate(50deg)}}
+@keyframes nBrazo{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes nCodo{from{transform:rotate(-8deg)}to{transform:rotate(-28deg)}}
+@keyframes nRebote{0%,100%{transform:translateY(1px)}50%{transform:translateY(-1.5px)}}
+@keyframes nPelo{50%{transform:rotate(2.5deg) translateY(-.4px)}}
+@keyframes nFalda{50%{transform:scaleX(1.1) skewX(4deg)}}
+@keyframes nAntebrazo{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes nEncoge{0%,100%{transform:none}50%{transform:rotate(20deg)}}
+@keyframes nBrinco{0%,100%{transform:scale(1.1,.88)}20%{transform:scale(.93,1.08)}50%{transform:translateY(-12px)}80%{transform:scale(.95,1.05)}}
+#nervy .x{display:none}
+#nervy .cosa,#nervy .orbe,#nervy .zzz text{transform-box:fill-box;transform-origin:center}
+#nervy.sienta .sombra,#nervy.duerme .sombra{display:none}
+#nervy.sienta .tronco,#nervy.duerme .tronco{transform:translateY(10px)}
+#nervy.sienta .p1,#nervy.duerme .p1{transform:translateY(9px) rotate(12deg)}
+#nervy.sienta .p2,#nervy.duerme .p2{transform:translateY(9px) rotate(-12deg)}
+#nervy.sienta .r1{animation:nColgar 1.4s ease-in-out infinite alternate}
+#nervy.sienta .r2{animation:nColgar 1.4s ease-in-out infinite alternate-reverse}
+#nervy.sienta .cabeza{animation:nCurioso 6s ease-in-out infinite}
+#nervy.duerme .cabeza{animation:nSueno 3s ease-in-out infinite}
+#nervy.duerme .ojos{animation:none;transform:scaleY(.12)}
+#nervy.duerme .zzz{display:inline}
+#nervy.duerme .zzz text{animation:nSube 2s ease-out infinite}
+#nervy.duerme .zzz text+text{animation-delay:1s}
+#nervy.aburrido .puntos{display:inline;animation:nBrilla 1s infinite alternate}
+#nervy.aburrido .cabeza{animation:nSueno 4s ease-in-out infinite}
+#nervy.aburrido .ojos{animation:none;transform:scaleY(.55)}
+#nervy.aburrido .r2{animation:nColgar .3s infinite alternate}
+#nervy.aburrido .b1{transform:rotate(12deg)}#nervy.aburrido .b2{transform:rotate(-12deg)}
+#nervy.enojado .vena{display:inline;animation:nBrilla .25s infinite alternate}
+#nervy.enojado .todo{animation:nTiembla .12s linear infinite}
+#nervy.enojado .p2{animation:nPisa .45s ease-in infinite}
+#nervy.enojado .a1{transform:rotate(-100deg)}#nervy.enojado .a2{transform:rotate(100deg)}
+#nervy.enojado .cabeza path[d^="M17"]{fill:#e0503a}
+#nervy.estira .b1{transform:rotate(160deg)}#nervy.estira .b2{transform:rotate(-160deg)}
+#nervy.estira .todo{animation:nEstira 2s ease-in-out infinite}
+#nervy.estira .bostezo{display:inline;animation:nBostezo 2s infinite}
+#nervy.estira .ojos{animation:none;transform:scaleY(.15)}
+#nervy.estira .seria,#nervy.duerme .feliz{display:none}
+#nervy.crea .magia,#nervy.crea .feliz{display:inline}
+#nervy.crea .seria{display:none}
+#nervy.crea .a1{transform:rotate(-75deg)}#nervy.crea .a2{transform:rotate(75deg)}
+#nervy.crea .orbe{animation:nOrbe 8s ease-out forwards}
+#nervy.crea .cosa{animation:nCosa 8s ease-out forwards}
+@keyframes nColgar{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes nSueno{0%,100%{transform:rotate(-6deg)}50%{transform:translateY(2.5px) rotate(14deg)}}
+@keyframes nSube{from{transform:none;opacity:1}to{transform:translate(5px,-9px);opacity:0}}
+@keyframes nTiembla{50%{transform:translateX(1px)}}
+@keyframes nPisa{50%{transform:rotate(-30deg) translateY(-3px)}}
+@keyframes nEstira{50%{transform:scale(.94,1.1)}}
+@keyframes nBostezo{0%,20%,100%{transform:scale(0);transform-origin:20px 23px}50%,70%{transform:none}}
+@keyframes nOrbe{0%{transform:scale(0)}25%{transform:scale(1.3)}35%,100%{transform:scale(0)}}
+@keyframes nCosa{0%,28%{transform:scale(0)}40%{transform:translateY(-4px) scale(1.5)}55%{transform:translateY(0) scale(1.1)}75%{transform:translateY(-5px) scale(1.1)}90%{transform:translateY(0) scale(1.1)}100%{transform:scale(0)}}
+#nervy{pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#nglobo{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#222;border:1.5px solid #222;border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+#nglobo.ver{opacity:1}#nglobo.izqd{left:0;transform:none}#nglobo.der{left:auto;right:0;transform:none}
+#nervy.camina.escribe .b1,#nervy.camina.escribe .a2,#nervy.camina.selfie .a1,#nervy.camina.selfie .a2{animation:none}
+#nervy.camina.escribe .b2{animation:nMano .25s infinite alternate}
+#nervy.camina.selfie .b2{animation:none;transform:rotate(-110deg)}
+#nervy.camina.escribe .a1{transform:rotate(-50deg)}
+#nervy.colgado .sombra{display:none}
+#nervy.colgado .todo{animation:nPendulo .6s ease-in-out infinite alternate;transform-origin:20px 6px}
+#nervy.colgado .p1{animation:nColgar .25s infinite alternate}
+#nervy.colgado .p2{animation:nColgar .25s infinite alternate-reverse}
+#nervy.colgado .b1{transform:rotate(130deg)}#nervy.colgado .b2{transform:rotate(-130deg)}
+#nervy.colgado .bostezo{display:inline}#nervy.colgado .seria{display:none}
+#nervy.risa .feliz{display:inline}#nervy.risa .seria{display:none}
+#nervy.risa .ojos{animation:none;transform:scaleY(.2)}
+#nervy.risa .todo{animation:nRisa .25s ease-in-out infinite}
+#nervy.risa .a1{transform:rotate(-80deg)}#nervy.risa .a2{transform:rotate(80deg)}
+@keyframes nPendulo{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes nRisa{50%{transform:translateY(-2px) rotate(4deg)}}
+#nervy .ojos{transition:translate .2s}
+#nervy.cae .sombra,#nervy.sube .sombra,#nervy.golpe .sombra{display:none}
+#nervy.cae .todo{transform-origin:20px 30px;animation:nVuelo .7s ease-in-out infinite alternate}
+#nervy.cae .b1{animation:nAleteoI .18s infinite alternate}#nervy.cae .b2{animation:nAleteoD .18s infinite alternate}
+#nervy.cae .p1{animation:nColgar .2s infinite alternate}#nervy.cae .p2{animation:nColgar .2s infinite alternate-reverse}
+#nervy.cae .bostezo,#nervy.golpe .bostezo{display:inline}#nervy.cae .seria,#nervy.golpe .seria{display:none}
+#nervy.cae .pelo{transform:translateY(-3px);animation:none}
+#nervy.cae .falda{animation:none;transform:scale(1.5,.8)}
+#nervy.golpe .todo{animation:none;transform-origin:20px 50px;transform:rotate(-88deg)}
+#nervy.golpe .ojos,#nervy.mareado .ojos{animation:none;transform:scaleY(.15)}
+#nervy.golpe .estrellas,#nervy.mareado .estrellas{display:inline;animation:nBrilla .25s infinite alternate}
+#nervy.mareado .todo{animation:nPendulo 1s ease-in-out infinite alternate;transform-origin:20px 56px}
+#nervy.sube .b1{transform:rotate(155deg)}#nervy.sube .b2{transform:rotate(-155deg)}
+#nervy.sube .p1,#nervy.sube .p2{animation:nColgar .3s infinite alternate}
+@keyframes nVuelo{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes nAleteoI{from{transform:rotate(80deg)}to{transform:rotate(165deg)}}
+@keyframes nAleteoD{from{transform:rotate(-165deg)}to{transform:rotate(-80deg)}}
+#nervy{transition-timing-function:cubic-bezier(.3,.15,.7,.85)}
+#nervy svg{transition:transform .3s cubic-bezier(.3,1.5,.5,1),filter .3s;transform-origin:50% 0}
+#nervy.enojado svg{transform:scale(1.4);filter:drop-shadow(0 0 5px #ff2d00)}
+#nervy.enojado .cabeza path[d^="M11 14"]{fill:#ff7a66}
+#nervy.enojado .furia,#nervy.enojado .humo,#nervy.enojado .polvo{display:inline}
+#nervy.enojado .seria,#nervy.enojado .feliz{display:none}
+#nervy.enojado .ojos{animation:none;transform:scaleY(.65)}
+#nervy.enojado .todo{transform-origin:20px 56px;animation:nBerrinche 1s ease-in-out infinite}
+#nervy.enojado .cabeza{animation:nGrita .16s linear infinite alternate}
+#nervy.enojado .b1{animation:nPunoI .2s ease-in-out infinite alternate}
+#nervy.enojado .b2{animation:nPunoD .2s ease-in-out -.2s infinite alternate}
+#nervy.enojado .a1{transform:rotate(65deg)}#nervy.enojado .a2{transform:rotate(-65deg)}
+#nervy.enojado .b1 circle,#nervy.enojado .b2 circle{r:2.8px}
+#nervy.enojado .p1{animation:nPisaI 1s ease-in infinite}
+#nervy.enojado .p2{animation:nPisaD 1s ease-in infinite}
+#nervy.enojado .h1{animation:nHumoI .7s ease-out infinite}
+#nervy.enojado .h2{animation:nHumoD .7s ease-out .35s infinite}
+#nervy.enojado .polvo{opacity:0;animation:nPolvo .5s ease-out infinite}
+#nervy.camina .p1{animation:nMuslo .8s ease-in-out infinite}
+#nervy.camina .p2{animation:nMuslo .8s ease-in-out -.4s infinite}
+#nervy.camina .tronco{animation:nRebote .4s cubic-bezier(.4,0,.6,1) infinite}
+#nervy.camina .cabeza{animation:nCabeceo .4s ease-in-out -.1s infinite}
+#nervy.camina .todo{animation:nInclina .8s ease-in-out infinite}
+@keyframes nBerrinche{0%{transform:scale(1.12,.86)}25%{transform:translateY(-9px) scale(.94,1.08) rotate(-6deg)}50%{transform:scale(1.15,.84)}58%{transform:translateX(-2px) rotate(3deg)}66%{transform:translateX(2px) rotate(-3deg)}74%{transform:translateX(-2px) rotate(3deg)}85%,100%{transform:scale(1.04,.95)}}
+@keyframes nGrita{from{transform:translateX(-1.2px) rotate(-7deg)}to{transform:translateX(1.2px) rotate(7deg)}}
+@keyframes nPunoI{from{transform:rotate(70deg)}to{transform:rotate(130deg)}}
+@keyframes nPunoD{from{transform:rotate(-70deg)}to{transform:rotate(-130deg)}}
+@keyframes nPisaI{0%,50%,100%{transform:none}25%{transform:rotate(40deg) translateY(-3px)}}
+@keyframes nPisaD{0%,50%,100%{transform:none}75%{transform:rotate(-40deg) translateY(-3px)}}
+@keyframes nHumoI{from{transform:translate(5px,3px);opacity:1}to{transform:translate(-7px,-9px);opacity:0}}
+@keyframes nHumoD{from{transform:translate(-5px,3px);opacity:1}to{transform:translate(7px,-9px);opacity:0}}
+@keyframes nPolvo{0%{opacity:.9;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes nCabeceo{0%,100%{transform:translateX(1.5px) rotate(2deg)}50%{transform:translate(1.5px,.8px) rotate(6deg)}}
+@keyframes nInclina{0%,100%{transform:rotate(1deg)}50%{transform:rotate(5deg)}}
+
+/* vida en reposo */
+#nervy .tronco{transform-origin:20px 40px;animation:nPecho 3.4s ease-in-out infinite}
+#nervy .cabeza{animation:nVistazo 9s ease-in-out infinite}
+#nervy .b1{animation:nSoltar 3.4s ease-in-out infinite}#nervy .b2{animation:nSoltar 3.4s ease-in-out -1.7s infinite}
+@keyframes nPecho{50%{scale:1.025 1.015;translate:0 -.4px}}
+@keyframes nVistazo{0%,20%,100%{rotate:0deg;translate:0}28%,42%{rotate:-6deg;translate:-.8px}52%,60%{rotate:0deg}68%,82%{rotate:6deg;translate:.8px}}
+@keyframes nSoltar{50%{rotate:3deg}}
+/* caminar */
+#nervy.camina .p1,#nervy.camina .p2{animation:nPiernaR .9s linear infinite}
+#nervy.camina .r1,#nervy.camina .r2{animation:nRodillaR .9s linear infinite}
+#nervy.camina .p2,#nervy.camina .r2{animation-delay:-.45s}
+#nervy.camina .b1{animation:nBrazoR .9s ease-in-out -.45s infinite}#nervy.camina .b2{animation:nBrazoR .9s ease-in-out infinite}
+#nervy.camina .tronco{animation:nPesoR .45s ease-in-out infinite}
+#nervy.camina .todo{animation:nBalanceo .9s ease-in-out infinite}
+@keyframes nPiernaR{0%{transform:rotate(-26deg)}12%{transform:rotate(-18deg)}25%{transform:rotate(-4deg)}38%{transform:rotate(12deg)}50%{transform:rotate(24deg)}62%{transform:rotate(8deg)}75%{transform:rotate(-14deg)}88%{transform:rotate(-28deg)}100%{transform:rotate(-26deg)}}
+@keyframes nRodillaR{0%{transform:rotate(4deg)}12%{transform:rotate(16deg)}25%{transform:rotate(6deg)}50%{transform:rotate(10deg)}62%{transform:rotate(42deg)}75%{transform:rotate(58deg)}88%{transform:rotate(24deg)}100%{transform:rotate(4deg)}}
+@keyframes nBrazoR{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes nPesoR{0%,100%{transform:translateY(1.2px)}50%{transform:translateY(-1.4px)}}
+@keyframes nBalanceo{0%,100%{transform:rotate(2deg)}50%{transform:rotate(4.5deg)}}
+/* estiramiento completo */
+#nervy.estira .todo{animation:eCuerpo 9s ease-in-out both}
+#nervy.estira .b1{animation:eBrazoI 9s ease-in-out both}#nervy.estira .b2{animation:eBrazoD 9s ease-in-out both}
+#nervy.estira .p1{animation:ePiernaI 9s ease-in-out both}#nervy.estira .p2{animation:ePiernaD 9s ease-in-out both}
+#nervy.estira .r1{animation:eRodI 9s ease-in-out both}#nervy.estira .r2{animation:eRodD 9s ease-in-out both}
+#nervy.estira .tronco{animation:eTronco 9s ease-in-out both}
+#nervy.estira .bostezo{animation:eBostezo 9s both;transform-origin:20px 23px}
+@keyframes eCuerpo{0%,100%{transform:none}12%,20%{transform:scale(.94,1.1)}28%{transform:rotate(-13deg)}38%{transform:rotate(13deg)}46%,64%{transform:none}92%{transform:translateY(-4px)}}
+@keyframes eBostezo{0%,8%,26%,100%{transform:scale(0)}14%,21%{transform:scale(1.2)}}
+@keyframes eTronco{0%,44%,64%,100%{transform:none}50%,58%{transform:translateY(8px) scale(1.03,.86)}}
+@keyframes eBrazoI{0%,100%{transform:rotate(0deg)}12%,40%{transform:rotate(165deg)}50%,58%{transform:rotate(12deg)}66%,84%{transform:rotate(80deg)}90%{transform:rotate(140deg)}95%{transform:rotate(20deg)}}
+@keyframes eBrazoD{0%,100%{transform:rotate(0deg)}12%,40%{transform:rotate(-165deg)}50%,58%{transform:rotate(-12deg)}66%,84%{transform:rotate(-80deg)}90%{transform:rotate(-140deg)}95%{transform:rotate(-20deg)}}
+@keyframes ePiernaI{0%,64%,76%,100%{transform:rotate(0deg)}68%,73%{transform:rotate(40deg)}}
+@keyframes eRodI{0%,64%,76%,100%{transform:rotate(0deg)}68%,73%{transform:rotate(-95deg)}}
+@keyframes ePiernaD{0%,76%,88%,100%{transform:rotate(0deg)}80%,85%{transform:rotate(-40deg)}}
+@keyframes eRodD{0%,76%,88%,100%{transform:rotate(0deg)}80%,85%{transform:rotate(95deg)}}
+/* regaño: parado, manos en la cintura, zapatea */
+#nervy.regana .b1{animation:none;transform:rotate(38deg)}#nervy.regana .a1{transform:rotate(-85deg)}
+#nervy.regana .b2{animation:none;transform:rotate(-38deg)}#nervy.regana .a2{transform:rotate(85deg)}
+#nervy.regana .furia{display:inline}#nervy.regana .seria{display:none}
+#nervy.regana .cabeza{animation:gNiega .7s ease-in-out 3}
+#nervy.regana .p2{animation:gZapatea .45s ease-in-out infinite}
+@keyframes gNiega{25%{transform:rotate(-9deg) translateX(-1px)}75%{transform:rotate(9deg) translateX(1px)}}
+@keyframes gZapatea{50%{transform:rotate(-13deg) translateY(-1.5px)}}
+/* baila */
+#nervy.baila .todo{animation:bCadera 1s ease-in-out infinite}
+#nervy.baila .b1{animation:bArriba 1s ease-in-out infinite}#nervy.baila .b2{animation:bArriba2 1s ease-in-out infinite}
+#nervy.baila .a1,#nervy.baila .a2{animation:nCodo .5s infinite alternate}
+#nervy.baila .p1{animation:nPisaI 1s infinite}#nervy.baila .p2{animation:nPisaD 1s infinite}
+#nervy.baila .feliz,#nervy.ejercicio .feliz{display:inline}#nervy.baila .seria,#nervy.ejercicio .seria{display:none}
+@keyframes bCadera{25%{transform:translateX(-3px) rotate(-7deg)}50%{transform:translateY(-3px)}75%{transform:translateX(3px) rotate(7deg)}}
+@keyframes bArriba{0%,100%{transform:rotate(40deg)}50%{transform:rotate(130deg)}}
+@keyframes bArriba2{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-40deg)}}
+/* saltos de tijera */
+#nervy.ejercicio .todo{animation:jSalto .7s ease-in-out infinite}
+#nervy.ejercicio .b1{animation:jB1 .7s ease-in-out infinite}#nervy.ejercicio .b2{animation:jB2 .7s ease-in-out infinite}
+#nervy.ejercicio .p1{animation:jP1 .7s ease-in-out infinite}#nervy.ejercicio .p2{animation:jP2 .7s ease-in-out infinite}
+@keyframes jSalto{25%,75%{transform:translateY(-7px)}0%,50%,100%{transform:scale(1.05,.95)}}
+@keyframes jB1{50%{transform:rotate(150deg)}}@keyframes jB2{50%{transform:rotate(-150deg)}}
+@keyframes jP1{50%{transform:rotate(25deg)}}@keyframes jP2{50%{transform:rotate(-25deg)}}
+/* mira su reloj */
+#nervy.reloj .b1{animation:none;transform:rotate(-20deg)}#nervy.reloj .a1{transform:rotate(-110deg)}
+#nervy.reloj .cabeza{transform:rotate(-12deg) translateY(1.5px)}#nervy.reloj .p2{animation:gZapatea .8s infinite}
+/* se rasca la cabeza pensando */
+#nervy.piensa .b2{animation:none;transform:rotate(-125deg)}#nervy.piensa .a2{animation:rRasca .25s infinite alternate}
+#nervy.piensa .cabeza{transform:rotate(9deg)}
+@keyframes rRasca{from{transform:rotate(-70deg)}to{transform:rotate(-95deg)}}
+/* estornudo */
+#nervy.estornuda .todo{transform-origin:20px 56px;animation:sTodo 2s ease-in 2}
+#nervy.estornuda .cabeza{animation:sCab 2s ease-in 2}#nervy.estornuda .b2{animation:sBrazo 2s ease-in 2}
+#nervy.estornuda .ojos{animation:none;transform:scaleY(.2)}
+@keyframes sTodo{45%{transform:rotate(-7deg)}58%{transform:rotate(16deg) scale(1.05,.93)}75%{transform:none}}
+@keyframes sCab{45%{transform:rotate(-14deg)}58%{transform:translateY(3px) rotate(18deg)}75%{transform:none}}
+@keyframes sBrazo{40%,70%{transform:rotate(-95deg)}}
+
+/* levantarse */
+#nervy.levanta .sombra,#nervy.desaparece .sombra{display:none}
+#nervy.levanta .todo{transform-origin:20px 50px;animation:lCuerpo 1.9s ease-in-out both}
+#nervy.levanta .b1{animation:lBrazoI 1.9s ease-in-out both}#nervy.levanta .b2{animation:lBrazoD 1.9s ease-in-out both}
+#nervy.levanta .r1{animation:lRodI 1.9s both}#nervy.levanta .r2{animation:lRodD 1.9s both}
+#nervy.levanta .cabeza{animation:lCabeza 1.9s both}
+@keyframes lCuerpo{0%{transform:rotate(-88deg)}22%{transform:rotate(-68deg) translateY(2px)}48%{transform:rotate(-22deg) translateY(7px) scale(1.05,.85)}66%{transform:translateY(7px) scale(1.12,.78)}82%{transform:translateY(-3px) scale(.95,1.07)}100%{transform:none}}
+@keyframes lBrazoI{0%{transform:rotate(100deg)}30%,55%{transform:rotate(45deg)}80%,100%{transform:none}}
+@keyframes lBrazoD{0%{transform:rotate(-100deg)}30%,55%{transform:rotate(-45deg)}80%,100%{transform:none}}
+@keyframes lRodI{0%,100%{transform:none}45%,66%{transform:rotate(55deg)}}
+@keyframes lRodD{0%,100%{transform:none}45%,66%{transform:rotate(-55deg)}}
+@keyframes lCabeza{0%,75%{transform:none}82%{transform:rotate(-14deg)}90%{transform:rotate(14deg)}100%{transform:none}}
+/* hechizo y teletransporte */
+#nervy.hechizo .hz,#nervy.desaparece .hz,#nervy.aparece .hz{display:inline}
+#nervy.hechizo svg{filter:drop-shadow(0 0 6px #a855f7)}
+#nervy.hechizo .todo{animation:hFlota 1.8s ease-in-out both}
+#nervy.hechizo .b1{animation:hBrazoI 1.8s ease-in-out both}#nervy.hechizo .b2{animation:hBrazoD 1.8s ease-in-out both}
+#nervy.hechizo .a1{animation:nCodo .2s infinite alternate}#nervy.hechizo .a2{animation:nCodo .2s infinite alternate-reverse}
+#nervy.hechizo .pelo,#nervy.hechizo .falda{animation-duration:.25s}
+#nervy .runa{transform-origin:20px 57px;animation:hRuna .6s linear infinite}
+#nervy .destellos{transform-origin:20px 30px;animation:hGira 1s linear infinite}
+#nervy.desaparece .todo{transform-origin:20px 35px;animation:hFuera .55s ease-in forwards}
+#nervy.aparece .todo{transform-origin:20px 35px;animation:hDentro .7s ease-out both}
+@keyframes hFlota{35%{transform:translateY(2px) scale(1.06,.93)}65%,90%{transform:translateY(-9px)}}
+@keyframes hBrazoI{25%{transform:rotate(-50deg)}55%,100%{transform:rotate(155deg)}}
+@keyframes hBrazoD{25%{transform:rotate(50deg)}55%,100%{transform:rotate(-155deg)}}
+@keyframes hRuna{50%{scale:1.15;opacity:.5}to{stroke-dashoffset:-14}}
+@keyframes hGira{to{transform:rotate(360deg)}}
+@keyframes hFuera{to{transform:scale(0,1.7) translateY(-8px);opacity:0}}
+@keyframes hDentro{0%{transform:scale(0,1.7);opacity:0}60%{transform:scale(1.18,.86);opacity:1}100%{transform:none}}
+/* conversación: asomarse y señalar */
+#nervy.asoma .todo{transform-origin:20px 56px;animation:cAsoma 1.4s ease-in-out infinite}
+#nervy.asoma .cabeza{animation:nCurioso 1.4s ease-in-out infinite}
+#nervy.asoma .b1{animation:none;transform:rotate(35deg)}#nervy.asoma .a1{transform:rotate(-80deg)}
+#nervy.senalaI .todo,#nervy.senalaD .todo{animation:cRebote .6s ease-in-out infinite}
+#nervy.senalaI .b1{animation:cPuntoI .6s ease-in-out infinite}#nervy.senalaD .b2{animation:cPuntoD .6s ease-in-out infinite}
+#nervy.senalaI .feliz,#nervy.senalaD .feliz{display:inline}#nervy.senalaI .seria,#nervy.senalaD .seria{display:none}
+@keyframes cAsoma{50%{transform:rotate(9deg) translateY(2px)}}
+@keyframes cRebote{50%{transform:translateY(-4px)}}
+@keyframes cPuntoI{0%,100%{transform:rotate(80deg)}50%{transform:rotate(108deg)}}
+@keyframes cPuntoD{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(-108deg)}}
+
+/* reposo con cambio de peso */
+#nervy .todo{animation:vReposo 4.8s ease-in-out infinite}
+@keyframes vReposo{0%,100%{transform:none}20%{transform:translateX(-1.6px) rotate(-3deg)}30%{transform:translateX(-1.6px) rotate(-3deg) scale(1.02,.97)}50%{transform:scale(.98,1.03)}70%,80%{transform:translateX(1.6px) rotate(3deg)}}
+/* caminata de perfil */
+#nervy .z1{transform-box:view-box;transform-origin:17px 54.6px}
+#nervy.camina .z1{transform:scaleX(-1)}
+#nervy.camina .p1{translate:2.4px 0}#nervy.camina .p2{translate:-2.4px 0}
+#nervy.camina .b1{translate:5px 0}#nervy.camina .b2{translate:-5px 0}
+#nervy.camina .a1,#nervy.camina .a2{animation:vCodo .9s ease-in-out -.1s infinite}
+#nervy.camina .a1{animation-delay:-.55s}
+#nervy.camina .tronco{scale:.86 1;animation:vPaso .45s ease-in-out infinite}
+#nervy.camina .cabeza{animation:vCabeza .45s ease-in-out -.08s infinite}
+@keyframes vCodo{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-55deg)}}
+@keyframes vPaso{0%,100%{transform:translateY(1.8px)}55%{transform:translateY(-1.8px)}}
+@keyframes vCabeza{0%,100%{transform:translate(1.8px,.9px) rotate(5deg)}55%{transform:translate(1.8px,-.5px) rotate(1deg)}}
+/* frenada: aplasta, rebota y los brazos siguen */
+#nervy.llega .todo{animation:vLlega .55s ease-out}
+#nervy.llega .b1{animation:vSigueI .55s ease-out}#nervy.llega .b2{animation:vSigueD .55s ease-out}
+@keyframes vLlega{0%{transform:rotate(7deg)}30%{transform:rotate(-4deg) scale(1.1,.88)}65%{transform:scale(.96,1.05)}100%{transform:none}}
+@keyframes vSigueI{35%{transform:rotate(-38deg)}70%{transform:rotate(14deg)}}
+@keyframes vSigueD{35%{transform:rotate(-48deg)}70%{transform:rotate(10deg)}}
+/* boca al hablar */
+#nervy.habla .bostezo{display:inline;transform-origin:20px 23px;animation:vBoca .19s ease-in-out infinite alternate}
+#nervy.habla .seria,#nervy.habla .feliz{display:none}
+@keyframes vBoca{from{transform:scale(.9,.15)}to{transform:scale(1.15,.95)}}
+/* soltado en su lugar: toma impulso, gira y cae parado */
+#nervy.gira .sombra{display:inline}
+#nervy.gira .todo{transform-origin:20px 56px;animation:vGiro 1.3s ease-in-out both}
+#nervy.gira .b1{animation:vAlasI 1.3s ease-in-out both}#nervy.gira .b2{animation:vAlasD 1.3s ease-in-out both}
+@keyframes vGiro{15%{transform:scale(1.15,.82)}30%{transform:translateY(-14px) scale(-1,1.08)}45%{transform:translateY(-18px)}60%{transform:translateY(-10px) scale(-1,1)}75%{transform:scale(1.18,.8)}88%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes vAlasI{15%{transform:rotate(-20deg)}35%,60%{transform:rotate(105deg)}80%{transform:rotate(20deg)}}
+@keyframes vAlasD{15%{transform:rotate(20deg)}35%,60%{transform:rotate(-105deg)}80%{transform:rotate(-20deg)}}
+
+#nervy.camina :is(.todo,.tronco,.cabeza,.p1,.p2,.r1,.r2,.b1,.b2,.a1,.a2,.z1,.z2){animation:none;transition:none;translate:none;scale:none}
+#nervy.camina :is(.p1,.r1,.b1){filter:brightness(.72)}
+#nervy .z2{transform-box:view-box;transform-origin:23px 54.6px}
+
+#nervy .come .mesa,#nervy.come .mesa,#nervy.come .bocado,#nervy.bebe .taza,#nervy.lee .libro,#nervy.balon .pelota,#nervy.barre .escoba,#nervy.musica .audif,#nervy.cepilla .cepillo,#nervy.guitarra .guit,#nervy.cama .cama,#nervy.cama .zzz{display:inline}
+#nervy.come .b2,#nervy.bebe .b2,#nervy.cepilla .b2{animation:none;transform:none}
+#nervy.come .a2{animation:aCome 1.8s ease-in-out infinite}
+#nervy.come .b1{animation:none;transform:rotate(-20deg)}
+#nervy.come .cabeza{animation:aCabCome 1.8s ease-in-out infinite}
+#nervy.come .bostezo{display:inline;transform-origin:20px 23px;animation:vBoca .3s infinite alternate}#nervy.come .seria{display:none}
+@keyframes aCome{0%,12%,100%{transform:rotate(60deg)}40%,60%{transform:rotate(160deg)}}
+@keyframes aCabCome{45%,60%{transform:translateY(2px) rotate(5deg)}}
+#nervy.bebe .a2{animation:aBebe 3.2s ease-in-out infinite}#nervy.bebe .cabeza{animation:aTrago 3.2s ease-in-out infinite}
+@keyframes aBebe{0%,20%,100%{transform:rotate(70deg)}45%,70%{transform:rotate(162deg)}}
+@keyframes aTrago{0%,30%,85%,100%{transform:none}50%,68%{transform:rotate(-12deg) translateY(-1px)}}
+#nervy.cepilla .a2{animation:aCepi .2s ease-in-out infinite alternate}
+@keyframes aCepi{from{transform:rotate(148deg)}to{transform:rotate(172deg)}}
+#nervy.lee .b1{animation:none;transform:rotate(-25deg)}#nervy.lee .b2{animation:none;transform:rotate(25deg)}
+#nervy.lee .a1{transform:rotate(-70deg)}#nervy.lee .a2{transform:rotate(70deg)}
+#nervy.lee .cabeza{animation:aLee 3s ease-in-out infinite}
+@keyframes aLee{0%,100%{transform:translate(-1.2px,2px) rotate(-5deg)}50%{transform:translate(1.2px,2px) rotate(5deg)}}
+#nervy.balon .pelota{transform-origin:31px 53px;animation:aBola 1s ease-in-out infinite}
+#nervy.balon .p2{animation:aPatea 1s ease-in-out infinite}#nervy.balon .b1{animation:nBrazo 1s infinite}#nervy.balon .b2{animation:nBrazo 1s -.5s infinite}
+@keyframes aBola{0%,100%{transform:none}50%{transform:translate(6px,-24px) rotate(200deg)}}
+@keyframes aPatea{0%,100%{transform:rotate(-40deg)}40%,70%{transform:rotate(10deg)}}
+#nervy.barre .todo{animation:aBarreT 1s ease-in-out infinite}#nervy.barre .b1,#nervy.barre .b2,#nervy.barre .escoba{animation:aBarre 1s ease-in-out infinite}
+#nervy.barre .escoba{transform-origin:20px 30px}
+@keyframes aBarre{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes aBarreT{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+#nervy.musica .todo{animation:bCadera 1.2s ease-in-out infinite}#nervy.musica .cabeza{animation:nAsiente .6s infinite}
+#nervy.musica .ojos,#nervy.medita .ojos,#nervy.cama .ojos{animation:none;transform:scaleY(.12)}
+#nervy.guitarra .b1{animation:none;transform:rotate(30deg)}#nervy.guitarra .a1{transform:rotate(-55deg)}
+#nervy.guitarra .b2{animation:none}#nervy.guitarra .a2{animation:aRasga .3s ease-in-out infinite alternate}
+#nervy.guitarra .cabeza{animation:nCurioso 2s infinite}
+@keyframes aRasga{from{transform:rotate(40deg)}to{transform:rotate(75deg)}}
+#nervy.medita .todo{animation:aFlota 3s ease-in-out infinite}
+#nervy.medita .p1{transform:rotate(70deg)}#nervy.medita .r1{transform:rotate(-140deg)}
+#nervy.medita .p2{transform:rotate(-70deg)}#nervy.medita .r2{transform:rotate(140deg)}
+#nervy.medita .b1{animation:none;transform:rotate(30deg)}#nervy.medita .b2{animation:none;transform:rotate(-30deg)}
+@keyframes aFlota{50%{transform:translateY(-8px)}}
+#nervy.boxea .b1{animation:aGolpeI .5s ease-in-out infinite}#nervy.boxea .b2{animation:aGolpeD .5s ease-in-out -.25s infinite}
+#nervy.boxea .todo{animation:cRebote .5s infinite}
+@keyframes aGolpeI{50%{transform:rotate(100deg)}}@keyframes aGolpeD{50%{transform:rotate(-100deg)}}
+/* durmiendo en cama */
+#nervy.cama .sombra{display:none}
+#nervy.cama .todo{transform-origin:20px 50px;animation:none;transform:rotate(-90deg)}
+#nervy.cama .b1,#nervy.cama .b2,#nervy.cama .cabeza,#nervy.cama .tronco{animation:none}
+#nervy.cama .manta{transform-origin:8px 52px;animation:aManta 3.5s ease-in-out infinite}
+#nervy.cama .zzz text{animation:nSube 2.5s ease-out infinite;transform:none}#nervy.cama .zzz{translate:-36px 30px}
+@keyframes aManta{50%{transform:scaleY(1.12)}}
+</style>
+<div id="nervy" aria-hidden="true"><div id="nglobo"></div><svg viewBox="0 0 40 58"><g class="todo">
+<ellipse class="sombra" cx="20" cy="57" rx="11" ry="1.8" fill="#000" opacity=".25"/>
+<g class="p1" style="transform-origin:17px 40px"><path d="M17 40V48" stroke="#464646" stroke-width="4.6" stroke-linecap="round"/><g class="r1" style="transform-origin:17px 48px"><path d="M17 48V54" stroke="#3d3d3d" stroke-width="4" stroke-linecap="round"/><path class="z1" d="M19 54.6H13" stroke="#141414" stroke-width="3.6" stroke-linecap="round"/></g></g>
+<g class="p2" style="transform-origin:23px 40px"><path d="M23 40V48" stroke="#464646" stroke-width="4.6" stroke-linecap="round"/><g class="r2" style="transform-origin:23px 48px"><path d="M23 48V54" stroke="#3d3d3d" stroke-width="4" stroke-linecap="round"/><path class="z2" d="M21 54.6H27" stroke="#141414" stroke-width="3.6" stroke-linecap="round"/></g></g>
+<g class="tronco"><path class="falda" d="M15 36L19 37L17 46L10 47Z M25 36L21 37L23 46L30 47Z" fill="#8a744e" stroke="#2a2118" stroke-width=".8"/><path d="M14 26H26L27 38H21L20 36L19 38H13Z" fill="#9d855b" stroke="#2a2118" stroke-width=".8"/>
+<path d="M17 25H23L22 37H18Z" fill="#2d2d2d"/><path d="M17 26L15 32L19 36M23 26L25 32L21 36" stroke="#2a2118" stroke-width=".7" fill="none"/>
+<rect x="18.4" y="36" width="3.2" height="2.4" fill="#2d2d2d" stroke="#fff0c8" stroke-width=".8"/>
+<path d="M14 27L17 37H13Z M26 27L27 38L23.5 37Z" fill="#4a5d8a" opacity=".45"/><g fill="#fff0c8"><circle cx="16.5" cy="33" r=".6"/><circle cx="23.5" cy="33" r=".6"/></g>
+<g class="b1"><path d="M14 28L12 33.5" stroke="#9d855b" stroke-width="4.2" stroke-linecap="round"/><g class="a1" style="transform-origin:12px 33.5px"><path d="M12 33.5L10 39" stroke="#8f7952" stroke-width="3.8" stroke-linecap="round"/><circle cx="9.6" cy="41.5" r="2" fill="#ffd8c2"/></g></g>
+<g class="b2"><path d="M26 28L28 33.5" stroke="#9d855b" stroke-width="4.2" stroke-linecap="round"/><g class="a2" style="transform-origin:28px 33.5px"><path d="M28 33.5L30 39" stroke="#8f7952" stroke-width="3.8" stroke-linecap="round"/><circle cx="30.4" cy="41.5" r="2" fill="#ffd8c2"/><rect class="cel" x="27.5" y="40" width="6" height="10" rx="1.2" fill="#111" stroke="#cbd5e1" stroke-width=".8"/><circle class="x bocado" cx="30.4" cy="43" r="2.2" fill="#f59e0b"/><g class="x taza"><rect x="28" y="39" width="6" height="6" rx="1" fill="#fff" stroke="#b91c1c"/></g><path class="x cepillo" d="M30 41L24 45" stroke="#22d3ee" stroke-width="1.6"/><rect class="chip" x="28" y="42" width="7" height="9" rx="1" fill="#fbbf24" stroke="#7c5a00"/></g></g>
+<g class="cabeza"><path d="M11 14Q11 27 20 27Q29 27 29 14Q20 6 11 14Z" fill="#ffd8c2"/>
+<path d="M11.3 17Q12 25 18 26.6L15 22L14 16Z" fill="#4a5d8a" opacity=".45"/><path d="M20.3 18.5L19.6 21H20.8" stroke="#a5604a" stroke-width=".5" fill="none"/><g class="ojos"><ellipse cx="16" cy="17" rx="2.4" ry="2.1" fill="#9bb7c6" stroke="#111" stroke-width=".7"/><ellipse cx="16" cy="17" rx=".55" ry="1.8" fill="#111"/><ellipse cx="24" cy="17" rx="2.4" ry="2.1" fill="#9bb7c6" stroke="#111" stroke-width=".7"/><ellipse cx="24" cy="17" rx=".55" ry="1.8" fill="#111"/>
+</g><g fill="#fff"><circle cx="16.8" cy="16.2" r=".6"/><circle cx="24.8" cy="16.2" r=".6"/></g><path d="M12.5 13L18.5 14.6M27.5 13L21.5 14.6" stroke="#111" stroke-width="1.5"/>
+<path class="seria" d="M18.3 23H21.7" stroke="#7a3b2e" stroke-width=".9"/><path class="feliz" d="M17 22Q20 26.5 23 22Z" fill="#7a3b2e"/>
+<path class="pelo" d="M11 20L7 19L9 16L5 13L9 11L7 6L13 7L14 2L19 5L24 1L26 5L33 4L31 9L36 12L31 14L34 19L29 20L28 14L24 9L22 13L20 8L14 14L13 11Z" fill="#ececec" stroke="#6b7a99" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M11 20L7 19L9 16L13 14V20Z M29 14L34 19L29 20Z M22 13L20 8L17 12Z" fill="#4a5d8a" opacity=".45"/><g class="x furia"><path d="M11.5 11L19.5 16M28.5 11L20.5 16" stroke="#111" stroke-width="2.3" stroke-linecap="round"/><path d="M16 21.5Q20 19.5 24 21.5L23 25.5Q20 24 17 25.5Z" fill="#5a1208" stroke="#2a0a05" stroke-width=".6"/><path d="M17 21.8H23" stroke="#fff" stroke-width="1.3"/></g></g>
+<g class="libreta"><rect x="13" y="33" width="14" height="11" rx="1" fill="#fff" stroke="#333" stroke-width=".7"/><path class="renglon" d="M15 36H25M15 39H25M15 42H22" stroke="#4a5d8a" stroke-width=".9" stroke-dasharray="30" fill="none"/><path class="lapiz" d="M24 40L31 31" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/></g>
+</g></g><g class="x humo" fill="#fff" stroke="#9ca3af" stroke-width=".5"><g class="h1"><circle cx="5" cy="7" r="3"/><circle cx="1" cy="4" r="2.2"/></g><g class="h2"><circle cx="35" cy="7" r="3"/><circle cx="39" cy="4" r="2.2"/></g></g>
+<g class="x polvo" fill="#d6d3d1"><circle cx="6" cy="55" r="3"/><circle cx="34" cy="55" r="3"/><circle cx="2" cy="57" r="2"/><circle cx="38" cy="57" r="2"/></g>
+<g class="x estrellas" fill="#fde047" font-size="9"><text x="3" y="6">★</text><text x="30" y="6">★</text><text x="17" y="-1">✦</text></g>
+<g class="x zzz" fill="#fff" font-weight="900"><text x="30" y="10" font-size="7">z</text><text x="34" y="5" font-size="9">Z</text></g>
+<g class="x puntos"><rect x="27" y="-3" width="17" height="10" rx="5" fill="#fff"/><text x="30" y="3" font-size="9" font-weight="900" fill="#333">…</text></g>
+<path class="x vena" d="M32 4q3 3 0 6M38 4q-3 3 0 6M32 4q3 3 6 0M32 10q3-3 6 0" stroke="#ff2d2d" stroke-width="1.6" fill="none"/>
+<ellipse class="x bostezo" cx="20" cy="23.5" rx="1.8" ry="2.4" fill="#5a231a"/>
+<g class="x hz"><ellipse class="runa" cx="20" cy="57" rx="19" ry="4.5" fill="#a855f7" fill-opacity=".25" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="5 2"/><g class="destellos" fill="#e9d5ff" font-size="8"><text x="-4" y="30">✦</text><text x="38" y="34">✦</text><text x="17" y="2">★</text><text x="18" y="62">✧</text></g></g>
+<g class="x mesa"><path d="M10 46H38M13 46V57M35 46V57" stroke="#92400e" stroke-width="2.2"/><ellipse cx="26" cy="44.5" rx="7" ry="1.6" fill="#fff" stroke="#999" stroke-width=".5"/><circle cx="25" cy="43" r="2" fill="#f59e0b"/><circle cx="28" cy="43.5" r="1.5" fill="#16a34a"/></g>
+<path class="x libro" d="M11 32L20 34L29 32V41L20 43L11 41ZM20 34V43" fill="#60a5fa" stroke="#1e3a8a" stroke-width=".8"/>
+<circle class="x pelota" cx="31" cy="53" r="3.6" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="3 2"/>
+<g class="x escoba"><path d="M17 28L30 52" stroke="#a16207" stroke-width="1.8"/><path d="M26 51L35 49L37 57H27Z" fill="#facc15"/></g>
+<path class="x audif" d="M10 17C9 2 31 2 30 17M10 14V20M30 14V20" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
+<g class="x guit"><path d="M22 36L36 27" stroke="#78350f" stroke-width="2"/><ellipse cx="18" cy="39" rx="7" ry="5.5" fill="#d97706" stroke="#78350f"/><circle cx="19" cy="38.5" r="1.6" fill="#451a03"/></g>
+<g class="x cama"><path d="M-24 56H30M-24 46V59M30 51V59" stroke="#92400e" stroke-width="2.5"/><rect x="-23" y="52" width="52" height="4" fill="#e5e7eb"/><rect x="-22" y="47" width="11" height="6" rx="3" fill="#fff" stroke="#9ca3af" stroke-width=".6"/><path class="manta" d="M-8 53Q-6 42 6 44L28 47V53Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width=".7"/></g>
+<g class="x magia"><circle class="orbe" cx="20" cy="38" r="5" fill="#a5f3fc" opacity=".85" stroke="#22d3ee" stroke-width="1.5"/><text class="cosa" x="20" y="41" font-size="11" text-anchor="middle">📱</text></g>
+<path class="flash" d="M37 9l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" stroke="#fde047"/><g class="chispas" fill="#fde047"><circle cx="1" cy="12" r="2"/><circle cx="39" cy="8" r="2.5" fill="#4ade80"/><circle cx="2" cy="36" r="1.8" fill="#7dd3fc"/><circle cx="39" cy="32" r="2"/></g></svg></div>
+<script>
+(()=>{
+  ['gesturestart','gesturechange'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
+  const n=document.getElementById('nervy'),casa=document.getElementById('mono-casa'),meta=document.getElementById('meta-card');
+  let x=0,y=0,lugar='',fiesta=null,tFin,tAndar,completa=false;
+  const POSES=['cae','golpe','mareado','sube','risa','colgado','sienta','aburrido','enojado','duerme','crea','estira','mira','escribe','selfie','saluda','camina','izq','regana','baila','ejercicio','reloj','piensa','estornuda','levanta','hechizo','desaparece','aparece','asoma','senalaI','senalaD','llega','gira','come','bebe','lee','balon','barre','musica','cepilla','guitarra','medita','boxea','cama'];
+  let pose='',tPose;
+  const ACTOS=[['sienta',10000],['aburrido',8000],['enojado',5000],['duerme',12000],['crea',8000],['estira',9000],['saluda',3500],['baila',7000],['ejercicio',6000],['reloj',4500],['piensa',5000],['estornuda',4000],['lee',8000],['balon',7000],['barre',7000],['musica',8000],['guitarra',8000],['medita',8000],['boxea',5000],['bebe',6500],['cepilla',4500]];
+  const COSAS=['📱','💳','☕','⭐','🎁','🍕','🦋'];
+  let hasta=0,ultimo='',toques=[];
+  let arr=false,tGlobo;
+  const azar=a=>a[Math.random()*a.length|0];
+  const FRASES={lee:['Un buen libro 📖'],balon:['¡Golazo! ⚽'],barre:['A dejar limpia la tienda 🧹'],musica:['Qué buena rola 🎧'],guitarra:['🎵 La la la... 🎸'],medita:['Ommm... 🧘'],boxea:['¡Uno, dos! 🥊'],bebe:['Un cafecito ☕','A tomar agua 💧'],cepilla:['Dientes limpios 🪥'],baila:['¡Esa es mi canción! 🎶','¡Un pasito! 💃'],ejercicio:['¡Uno, dos, uno, dos! 💪','A mantenerse en forma'],reloj:['¿Ya casi es hora de salida? ⌚','El tiempo vuela...'],piensa:['Mmm... 🤔','Tengo una idea 💡','¿Qué haré el día libre?'],estornuda:['A... a... ¡achís! 🤧'],sienta:['Un descansito...','¿Cómo vamos hoy?','Qué bonita vista','Ya me dolían los pies'],aburrido:['Qué aburrido... 🥱','¿Y los clientes?','Cuento hasta cien...','Activa algo, porfa'],enojado:['¡Sáquenme de esta app! 😤','¡Ni una venta! 💢','¡No me veas así!'],duerme:['Zzz...','Cinco minutitos...','Zzz... chips... zzz'],crea:['¡Mira esto! ✨','Abracadabra 🪄','Hecho en la app 😎'],estira:['¡Aaahh! 🥱','A estirar las piernas'],saluda:['¡Hola! 👋','¡Vamos por la meta! 🎯','¡Hoy se vende! 🔥','¿Ya tomaste agua? 💧','¡Tú puedes! 💪','¿Me extrañaste?']};
+  let tBoca;function decir(txt){n.classList.add('habla');clearTimeout(tBoca);tBoca=setTimeout(()=>n.classList.remove('habla'),1400);const g=document.getElementById('nglobo');g.textContent=txt;g.className='ver'+(x<80?' izqd':x>innerWidth-120?' der':'');clearTimeout(tGlobo);tGlobo=setTimeout(()=>g.className='',2500)}
+  const donde=()=>{const v=document.querySelector('.vista.activa'),id=v?v.id:'';
+    if(id==='vista-form')return formTipo==='telefono'?'tel':'sim';
+    return id.replace('vista-','')||'home'};
+  let entro=0,enfado=0,veces=0,origen=null,tCharla;
+  function frenar(){
+    if(!n.classList.contains('camina'))return;
+    const m=new DOMMatrix(getComputedStyle(n).transform);x=m.m41;y=m.m42;
+    n.style.transitionDuration='0s';n.style.transform=`translate(${x}px,${y}px)`;void n.offsetWidth;
+    clearTimeout(tAndar);n.classList.remove('camina','izq');
+  }
+  function regano(){
+    frenar();clearTimeout(tPose);n.classList.remove(...POSES);n.classList.add('regana');
+    decir(['¡Decídete qué vas a hacer! 😠','¿Entras o sales? ¡Decídete! 😤','¡Ya me mareaste! Decídete 💢'][veces++%3]);
+    hasta=0;enfado=setTimeout(()=>{enfado=0;n.classList.remove('regana');lugar='';mover(true)},3500);
+  }
+  let bolsa=[],dicho=0,rutAnt='';const usadas={};
+  function frase(k){if(!usadas[k]||!usadas[k].length)usadas[k]=[...FRASES[k]].sort(()=>Math.random()-.5);return usadas[k].pop()}
+  function rutina(){
+    const d=new Date(),h=d.getHours(),m=d.getMinutes();
+    if(h>=20||h<6)return['cama','Buenas noches... 😴'];
+    if(h===6&&m<30)return['estira','¡Buenos días! ☀️'];
+    if(h===6)return['cepilla','A lavarme los dientes 🪥'];
+    if(h===7&&m<45)return['come','Hora del desayuno 🍳'];
+    if((h===10||h===16)&&m<15)return['bebe','Hora del cafecito ☕'];
+    if(h===14&&m<45)return['come','¡Las 2! A almorzar 🍗'];
+    if(h===18&&m<45)return['come','Hora de cenar 🌮'];
+    return null;
+  }
+  function ir_a(nx,ny){
+    frenar();if(!arr)origen=null;
+    if(Math.abs(nx-x)<2&&Math.abs(ny-y)<2)return 0;
+    const ms=Math.max(500,Math.hypot(nx-x,ny-y)/30*1000);n.style.transitionDuration=ms+"ms";
+    n.classList.remove(...POSES);n.classList.toggle('izq',nx<x);n.classList.add('camina');x=nx;y=ny;
+    n.style.transform=`translate(${x}px,${y}px)`;
+    clearTimeout(tAndar);tAndar=setTimeout(()=>{n.classList.remove('camina','izq');if([...n.classList].every(k=>k==='habla')){n.classList.add('llega');setTimeout(()=>n.classList.remove('llega'),550)}},ms);
+    return ms;
+  }
+  function posar(p,espera){clearTimeout(tPose);pose=p;tPose=setTimeout(()=>{if(!fiesta){frenar();if(p)n.querySelector('svg').animate([{scale:'1 1',translate:'0 0'},{scale:'1.08 .9',translate:'0 5px',offset:.35},{scale:'.96 1.05',translate:'0 -3px',offset:.7},{scale:'1 1',translate:'0 0'}],{duration:480,easing:'ease-in-out'});n.classList.remove(...POSES);if(p)n.classList.add(p)}},espera)}
+  function mover(forzar){
+    if(fiesta||document.hidden)return;
+    const l=donde(),activando=l==='tel'||l==='sim';
+    if(enfado){if(!activando)return;clearTimeout(enfado);enfado=0;n.classList.remove('regana')}
+    if(!arr&&(lugar==='tel'||lugar==='sim')&&!activando&&Date.now()-entro<8000){entro=0;lugar=l;return regano()}
+    if(activando&&l!==lugar){entro=Date.now();charla(l)}
+    if(arr||(l===lugar&&!['home','inventario','fotos'].includes(l)&&forzar!==true))return;
+    lugar=l;
+    if(l!=='home')hasta=0;
+    const c=casa.getBoundingClientRect(),yc=Math.max(0,c.bottom-56),centro=c.left+(c.width-38)/2;
+    if(l==='tel')return posar('mira',ir_a(innerWidth-46,yc));
+    if(l==='sim')return posar('mira',ir_a(8,yc));
+    if(l==='inventario'||l==='fotos'){
+      if(forzar!==true&&Date.now()<hasta)return;
+      const p=l==='fotos'?'selfie':'escribe',r=Math.random();
+      hasta=Date.now()+6000;
+      if(r<.2){decir(l==='fotos'?'¡Salí feo! 😠':'¡No me cuadra! 😠');return posar('enojado',0)}
+      if(r<.65){clearTimeout(tPose);const ms=ir_a(c.left+Math.random()*Math.max(0,c.width-38),yc);if(ms){n.classList.add(p);tPose=setTimeout(()=>posar(p,0),ms);return}}
+      if(Date.now()-dicho>60000&&(dicho=Date.now()))decir(azar(l==='fotos'?['¡Whisky! 📸','Mi mejor ángulo 😎']:['A ver... uno, dos...','Anotado ✍️']));
+      return posar(p,0);
+    }
+    const bt=document.querySelector('.header-nav button[data-v="respaldo"]').getBoundingClientRect();
+    if(l==='respaldo')return posar('',ir_a(bt.left+(bt.width-38)/2,yc));
+    if(forzar!==true&&Date.now()<hasta)return;
+    const rt=rutina();
+    if(rt){
+      if(rt[1]!==rutAnt){rutAnt=rt[1];decir(rt[1])}
+      hasta=Date.now()+8000;
+      if(!n.classList.contains(rt[0]))posar(rt[0],0);
+      return;
+    }
+    rutAnt='';
+    const r=Math.random();
+    if(r<.6){
+      if(!bolsa.length)bolsa=[...ACTOS].sort(()=>Math.random()-.5);
+      if(bolsa[bolsa.length-1][0]===ultimo)bolsa.unshift(bolsa.pop());
+      const a=bolsa.pop();
+      ultimo=a[0];hasta=Date.now()+a[1];
+      if(a[0]==='crea')n.querySelector('.cosa').textContent=COSAS[Math.random()*COSAS.length|0];
+      decir(frase(a[0]));
+      return posar(a[0],0);
+    }
+    hasta=0;
+    let nx=c.left+Math.random()*Math.max(0,c.width-38);
+    if(r<.35)nx=c.left-70;else if(r<.5)nx=bt.left;
+    posar('',ir_a(nx,yc));
+  }
+  const estado=()=>{frenar();clearTimeout(enfado);enfado=0;n.classList.remove('tel','chipf','meta','contento',...POSES);if(fiesta)n.classList.add(fiesta);else if(completa)n.classList.add('contento')};
+  function festejar(tipo,ms){clearTimeout(tFin);fiesta=tipo;estado();tFin=setTimeout(()=>{fiesta=null;estado();mover(true)},ms)}
+  function revisar(){const c=!!meta&&meta.classList.contains('completada');if(c===completa)return;completa=c;if(c){decir('¡LO LOGRAMOS! 🏆');festejar('meta',12000)}else estado()}
+  if(meta)new MutationObserver(revisar).observe(meta,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{if(donde()!==lugar)mover()}).observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  let ini=null,movido=false,vx=0,vy=0,mx=0,my=0,tm=0,raf=0,tCae;
+  const poner=()=>{n.style.transform=`translate(${x}px,${y}px)`};
+  const pose1=p=>{n.classList.remove(...POSES);if(p)n.classList.add(p)};
+  function caer(){
+    if(performance.now()-tm>120){vx=0;vy=0}
+    vx=Math.max(-600,Math.min(600,vx));vy=Math.max(-700,Math.min(500,vy));
+    pose1('cae');decir(azar(['¡AAAAH! 😱','¡Me caigooo!','¡Nooo! 🫨']));
+    let antes=performance.now(),rebotes=0;n.style.transitionDuration='0s';
+    const paso=ahora=>{
+      const d=Math.min(.032,(ahora-antes)/1000);antes=ahora;
+      const piso=innerHeight-70;vy+=1500*d;x+=vx*d;y+=vy*d;
+      if(x<2||x>innerWidth-40){x=Math.max(2,Math.min(innerWidth-40,x));vx*=-.6}
+      if(y>=piso){
+        y=piso;
+        if(rebotes++<1&&vy>300){vy*=-.3;vx*=.5;if(navigator.vibrate)navigator.vibrate(30)}
+        else{poner();return golpe()}
+      }
+      poner();raf=requestAnimationFrame(paso);
+    };
+    raf=requestAnimationFrame(paso);
+  }
+  function golpe(){
+    pose1('golpe');decir(azar(['¡Auch! 🤕','Mi espalda... 😵','¿Quién me tiró?']));
+    tCae=setTimeout(()=>{pose1('levanta');decir('Ya me levanto... 😣');
+      tCae=setTimeout(()=>{pose1('mareado');decir('Veo estrellitas... 💫');
+        tCae=setTimeout(()=>hechizar(),1400)},1900)},1300);
+  }
+  function hechizar(frase){
+    pose1('hechizo');decir(frase||'¡Abracadabra... a mi lugar! ✨');
+    tCae=setTimeout(()=>{pose1('desaparece');
+      tCae=setTimeout(()=>{
+        const c=casa.getBoundingClientRect(),o=origen||{x:c.left+(c.width-38)/2,y:c.bottom-56};
+        x=Math.max(2,Math.min(innerWidth-40,o.x));y=Math.max(0,Math.min(innerHeight-70,o.y));
+        n.style.transitionDuration='0s';poner();pose1('aparece');if(navigator.vibrate)navigator.vibrate(20);
+        tCae=setTimeout(()=>{arr=false;origen=null;estado();lugar=donde();hasta=Date.now()+4000;decir('¡Listo! 😎');
+          if(lugar==='tel'||lugar==='sim')pose1('asoma');},700);
+      },550)},1800);
+  }
+  function quedarse(){
+    pose1('gira');decir(azar(['¡Wiii! 🌀','Aquí me quedo 😎','Buen lugar 👌']));
+    tCae=setTimeout(()=>{arr=false;origen=null;estado();lugar=donde();hasta=Date.now()+6000},1300);
+  }
+  function charla(l){
+    clearTimeout(tCharla);
+    const tel=l==='tel',senala=tel?'senalaI':'senalaD';
+    const guion=tel?[['asoma','¿Qué estás haciendo? 👀'],[senala,'¿Vas a activar un teléfono? 📱'],['piensa','¿Qué modelo se lleva? 🤔'],['asoma','Revisa bien el IMEI 🔍'],['baila','¡Esa venta es nuestra! 🎉']]
+      :[['asoma','¿Qué estás haciendo? 👀'],[senala,'¿Vas a activar un chip? 📶'],['piensa','¿Prepago o plan? 🤔'],['asoma','Que se lea bien el IMSI 🔍'],['baila','¡Otro chip para la meta! 🎯']];
+    let i=0;
+    const paso=()=>{
+      if(donde()!==l||i>=guion.length)return;
+      if(!arr&&!fiesta&&!enfado&&!n.classList.contains('camina')){const[p,t]=guion[i++];pose1(p);decir(t)}
+      tCharla=setTimeout(paso,3200);
+    };
+    tCharla=setTimeout(paso,900);
+  }
+  document.addEventListener('pointerdown',e=>{const r=n.getBoundingClientRect(),o=n.querySelector('.ojos');o.style.translate=(e.clientX<r.left?-1:e.clientX>r.right?1:0)+'px '+(e.clientY>r.bottom?.8:0)+'px'},true);
+  n.addEventListener('pointerdown',e=>{e.preventDefault();cancelAnimationFrame(raf);clearTimeout(tCae);if(arr){arr=false;estado()}n.setPointerCapture(e.pointerId);ini={px:e.clientX,py:e.clientY,r:n.getBoundingClientRect()};movido=false});
+  n.addEventListener('pointermove',e=>{
+    if(!ini)return;
+    const dx=e.clientX-ini.px,dy=e.clientY-ini.py;
+    if(!movido){if(Math.hypot(dx,dy)<8)return;movido=arr=true;if(!origen)origen={x:ini.r.left,y:ini.r.top};clearTimeout(tCharla);[tFin,tPose,tAndar].forEach(clearTimeout);fiesta=null;estado();n.classList.add('colgado');decir(azar(['¡Ey, bájame! 😳','¡Me mareo! 😵','¿A dónde me llevas?']))}
+        const t0=performance.now(),dt=Math.max(16,t0-tm);vx=(e.clientX-mx)/dt*1000;vy=(e.clientY-my)/dt*1000;tm=t0;mx=e.clientX;my=e.clientY;
+    x=Math.max(2,Math.min(innerWidth-40,ini.r.left+dx));y=Math.max(0,Math.min(innerHeight-60,ini.r.top+dy));
+    n.style.transitionDuration='0s';n.style.transform=`translate(${x}px,${y}px)`;
+  });
+  const soltar=e=>{
+    if(!ini)return;ini=null;
+    if(movido){if(performance.now()-tm<120&&Math.hypot(vx,vy)>800)caer();
+      else if(origen&&Math.abs(y-origen.y)<80)quedarse();
+      else hechizar('Muy lejos... ¡magia! 🪄');return}
+    if(e.type==='pointercancel')return;
+    const ahora=Date.now();toques=toques.filter(v=>ahora-v<5000).concat(ahora);
+    if(toques.length>=5){decir(azar(['¡YA BASTA! 😡','¡Déjame en paz! 💢','¡Ponte a vender! 😤']));festejar('enojado',4000)}
+    else if(toques.length===4){decir('Ya, ya... 😒');festejar('aburrido',2000)}
+    else{if(rutina()?.[0]==='cama'){rutAnt='';decir('Estaba durmiendo... 🥱');festejar('aburrido',2500);return}decir(azar(['¡Jajaja! 😂','¡Cosquillas! 🤭','¡Otra vez! 😄']));festejar('risa',1500)}
+  };
+  n.addEventListener('pointerup',soltar);n.addEventListener('pointercancel',soltar);
+  const guardar=window.guardarRegistro;
+  if(guardar)window.guardarRegistro=function(){
+    const antes=new Set(registros.map(r=>r.id));
+    const res=guardar.apply(this,arguments);
+    const nuevo=registros.find(r=>!antes.has(r.id));
+    if(nuevo)entro=0;
+    if(nuevo&&fiesta!=='meta')decir(nuevo.tipo==='telefono'?'¡Otro teléfono! 🎉':'¡Chip activado! 💪');
+    if(nuevo&&fiesta!=='meta')festejar(nuevo.tipo==='telefono'?'tel':'chipf',5000);
+    return res;
+  };
+  addEventListener('resize',()=>mover(true));
+  setInterval(()=>{if(!n.classList.contains("camina"))mover()},4000);
+  const q=k=>n.querySelector('.'+k),P={};
+  ['todo','tronco','cabeza','p1','p2','r1','r2','b1','b2','a1','a2','z1','z2'].forEach(k=>P[k]=q(k));
+  const G=180/Math.PI,L1=8,L2=6.6,DUTY=.6,PASO=10;
+  let andando=false;
+  const pos=()=>{const m=new DOMMatrix(getComputedStyle(n).transform);return[m.m41,m.m42]};
+  const gira=(k,t)=>{P[k].style.transform=t};
+  function pierna(i,t,hip,amp){
+    let fx,alza=0,punta=0;
+    if(t<DUTY)fx=PASO/2-PASO*t/DUTY;
+    else{const u=(t-DUTY)/(1-DUTY);fx=-PASO/2+PASO*u*u*(3-2*u);alza=3.2*Math.sin(Math.PI*u);punta=18*Math.cos(Math.PI*u)*Math.sin(Math.PI*u)*2}
+    fx*=amp;
+    const dy=54.6-alza*amp-hip,d=Math.min(L1+L2-.02,Math.hypot(fx,dy));
+    const muslo=-(Math.atan2(fx,dy)+Math.acos(Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))))*G;
+    const rod=(Math.PI-Math.acos(Math.max(-1,Math.min(1,(L1*L1+L2*L2-d*d)/(2*L1*L2)))))*G;
+    gira('p'+i,`translate(${i===1?3:-3}px,${hip-40}px) rotate(${muslo}deg)`);
+    gira('r'+i,`rotate(${rod}deg)`);
+    gira('z'+i,`rotate(${punta-muslo-rod}deg)${i===1?' scaleX(-1)':''}`);
+  }
+  function caminata(){
+    if(andando)return;andando=true;
+    let[ax,ay]=pos(),dist=0;const t0=performance.now();
+    P.tronco.prepend(P.b1);
+    const paso=ahora=>{
+      if(!n.classList.contains('camina')){
+        andando=false;Object.values(P).forEach(e=>e.style.transform='');P.tronco.insertBefore(P.b1,P.b2);return;
+      }
+      const[nx,ny]=pos();dist+=Math.hypot(nx-ax,ny-ay);ax=nx;ay=ny;
+      const t=(dist/16)%1,amp=Math.min(1,(ahora-t0)/220),c=Math.cos(2*Math.PI*t);
+      const hip=41.4+.7*Math.cos(4*Math.PI*(t-.05));
+      pierna(1,t,hip,amp);pierna(2,(t+.5)%1,hip,amp);
+      gira('tronco',`translateY(${hip-40}px)`);
+      gira('todo',`rotate(${2.5*amp}deg)`);
+      gira('b1',`translateX(6px) rotate(${-20+26*amp*c}deg)`);
+      gira('b2',`translateX(-6px) rotate(${20-26*amp*c}deg)`);
+      gira('a1',`rotate(${-10-24*Math.max(0,-c)}deg)`);
+      gira('a2',`rotate(${-10-24*Math.max(0,c)}deg)`);
+      gira('cabeza',`translate(1.6px,${.5*Math.cos(4*Math.PI*(t-.14))}px) rotate(3deg)`);
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  new MutationObserver(()=>{if(n.classList.contains('camina'))caminata()}).observe(n,{attributes:true,attributeFilter:['class']});
+  revisar();mover();
+})();
+</script>
 </body>
 </html>
+
+
 
 
 
