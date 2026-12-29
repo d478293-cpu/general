@@ -2541,8 +2541,6 @@ html{touch-action:pan-x pan-y}
 #nervy .papel{animation:nVuela 3s ease-in-out infinite}
 @keyframes nLanza{15%{transform:rotate(-40deg)}30%,50%{transform:rotate(-130deg)}}
 @keyframes nVuela{0%,20%{transform:none}70%{transform:translate(45px,-28px) rotate(-15deg)}100%{transform:translate(15px,20px) rotate(70deg)}}
-#nervy .nota{opacity:0;animation:nNota 1.8s ease-out infinite}#nervy .nota.n2{animation-delay:.6s}#nervy .nota.n3{animation-delay:1.2s}
-@keyframes nNota{0%{opacity:0;translate:0 4px}25%{opacity:1}100%{opacity:0;translate:0 -14px}}
 /* baño, ducha, cocina */
 #nervy.bano .wc,#nervy.ducha .banera,#nervy.cocina .estufa{display:inline}
 #nervy .puerta{transform-box:fill-box;transform-origin:left;animation:nPuerta 24s ease-in-out both}
@@ -2565,51 +2563,6 @@ html{touch-action:pan-x pan-y}
 #nervy .tronco{animation-composition:replace}
 #nervy:not(.camina,.cama) .tronco{transition:scale .3s}
 #nervy .pelo{transform-origin:20px 14px}
-/* anotar y mirar: de pie, con libreta pequeña */
-#nervy.mira .tronco,#nervy.escribe .tronco,#nervy.mira .p1,#nervy.escribe .p1,#nervy.mira .p2,#nervy.escribe .p2,#nervy.mira .r1,#nervy.escribe .r1,#nervy.mira .r2,#nervy.escribe .r2{transform:none}
-#nervy .libreta{transform:translate(6px,9px) scale(.7)}
-/* sentado en el suelo, piernas estiradas */
-#nervy.sienta .todo,#nervy.duerme .todo{animation:none;transform:translateY(12px)}
-#nervy.sienta .tronco,#nervy.duerme .tronco{transform:none}
-#nervy.sienta .p1,#nervy.duerme .p1,#nervy.sienta .p2,#nervy.duerme .p2{transform:rotate(-86deg)}
-#nervy.sienta .r1,#nervy.duerme .r1,#nervy.sienta .r2,#nervy.duerme .r2{transform:none}
-/* acostarse */
-#nervy.acuesta .cama{display:inline;animation:nCama .8s both}
-@keyframes nCama{from{opacity:0}}
-#nervy.acuesta .sombra{display:none}
-#nervy.acuesta .todo{transform-origin:20px 50px;animation:nAcostar 3.5s ease-in-out both}
-#nervy.acuesta .ojos{animation:none;transform:scaleY(.3)}
-#nervy.acuesta .manta{animation:nTapar 3.5s both;transform-origin:28px 52px}
-@keyframes nAcostar{0%{transform:none}35%,50%{transform:translateY(7px)}90%,100%{transform:translateY(-5px) rotate(-90deg)}}
-@keyframes nTapar{0%,75%{transform:scaleX(0)}100%{transform:none}}
-/* caminata en 3/4: la cara mira hacia donde va */
-#nervy.camina .rostro{translate:1.2px 0}
-#nervy.camina .tronco{scale:none}
-#nervy.cama .todo{transform:translateY(-5px) rotate(-90deg)}
-#nervy.cama .b1,#nervy.cama .b2,#nervy.acuesta .manta~*{display:none}
-#nervy.sienta .p1,#nervy.duerme .p1{transform:rotate(78deg)}#nervy.sienta .p2,#nervy.duerme .p2{transform:rotate(-78deg)}
-/* sentarse y levantarse paso a paso */
-#nervy.sienta .r1,#nervy.sienta .r2,#nervy.sienta .cabeza{animation:none}
-#nervy:is(.sienta,.duerme,.compu) :is(.todo,.tronco,.p1,.p2,.r1,.r2){transition:none}
-#nervy:is(.sent-sienta,.par-sienta) .sombra{display:none}
-#nervy:is(.sent-sienta,.par-sienta) .todo{animation:sTodo1 1.3s ease-in-out both}
-#nervy:is(.sent-sienta,.par-sienta) .tronco{animation:sTronco 1.3s ease-in-out both}
-#nervy:is(.sent-sienta,.par-sienta) .p1{animation:sP1 1.3s ease-in-out both}#nervy:is(.sent-sienta,.par-sienta) .p2{animation:sP2 1.3s ease-in-out both}
-#nervy:is(.sent-sienta,.par-sienta) .b1{animation:sB1 1.3s both}#nervy:is(.sent-sienta,.par-sienta) .b2{animation:sB2 1.3s both}
-@keyframes sTodo1{0%{transform:none}40%{transform:translateY(5px)}85%{transform:translateY(13px) scale(1.04,.96)}100%{transform:translateY(12px)}}
-@keyframes sTronco{0%,100%{transform:none}40%{transform:translateY(3px) scale(1.04,.9)}}
-@keyframes sP1{0%{transform:none}40%{transform:rotate(30deg)}100%{transform:rotate(78deg)}}
-@keyframes sP2{0%{transform:none}40%{transform:rotate(-30deg)}100%{transform:rotate(-78deg)}}
-@keyframes sB1{40%{transform:rotate(55deg)}}@keyframes sB2{40%{transform:rotate(-55deg)}}
-#nervy:is(.sent-compu,.par-compu) .silla{display:inline}#nervy:is(.sent-compu,.par-compu) .pc{display:inline}
-#nervy:is(.sent-compu,.par-compu) .todo{animation:sTodo2 1.3s ease-in-out both}
-#nervy:is(.sent-compu,.par-compu) .p1,#nervy:is(.sent-compu,.par-compu) .p2{animation:sMuslo 1.3s ease-in-out both}#nervy:is(.sent-compu,.par-compu) .r1,#nervy:is(.sent-compu,.par-compu) .r2{animation:sRod 1.3s ease-in-out both}
-@keyframes sTodo2{0%{transform:none}45%{transform:translateY(2px) rotate(8deg)}100%{transform:translateY(6px)}}
-@keyframes sMuslo{0%{transform:none}100%{transform:rotate(-80deg)}}
-@keyframes sRod{0%{transform:none}100%{transform:rotate(80deg)}}
-#nervy.par-sienta :is(.todo,.tronco,.p1,.p2,.b1,.b2),#nervy.par-compu :is(.todo,.p1,.p2,.r1,.r2){animation-direction:reverse}
-#nervy.par-cama .cama{display:inline}#nervy.par-cama .sombra{display:none}
-#nervy.par-cama .todo{transform-origin:20px 50px;animation:nAcostar 1.8s ease-in-out reverse both}
 </style>
 <div id="nervy" aria-hidden="true"><div id="nglobo"></div><svg viewBox="0 0 40 58"><g class="x silla" stroke="#64748b" stroke-width="2.4" fill="none"><path d="M10 34V57M10 49H25M24 49V57"/></g><g class="todo">
 <ellipse class="sombra" cx="20" cy="57" rx="11" ry="1.8" fill="#000" opacity=".25"/>
@@ -2622,11 +2575,11 @@ html{touch-action:pan-x pan-y}
 <g class="b1"><path d="M14 28L12 33.5" stroke="#9d855b" stroke-width="4.2" stroke-linecap="round"/><g class="a1" style="transform-origin:12px 33.5px"><path d="M12 33.5L10 39" stroke="#8f7952" stroke-width="3.8" stroke-linecap="round"/><circle cx="9.6" cy="41.5" r="2" fill="#ffd8c2"/></g></g>
 <g class="b2"><path d="M26 28L28 33.5" stroke="#9d855b" stroke-width="4.2" stroke-linecap="round"/><g class="a2" style="transform-origin:28px 33.5px"><path d="M28 33.5L30 39" stroke="#8f7952" stroke-width="3.8" stroke-linecap="round"/><circle cx="30.4" cy="41.5" r="2" fill="#ffd8c2"/><rect class="cel" x="27.5" y="40" width="6" height="10" rx="1.2" fill="#111" stroke="#cbd5e1" stroke-width=".8"/><circle class="x bocado" cx="30.4" cy="43" r="2.2" fill="#f59e0b"/><g class="x taza"><rect x="28" y="39" width="6" height="6" rx="1" fill="#fff" stroke="#b91c1c"/></g><path class="x cepillo" d="M30 41L24 45" stroke="#22d3ee" stroke-width="1.6"/><rect class="chip" x="28" y="42" width="7" height="9" rx="1" fill="#fbbf24" stroke="#7c5a00"/></g></g>
 <g class="cabeza"><path d="M11 14Q11 27 20 27Q29 27 29 14Q20 6 11 14Z" fill="#ffd8c2"/>
-<path d="M11.3 17Q12 25 18 26.6L15 22L14 16Z" fill="#4a5d8a" opacity=".45"/><path d="M20.3 18.5L19.6 21H20.8" stroke="#a5604a" stroke-width=".5" fill="none"/><g class="rostro"><g class="ojos"><ellipse cx="16" cy="17" rx="2.4" ry="2.1" fill="#9bb7c6" stroke="#111" stroke-width=".7"/><ellipse cx="16" cy="17" rx=".55" ry="1.8" fill="#111"/><ellipse cx="24" cy="17" rx="2.4" ry="2.1" fill="#9bb7c6" stroke="#111" stroke-width=".7"/><ellipse cx="24" cy="17" rx=".55" ry="1.8" fill="#111"/>
+<path d="M11.3 17Q12 25 18 26.6L15 22L14 16Z" fill="#4a5d8a" opacity=".45"/><path d="M20.3 18.5L19.6 21H20.8" stroke="#a5604a" stroke-width=".5" fill="none"/><g class="ojos"><ellipse cx="16" cy="17" rx="2.4" ry="2.1" fill="#9bb7c6" stroke="#111" stroke-width=".7"/><ellipse cx="16" cy="17" rx=".55" ry="1.8" fill="#111"/><ellipse cx="24" cy="17" rx="2.4" ry="2.1" fill="#9bb7c6" stroke="#111" stroke-width=".7"/><ellipse cx="24" cy="17" rx=".55" ry="1.8" fill="#111"/>
 </g><g fill="#fff"><circle cx="16.8" cy="16.2" r=".6"/><circle cx="24.8" cy="16.2" r=".6"/></g><path d="M12.5 13L18.5 14.6M27.5 13L21.5 14.6" stroke="#111" stroke-width="1.5"/>
 <path class="seria" d="M18.3 23H21.7" stroke="#7a3b2e" stroke-width=".9"/><path class="feliz" d="M17 22Q20 26.5 23 22Z" fill="#7a3b2e"/>
-</g><path class="pelo" d="M11 20L7 19L9 16L5 13L9 11L7 6L13 7L14 2L19 5L24 1L26 5L33 4L31 9L36 12L31 14L34 19L29 20L28 14L24 9L22 13L20 8L14 14L13 11Z" fill="#ececec" stroke="#6b7a99" stroke-width=".8" stroke-linejoin="round"/>
-<path d="M11 20L7 19L9 16L13 14V20Z M29 14L34 19L29 20Z M22 13L20 8L17 12Z" fill="#4a5d8a" opacity=".45"/><g class="x furia"><path d="M11.5 11L19.5 16M28.5 11L20.5 16" stroke="#111" stroke-width="2.3" stroke-linecap="round"/><path d="M16 21.5Q20 19.5 24 21.5L23 25.5Q20 24 17 25.5Z" fill="#5a1208" stroke="#2a0a05" stroke-width=".6"/><path d="M17 21.8H23" stroke="#fff" stroke-width="1.3"/></g><g class="x audif"><path d="M10.5 16C9 3 31 3 29.500 16" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/><rect x="7.800" y="13.500" width="5" height="8.500" rx="2.300" fill="#ef4444" stroke="#7f1d1d" stroke-width=".8"/><rect x="27.200" y="13.500" width="5" height="8.500" rx="2.300" fill="#ef4444" stroke="#7f1d1d" stroke-width=".8"/></g></g>
+<path class="pelo" d="M11 20L7 19L9 16L5 13L9 11L7 6L13 7L14 2L19 5L24 1L26 5L33 4L31 9L36 12L31 14L34 19L29 20L28 14L24 9L22 13L20 8L14 14L13 11Z" fill="#ececec" stroke="#6b7a99" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M11 20L7 19L9 16L13 14V20Z M29 14L34 19L29 20Z M22 13L20 8L17 12Z" fill="#4a5d8a" opacity=".45"/><g class="x furia"><path d="M11.5 11L19.5 16M28.5 11L20.5 16" stroke="#111" stroke-width="2.3" stroke-linecap="round"/><path d="M16 21.5Q20 19.5 24 21.5L23 25.5Q20 24 17 25.5Z" fill="#5a1208" stroke="#2a0a05" stroke-width=".6"/><path d="M17 21.8H23" stroke="#fff" stroke-width="1.3"/></g></g>
 <g class="libreta"><rect x="13" y="33" width="14" height="11" rx="1" fill="#fff" stroke="#333" stroke-width=".7"/><path class="renglon" d="M15 36H25M15 39H25M15 42H22" stroke="#4a5d8a" stroke-width=".9" stroke-dasharray="30" fill="none"/><path class="lapiz" d="M24 40L31 31" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/></g>
 </g></g><g class="x humo" fill="#fff" stroke="#9ca3af" stroke-width=".5"><g class="h1"><circle cx="5" cy="7" r="3"/><circle cx="1" cy="4" r="2.2"/></g><g class="h2"><circle cx="35" cy="7" r="3"/><circle cx="39" cy="4" r="2.2"/></g></g>
 <g class="x polvo" fill="#d6d3d1"><circle cx="6" cy="55" r="3"/><circle cx="34" cy="55" r="3"/><circle cx="2" cy="57" r="2"/><circle cx="38" cy="57" r="2"/></g>
@@ -2647,22 +2600,22 @@ html{touch-action:pan-x pan-y}
 <path class="x libro" d="M11 32L20 34L29 32V41L20 43L11 41ZM20 34V43" fill="#60a5fa" stroke="#1e3a8a" stroke-width=".8"/>
 <circle class="x pelota" cx="31" cy="53" r="3.6" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="3 2"/>
 <g class="x escoba"><path d="M17 28L30 52" stroke="#a16207" stroke-width="1.8"/><path d="M26 51L35 49L37 57H27Z" fill="#facc15"/></g>
-
+<path class="x audif" d="M10 17C9 2 31 2 30 17M10 14V20M30 14V20" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
 <g class="x guit"><path d="M22 36L36 27" stroke="#78350f" stroke-width="2"/><ellipse cx="18" cy="39" rx="7" ry="5.5" fill="#d97706" stroke="#78350f"/><circle cx="19" cy="38.5" r="1.6" fill="#451a03"/></g>
 <g class="x cama"><path d="M-24 56H30M-24 46V59M30 51V59" stroke="#92400e" stroke-width="2.5"/><rect x="-23" y="52" width="52" height="4" fill="#e5e7eb"/><rect x="-22" y="47" width="11" height="6" rx="3" fill="#fff" stroke="#9ca3af" stroke-width=".6"/><path class="manta" d="M-8 53Q-6 42 6 44L28 47V53Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width=".7"/></g>
 <g class="x magia"><circle class="orbe" cx="20" cy="38" r="5" fill="#a5f3fc" opacity=".85" stroke="#22d3ee" stroke-width="1.5"/><text class="cosa" x="20" y="41" font-size="11" text-anchor="middle">📱</text></g>
-<path class="flash" d="M37 9l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" stroke="#fde047"/><g class="chispas" fill="#fde047"><circle cx="1" cy="12" r="2"/><circle cx="39" cy="8" r="2.5" fill="#4ade80"/><circle cx="2" cy="36" r="1.8" fill="#7dd3fc"/><circle cx="39" cy="32" r="2"/></g><g class="x audif" font-size="10" font-weight="700" stroke="#111" stroke-width=".5" paint-order="stroke"><text class="nota" x="-4" y="14" fill="#fde047">♪</text><text class="nota n2" x="35" y="12" fill="#38bdf8">♫</text><text class="nota n3" x="33" y="22" fill="#f472b6">♪</text></g></svg></div>
+<path class="flash" d="M37 9l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" stroke="#fde047"/><g class="chispas" fill="#fde047"><circle cx="1" cy="12" r="2"/><circle cx="39" cy="8" r="2.5" fill="#4ade80"/><circle cx="2" cy="36" r="1.8" fill="#7dd3fc"/><circle cx="39" cy="32" r="2"/></g></svg></div>
 <script>
 (()=>{
   ['gesturestart','gesturechange'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
   const n=document.getElementById('nervy'),casa=document.getElementById('mono-casa'),meta=document.getElementById('meta-card');
   let x=0,y=0,lugar='',fiesta=null,tFin,tAndar,completa=false;
-  const POSES=['cae','golpe','mareado','sube','risa','colgado','sienta','aburrido','enojado','duerme','crea','estira','mira','escribe','selfie','saluda','camina','izq','regana','baila','ejercicio','reloj','piensa','estornuda','levanta','hechizo','desaparece','aparece','asoma','senalaI','senalaD','llega','gira','come','bebe','lee','balon','barre','musica','cepilla','guitarra','medita','boxea','cama','compu','gana','pierde','sueno','toca','rayas','avion','bano','ducha','cocina','acuesta','sent-sienta','sent-compu','par-sienta','par-compu','par-cama'];
+  const POSES=['cae','golpe','mareado','sube','risa','colgado','sienta','aburrido','enojado','duerme','crea','estira','mira','escribe','selfie','saluda','camina','izq','regana','baila','ejercicio','reloj','piensa','estornuda','levanta','hechizo','desaparece','aparece','asoma','senalaI','senalaD','llega','gira','come','bebe','lee','balon','barre','musica','cepilla','guitarra','medita','boxea','cama','compu','gana','pierde','sueno','toca','rayas','avion','bano','ducha','cocina'];
   let pose='',tPose;
   const ACTOS=[['sienta',10000],['aburrido',8000],['enojado',5000],['duerme',12000],['crea',8000],['estira',9000],['saluda',3500],['baila',7000],['ejercicio',6000],['reloj',4500],['piensa',5000],['estornuda',4000],['lee',8000],['balon',7000],['barre',7000],['musica',8000],['guitarra',8000],['medita',8000],['boxea',5000],['bebe',6500],['cepilla',4500]];
   const COSAS=['📱','💳','☕','⭐','🎁','🍕','🦋'];
   let hasta=0,ultimo='',toques=[];
-  let arr=false,tGlobo;
+  let arr=false,tGlobo,ocupado=false;
   const azar=a=>a[Math.random()*a.length|0];
   const HUESOS=['.todo','.tronco','.cabeza','.p1','.p2','.r1','.r2','.b1','.b2','.a1','.a2'].map(k=>n.querySelector(k));
   function mezclar(cambio){
@@ -2704,28 +2657,34 @@ html{touch-action:pan-x pan-y}
     [['ejercicio',20,'A sudar 💪'],['ducha',30,'¡A bañarme! 🚿'],['estira',9,'Quedé como nuevo ✨']],
     [['cocina',30,'Voy a cocinar algo 🍳'],['come',40,'Me quedó rico 😋'],['sueno',20,'Me dio el mal del puerco 😪']],
     [['estira',9,'Ya me dio pereza... 🥱'],['compu',600,'Voy a jugar un rato 💻'],['estira',9,'Me dolió la espalda 😩'],['bebe',8,'Agua, por favor 💧']],
-    [['sueno',30,'Me está dando sueño... 😪'],['acuesta',4,'Solo una siestecita...'],['cama',120,'Zzz...'],['estira',5,'Ya desperté... 🥱'],['estira',9,'¿Cuánto dormí? 😳'],['reloj',6,'¡Ya es tarde!']],
+    [['sueno',30,'Me está dando sueño... 😪'],['duerme',120,'Solo una siestecita...'],['estira',9,'¿Cuánto dormí? 😳'],['reloj',6,'¡Ya es tarde!']],
     [['toca',10,'¿Hay alguien ahí? 👀'],['enojado',6,'¡Sáquenme de aquí! 😤'],['sienta',60,'Bueno... aquí me quedo']],
     [['rayas',25,'Un día más encerrado...'],['piensa',8,'¿Cómo será allá afuera? 🤔'],['sienta',45,'...']],
     [['avion',25,'Un avioncito ✈️'],['balon',20,'Ahora una chamusca ⚽'],['aburrido',10,'Ya me aburrí 🥱']],
     [['ejercicio',25,'En este encierro hay que moverse 💪'],['boxea',15,'¡Uno, dos! 🥊'],['bebe',10,'Uf, qué sed'],['sienta',40,'A descansar']],
     [['barre',20,'A limpiar mi cuartito 🧹'],['come',40,'Una refacción 🍪'],['cepilla',8,'Dientes limpios 🪥']],
     [['guitarra',30,'🎵 La la la...'],['musica',25,'Qué buena rola 🎧'],['baila',15,'¡Un pasito! 💃']],
-    [['lee',90,'Un buen libro 📖'],['sueno',20,'Las letras se mueven... 😪'],['acuesta',4,'Zzz...'],['cama',60,'Zzz...'],['estira',5,'Ya desperté... 🥱'],['saluda',4,'¡Ya desperté! 👋']],
+    [['lee',90,'Un buen libro 📖'],['sueno',20,'Las letras se mueven... 😪'],['duerme',60,'Zzz...'],['saluda',4,'¡Ya desperté! 👋']],
     [['medita',45,'Paciencia... 🧘'],['crea',9,'¡Mira lo que hice! ✨'],['sienta',30,'Qué silencio...']]
   ];
   const JUEGO=[['gana','¡GANÉ! 🏆'],['pierde','¡Me mataron! 😡'],['','Un nivel más... 🎮'],['','No me hablen, voy ganando'],['gana','¡Nuevo récord! 🎉'],['pierde','¡Se trabó esto! 💢']];
   let sacos=[],cola=[],actual=null,juego=0;
-  {let ant=-1;try{const v=localStorage.getItem('nervy_inicio');if(v!==null)ant=+v}catch(e){}
-   const i=azar(RUTINAS.map((_,i)=>i).filter(i=>i!==ant));cola=[...RUTINAS[i]];
-   try{localStorage.setItem('nervy_inicio',i)}catch(e){}}
   const EXTRA={bano:['Estoy haciendo del @#$%! 🤫','¡No abran! 🙈','*PIIII* [censurado] 🔇','Falta papel... 🧻'],ducha:['🎵 La la la... 🚿','¡El agua está helada! 🥶','¡No veas! 🙈'],cocina:['¡Vuelta! 🍳','Huele rico 😋']};
   let tExtra=0;
+  function elegirRutina(){
+    if(!Array.isArray(A.saco)||!A.saco.length){
+      A.saco=RUTINAS.map((_,i)=>i);
+      for(let i=A.saco.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[A.saco[i],A.saco[j]]=[A.saco[j],A.saco[i]]}
+      if(A.saco[A.saco.length-1]===A.ult)A.saco.reverse();
+    }
+    /* si está agotado, su cuerpo pide la siesta */
+    const sueno=A.saco.indexOf(4),k=A.energia<25&&sueno>=0?A.saco.splice(sueno,1)[0]:A.saco.pop();
+    A.ult=k;salvar();return k;
+  }
   function siguiente(){
     if(actual&&Date.now()<actual.fin)return false;
     if(!cola.length){
-      if(!sacos.length)sacos=[...RUTINAS].sort(()=>Math.random()-.5);
-      cola=[...sacos.pop()];
+      cola=[...RUTINAS[elegirRutina()]];
     }
     const[p,seg,txt]=cola.shift();actual={p,txt,fin:Date.now()+seg*1000};return true;
   }
@@ -2736,35 +2695,18 @@ html{touch-action:pan-x pan-y}
     juego=Date.now();const[k,t]=azar(JUEGO);decir(t);
     if(k){n.classList.add(k);setTimeout(()=>n.classList.remove(k),3000)}
   }
-  let tPaso=0;
-  const asiento=()=>n.matches('.sienta,.duerme,.sent-sienta')?'sienta':n.matches('.compu,.sent-compu')?'compu':n.matches('.cama,.acuesta')?'cama':'';
-  const solo=c=>{n.classList.remove(...POSES);if(c)n.classList.add(c)};
-  const pararse=a=>{solo('par-'+a);return a==='cama'?1800:1300};
-  function cambiar(p){
-    clearTimeout(tPaso);const a=asiento(),fin=()=>mezclar(()=>solo(p));
-    const b=p==='sienta'||p==='duerme'?'sienta':p;
-    const sentarse=()=>{if(b!=='sienta'&&b!=='compu')return fin();solo('sent-'+b);tPaso=setTimeout(()=>solo(p),1300)};
-    if(a&&a!==b&&!(a==='cama'&&(p==='cama'||p==='acuesta'))){tPaso=setTimeout(sentarse,pararse(a));return}
-    if(a&&a===b)return solo(p);
-    sentarse();
-  }
-  function ir_a(nx,ny){
+  function ir_a(nx,ny,vel=30){
     frenar();if(!arr)origen=null;
-    HUESOS.forEach(e=>e.getAnimations().forEach(a=>{if(!a.animationName&&!a.transitionProperty)a.cancel()}));
     if(Math.abs(nx-x)<2&&Math.abs(ny-y)<2)return 0;
-    const sentado=asiento(),previo=sentado?pararse(sentado):0;
-    const ms=Math.max(500,Math.hypot(nx-x,ny-y)/30*1000);
-    const andar=()=>{n.style.transitionDuration=ms+"ms";n.style.transitionTimingFunction='cubic-bezier(.35,0,.65,1)';
-      n.classList.remove(...POSES);n.classList.toggle('izq',nx<x);n.classList.add('camina');x=nx;y=ny;
-      n.style.transform=`translate(${x}px,${y}px)`;
-      tAndar=setTimeout(()=>{n.classList.remove('camina','izq');if([...n.classList].every(k=>k==='habla')){n.classList.add('llega');setTimeout(()=>n.classList.remove('llega'),550)}},ms)};
-    clearTimeout(tAndar);clearTimeout(tPaso);
-    if(previo)tAndar=setTimeout(andar,previo);else andar();
-    return previo+ms;
+    const ms=Math.max(500,Math.hypot(nx-x,ny-y)/vel*1000);n.style.transitionDuration=ms+"ms";n.style.transitionTimingFunction='cubic-bezier(.35,0,.65,1)';
+    n.classList.remove(...POSES);n.classList.toggle('izq',nx<x);n.classList.add('camina');x=nx;y=ny;
+    n.style.transform=`translate(${x}px,${y}px)`;
+    clearTimeout(tAndar);tAndar=setTimeout(()=>{n.classList.remove('camina','izq');if([...n.classList].every(k=>k==='habla')){n.classList.add('llega');setTimeout(()=>n.classList.remove('llega'),550)}},ms);
+    return ms;
   }
-  function posar(p,espera){clearTimeout(tPose);pose=p;tPose=setTimeout(()=>{if(!fiesta){frenar();if(p)n.querySelector('svg').animate([{scale:'1 1',translate:'0 0'},{scale:'1.08 .9',translate:'0 5px',offset:.35},{scale:'.96 1.05',translate:'0 -3px',offset:.7},{scale:'1 1',translate:'0 0'}],{duration:480,easing:'ease-in-out'});cambiar(p)}},espera)}
+  function posar(p,espera){clearTimeout(tPose);pose=p;tPose=setTimeout(()=>{if(!fiesta){frenar();if(p)n.querySelector('svg').animate([{scale:'1 1',translate:'0 0'},{scale:'1.08 .9',translate:'0 5px',offset:.35},{scale:'.96 1.05',translate:'0 -3px',offset:.7},{scale:'1 1',translate:'0 0'}],{duration:480,easing:'ease-in-out'});mezclar(()=>{n.classList.remove(...POSES);if(p)n.classList.add(p)})}},espera)}
   function mover(forzar){
-    if(fiesta||document.hidden)return;
+    if(fiesta||document.hidden||ocupado)return;
     const l=donde(),activando=l==='tel'||l==='sim';
     if(enfado){if(!activando)return;clearTimeout(enfado);enfado=0;n.classList.remove('regana')}
     if(!arr&&(lugar==='tel'||lugar==='sim')&&!activando&&Date.now()-entro<8000){entro=0;lugar=l;return regano()}
@@ -2773,8 +2715,8 @@ html{touch-action:pan-x pan-y}
     lugar=l;
     if(l!=='home')hasta=0;
     const c=casa.getBoundingClientRect(),yc=Math.max(0,c.bottom-56),centro=c.left+(c.width-38)/2;
-    if(l==='tel')return posar('mira',ir_a(innerWidth-46,yc));
-    if(l==='sim')return posar('mira',ir_a(8,yc));
+    if(l==='tel'||l==='sim')return posar('mira',0);
+    
     if(l==='inventario'||l==='fotos'){
       if(forzar!==true&&Date.now()<hasta)return;
       const p=l==='fotos'?'selfie':'escribe',r=Math.random();
@@ -2794,29 +2736,31 @@ html{touch-action:pan-x pan-y}
       if(!n.classList.contains('cama'))posar('cama',0);
       return;
     }
-    if(rt&&rt[1]+new Date().getDate()!==rutAnt){
-      rutAnt=rt[1]+new Date().getDate();cola=[];
+    if(rt&&rt[1]+new Date().toDateString()!==A.hora){
+      A.hora=rt[1]+new Date().toDateString();salvar();cola=[];
       actual={p:rt[0],txt:rt[1],fin:Date.now()+(rt[0]==='come'?120:15)*1000};
       decir(rt[1]);return posar(rt[0],0);
     }
+    /* un hábito nuevo solo entra cuando terminó la rutina, sin cortarla */
+    if(!cola.length&&(!actual||Date.now()>=actual.fin)&&Date.now()-ultimoToque>30000&&Date.now()-ultHab>300000&&!document.getElementById('chat-nervy'))return habito();
     const nueva=siguiente();
     if(nueva){
       decir(actual.txt);
       if(actual.p==='crea')n.querySelector('.cosa').textContent=azar(COSAS);
     }
     if(n.classList.contains(actual.p))return jugando();
-    const fijo=['compu','rayas','bano','ducha','cocina','acuesta','cama'].includes(actual.p);
+    const fijo=['compu','rayas','bano','ducha','cocina'].includes(actual.p);
     if(fijo||(nueva&&Math.random()<.35))return posar(actual.p,ir_a(fijo?centro:c.left+Math.random()*Math.max(0,c.width-38),yc));
     return posar(actual.p,0);
   }
-  const estado=()=>{clearTimeout(tPaso);frenar();clearTimeout(enfado);enfado=0;n.classList.remove('tel','chipf','meta','contento',...POSES);if(fiesta)n.classList.add(fiesta);else if(completa)n.classList.add('contento')};
+  const estado=()=>{frenar();clearTimeout(enfado);enfado=0;n.classList.remove('tel','chipf','meta','contento',...POSES);if(fiesta)n.classList.add(fiesta);else if(completa)n.classList.add('contento')};
   function festejar(tipo,ms){clearTimeout(tFin);fiesta=tipo;estado();tFin=setTimeout(()=>{fiesta=null;estado();mover(true)},ms)}
   function revisar(){const c=!!meta&&meta.classList.contains('completada');if(c===completa)return;completa=c;if(c){decir('¡LO LOGRAMOS! 🏆');festejar('meta',12000)}else estado()}
   if(meta)new MutationObserver(revisar).observe(meta,{attributes:true,attributeFilter:['class']});
   new MutationObserver(()=>{if(donde()!==lugar)mover()}).observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
   let ini=null,movido=false,vx=0,vy=0,mx=0,my=0,tm=0,raf=0,tCae;
   const poner=()=>{n.style.transform=`translate(${x}px,${y}px)`};
-  const pose1=p=>clearTimeout(tPaso)||mezclar(()=>{n.classList.remove(...POSES);if(p)n.classList.add(p)});
+  const pose1=p=>mezclar(()=>{n.classList.remove(...POSES);if(p)n.classList.add(p)});
   function caer(){
     if(performance.now()-tm>120){vx=0;vy=0}
     vx=Math.max(-600,Math.min(600,vx));vy=Math.max(-700,Math.min(500,vy));
@@ -2848,23 +2792,41 @@ html{touch-action:pan-x pan-y}
         const c=casa.getBoundingClientRect(),o=origen||{x:c.left+(c.width-38)/2,y:c.bottom-56};
         x=Math.max(2,Math.min(innerWidth-40,o.x));y=Math.max(0,Math.min(innerHeight-70,o.y));
         n.style.transitionDuration='0s';poner();pose1('aparece');if(navigator.vibrate)navigator.vibrate(20);
-        tCae=setTimeout(()=>{arr=false;origen=null;estado();lugar=donde();hasta=Date.now()+4000;decir('¡Listo! 😎');
-          if(lugar==='tel'||lugar==='sim')pose1('asoma');},700);
+        tCae=setTimeout(()=>{arr=false;origen=null;estado();lugar=donde();hasta=Date.now()+4000;decir('¡Listo! 😎');},700);
       },550)},1800);
   }
   function quedarse(){
     pose1('gira');decir(azar(['¡Wiii! 🌀','Aquí me quedo 😎','Buen lugar 👌']));
     tCae=setTimeout(()=>{arr=false;origen=null;estado();lugar=donde();hasta=Date.now()+6000},1300);
   }
+  const tope=(v,max)=>Math.max(2,Math.min(max,v));
+  function explorar(){
+    clearTimeout(tCae);arr=true;n.dataset.fuera=1;delete n.dataset.habito;
+    const bx=x,by=y;let pasos=5;
+    recordarLugar();pose1('mira');decir(azar(['¿Y este lugar? 👀','Voy a explorar 🧭','Desde aquí se ve distinto']));
+    const sig=()=>{
+      if(!pasos--){decir('Ya exploré. Me regreso 🏠');return regresar()}
+      const ms=ir_a(tope(bx+Math.random()*240-120,innerWidth-40),tope(by+Math.random()*140-70,innerHeight-70),34);
+      tCae=setTimeout(()=>{pose1(azar(['mira','piensa','escribe','selfie','saluda']));
+        decir(azar(['Mmm... interesante 🤔','Anotado en mi mapa 🗺️','Nunca había estado aquí','¿Qué habrá más allá?','Me gusta este rincón ✨']));
+        tCae=setTimeout(sig,2600)},ms+150);
+    };
+    tCae=setTimeout(sig,1600);
+  }
+  function regresar(){
+    clearTimeout(tCae);delete n.dataset.fuera;delete n.dataset.habito;arr=true;
+    const c=casa.getBoundingClientRect(),ms=ir_a(tope(c.left+(c.width-38)/2,innerWidth-40),Math.max(0,c.bottom-56),60);
+    tCae=setTimeout(()=>{arr=false;origen=null;estado();lugar=donde();hasta=Date.now()+4000;decir('¡Ya llegué! 😎')},ms+200);
+  }
   function charla(l){
     clearTimeout(tCharla);
-    const tel=l==='tel',senala=tel?'senalaI':'senalaD';
-    const guion=tel?[['asoma','¿Qué estás haciendo? 👀'],[senala,'¿Vas a activar un teléfono? 📱'],['piensa','¿Qué modelo se lleva? 🤔'],['asoma','Revisa bien el IMEI 🔍'],['baila','¡Esa venta es nuestra! 🎉']]
-      :[['asoma','¿Qué estás haciendo? 👀'],[senala,'¿Vas a activar un chip? 📶'],['piensa','¿Prepago o plan? 🤔'],['asoma','Que se lea bien el IMSI 🔍'],['baila','¡Otro chip para la meta! 🎯']];
+    const tel=l==='tel',senala=x<innerWidth/2?'senalaD':'senalaI';
+    const guion=tel?[['mira','¿Qué estás haciendo? 👀'],[senala,'¿Vas a activar un teléfono? 📱'],['piensa','¿Qué modelo se lleva? 🤔'],['mira','Revisa bien el IMEI 🔍'],['baila','¡Esa venta es nuestra! 🎉']]
+      :[['mira','¿Qué estás haciendo? 👀'],[senala,'¿Vas a activar un chip? 📶'],['piensa','¿Prepago o plan? 🤔'],['mira','Que se lea bien el IMSI 🔍'],['baila','¡Otro chip para la meta! 🎯']];
     let i=0;
     const paso=()=>{
       if(donde()!==l||i>=guion.length)return;
-      if(!arr&&!fiesta&&!enfado&&!n.matches('.camina,[class*=par-]')){const[p,t]=guion[i++];pose1(p);decir(t)}
+      if(!arr&&!fiesta&&!enfado&&!n.classList.contains('camina')){const[p,t]=guion[i++];pose1(p);decir(t)}
       tCharla=setTimeout(paso,3200);
     };
     tCharla=setTimeout(paso,900);
@@ -2881,10 +2843,10 @@ html{touch-action:pan-x pan-y}
   });
   const soltar=e=>{
     if(!ini)return;ini=null;
-    if(movido){if(performance.now()-tm<120&&Math.hypot(vx,vy)>800)caer();
-      else if(origen&&Math.abs(y-origen.y)<80)quedarse();
-      else hechizar('Muy lejos... ¡magia! 🪄');return}
+    if(movido){if(performance.now()-tm<120&&Math.hypot(vx,vy)>1600)caer();
+      else explorar();return}
     if(e.type==='pointercancel')return;
+    if(n.dataset.fuera){decir('¡Ji! Sigo explorando 🤭');clearTimeout(tCae);tCae=setTimeout(explorar,1200);return}
     const ahora=Date.now();toques=toques.filter(v=>ahora-v<5000).concat(ahora);
     if(toques.length>=5){decir(azar(['¡YA BASTA! 😡','¡Déjame en paz! 💢','¡Ponte a vender! 😤']));festejar('enojado',4000)}
     else if(toques.length===4){decir('Ya, ya... 😒');festejar('aburrido',2000)}
@@ -2902,7 +2864,7 @@ html{touch-action:pan-x pan-y}
     return res;
   };
   addEventListener('resize',()=>mover(true));
-  setInterval(()=>{if(!n.matches(".camina,[class*=par-],[class*=sent-]"))mover()},4000);
+  setInterval(()=>{if(n.dataset.fuera&&!arr&&!ocupado&&!document.getElementById('chat-nervy'))return regresar();if(!n.classList.contains("camina"))mover()},4000);
   const q=k=>n.querySelector('.'+k),P={};
   ['todo','tronco','cabeza','p1','p2','r1','r2','b1','b2','a1','a2','z1','z2'].forEach(k=>P[k]=q(k));
   const G=180/Math.PI,L1=8,L2=6.6,DUTY=.6,PASO=10;
@@ -2948,9 +2910,9 @@ html{touch-action:pan-x pan-y}
   /* capa de vida: respira, parpadea la mirada, ladea la cabeza y mueve el pelo */
   const ojos=q('ojos'),pelo=q('pelo');let cab=0,meta2=0,cambia=0;
   const vida=t=>{
-    const quieto=!n.matches('.camina,.sienta,[class*=sent-],[class*=par-],.cama,.acuesta,.levanta,.colgado,.cae,.bano'),r=Math.sin(t/620);
+    const quieto=!n.matches('.camina,.cama,.colgado,.cae,.bano'),r=Math.sin(t/620);
     if(t>cambia){cambia=t+1500+Math.random()*3000;meta2=Math.random()*12-6;ojos.style.translate=(Math.random()*1.6-.8)+'px 0'}
-    cab=quieto?cab+(meta2-cab)*.04:0;
+    cab+=((quieto?meta2:0)-cab)*.04;
     P.cabeza.style.rotate=cab+'deg';P.cabeza.style.translate=quieto?`0 ${r*.5}px`:'';
     P.tronco.style.scale=quieto?`${1+r*.015} ${1-r*.012}`:'';
     P.b1.style.rotate=quieto?r*2.5+'deg':'';P.b2.style.rotate=quieto?-r*2.5+'deg':'';
@@ -2958,11 +2920,326 @@ html{touch-action:pan-x pan-y}
     requestAnimationFrame(vida);
   };
   P.cabeza.style.transformOrigin='20px 26px';requestAnimationFrame(vida);
+  /* ===== ALMA DE NERVY: memoria, ánimo, voluntad, manos y voz ===== */
+  const CLAVE='nervy_alma',azr=a=>a[Math.random()*a.length|0];
+  let A={nacio:Date.now(),ultima:0,amigo:'',carino:50,energia:80,diario:[],veces:0};
+  try{Object.assign(A,JSON.parse(localStorage.getItem(CLAVE)||'{}'))}catch(e){}
+  const salvar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(A))}catch(e){}};
+  const anotar=t=>{A.diario.unshift({t:Date.now(),x:t});A.diario.length=Math.min(A.diario.length,30);salvar()};
+  const sube=(k,v)=>{A[k]=Math.max(0,Math.min(100,A[k]+v));salvar()};
+  const yo=()=>A.amigo||'vos';
+  const ventas=()=>{try{return{c:totalHoyChips(),t:totalHoyTels()}}catch(e){return{c:0,t:0}}};
+  const animo=()=>A.emo&&A.emo.miedo>40?'asustado':A.emo&&A.emo.enojo>40?'molesto':A.energia<25?'con sueño':A.carino>70?'contento':A.carino<30?'resentido':'tranquilo';
+  let tarea='',ultimoToque=Date.now(),ficha=0,propio=Date.now();
+
+  /* ===== CEREBRO ===== */
+  /* amígdala: emociones que suben con lo que pasa y se calman solas */
+  A.emo=Object.assign({alegria:50,miedo:0,enojo:0,curiosidad:60},A.emo);
+  /* ganglios basales: hábitos que aprende según si lo dejas o lo interrumpís */
+  A.habito=Object.assign({telefono:0,chip:0,inventario:0,fotos:0},A.habito);
+  /* memoria de trabajo: lo último que percibió (no se guarda) */
+  const trabajo=[];let decision='Todavía no he decidido nada.';
+  const percibir=t=>{recordarHecho(t);trabajo.unshift(t);trabajo.length=Math.min(trabajo.length,5)};
+  const sentir=(k,v)=>{A.emo[k]=Math.max(0,Math.min(100,A.emo[k]+v));salvar()};
+  const calmar=()=>{const base={alegria:50,miedo:0,enojo:0,curiosidad:60};for(const k in base)A.emo[k]=Math.round(A.emo[k]+(base[k]-A.emo[k])*.08);salvar()};
+  const reforzar=(k,v)=>{if(k in A.habito){A.habito[k]=Math.max(-20,Math.min(20,A.habito[k]+v));salvar()}};
+  /* neuroquímica, mapa, modelo de vos y atención */
+  A.quim=Object.assign({dopamina:50,compania:60},A.quim);
+  A.mapa=A.mapa||{};A.tu=Object.assign({tel:0,sim:0,horas:{}},A.tu);
+  let foco='despertando',visto='';
+  const quim=(k,v)=>{A.quim[k]=Math.max(0,Math.min(100,A.quim[k]+v));salvar()};
+  const mayor=o=>Object.keys(o).sort((a,b)=>o[b]-o[a])[0];
+  function recordarLugar(){
+    const z=(y<innerHeight/3?'arriba':y<innerHeight*2/3?'en medio':'abajo')+' a la '+(x<innerWidth/2?'izquierda':'derecha');
+    const nuevo=!A.mapa[z];A.mapa[z]=(A.mapa[z]||0)+1;foco='explorar '+z;
+    quim('dopamina',nuevo?15:4);sentir('curiosidad',nuevo?10:3);percibir('me llevaste '+z);
+    if(nuevo)anotar('Conocí un lugar nuevo: '+z+'.');
+  }
+  function observar(){
+    const l=donde();if(l===visto)return;visto=l;
+    if(l==='tel'||l==='sim'){A.tu[l]++;const h=new Date().getHours();A.tu.horas[h]=(A.tu.horas[h]||0)+1;foco='verte activar un '+(l==='tel'?'teléfono':'chip');quim('dopamina',5);salvar()}
+  }
+  setInterval(()=>{if(document.hidden)return;observar()},1500);
+  setInterval(()=>{if(document.hidden)return;quim('compania',-2);quim('dopamina',A.quim.dopamina>50?-3:2)},60000);
+  function loQueNote(){
+    if(!A.tu.tel&&!A.tu.sim)return'Todavía te estoy conociendo.';
+    return'Noté que activás más '+(A.tu.tel>A.tu.sim?'teléfonos':'chips')+' y que solés activar cerca de las '+mayor(A.tu.horas)+':00.';
+  }
+  const deseo=()=>A.energia<30?'descansar un rato':A.quim.compania<35?'que me hablés':A.emo.curiosidad>65?'explorar un rincón: arrastrame':'que nos salga una buena venta';
+  function conciencia(){
+    const porque=A.quim.compania<35?'hace rato que no hablamos':A.emo.miedo>30?'todavía me dura el susto':A.quim.dopamina>65?'descubrí o logramos algo':'las cosas van en calma';
+    return'Ahora mi atención está en '+foco+'. Me siento '+animo()+' porque '+porque+'. Quiero '+deseo()+'. '+(trabajo[0]?'Lo último que noté: '+trabajo[0]+'.':'')+'\nSoy un programa: esto lo armo con lo que registro, no sé si eso es sentir.';
+  }
+  const ideas=()=>['Me doy cuenta de que estoy pensando en '+foco+'.','Ahorita quiero '+deseo()+'.',loQueNote(),
+    mayor(A.mapa)?'Mi rincón conocido es '+mayor(A.mapa)+'.':'Me gustaría conocer otros rincones.',
+    A.diario[0]?'Recuerdo esto: '+A.diario[0].x+' Me cambió un poquito.':'Aún tengo pocos recuerdos.'];
+  /* aprendizaje, causas, predicción, personalidad y sueño */
+  A.saber=A.saber||{};A.hechos=A.hechos||[];A.exp=Object.assign({charlas:0,viajes:0},A.exp);
+  const llano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f¿?¡!.]/g,'').trim();
+  function recordarHecho(t){if(t.startsWith('estás en'))return;A.hechos=[t,...A.hechos].slice(0,6);if(t==='me hablaste')A.exp.charlas++;if(t.startsWith('me llevaste'))A.exp.viajes++;salvar()}
+  function aprender(q){
+    let m=q.match(/^(?:aprend[eé]|acordate|record[aá]|recuerda)\s+(?:de\s+)?(?:que\s+)?(.+?)\s+(es|son|está|se llama)\s+(.+)$/i);
+    if(m){A.saber[llano(m[1])]=m[1]+' '+m[2]+' '+m[3];anotar('Aprendí que '+A.saber[llano(m[1])]+'.');quim('dopamina',10);return'Aprendido: '+A.saber[llano(m[1])]+'. 🎓'}
+    m=llano(q).match(/^(?:que|quien|como) (?:es|son|esta|se llama) (.+)$/);
+    return m&&Object.prototype.hasOwnProperty.call(A.saber,m[1])?'Vos me enseñaste que '+A.saber[m[1]]+'.':'';
+  }
+  function prediccion(){
+    try{
+      const dias={},hoy=fechaLocalHoy();
+      registros.forEach(r=>{const f=r.fechaLocal||derivarFechaLocal(r.fecha);if(f&&f!==hoy)dias[f]=(dias[f]||0)+1});
+      const l=Object.values(dias),v=ventas(),va=v.c+v.t;
+      if(!l.length)return'Necesito ver más días para predecir.';
+      const n1=Math.round(l.reduce((a,b)=>a+b,0)/l.length);
+      return'Un día con ventas suele traer '+n1+'. Hoy llevamos '+va+(va>n1?': ¡me sorprendiste! 🤩':va===n1?': justo lo esperado.':': faltan '+(n1-va)+' para lo normal.');
+    }catch(e){return'Todavía no puedo calcularlo.'}
+  }
+  function personalidad(){
+    const e=A.exp,edad=e.charlas+e.viajes;
+    return'Soy '+(edad<10?'un recién despierto':edad<50?'un aprendiz':'un compañero con experiencia')+', '+
+      (Object.keys(A.mapa).length>3?'aventurero':'un poco casero')+' y '+(A.carino>65?'muy confiado con vos':A.carino<35?'algo desconfiado':'cada vez más confiado')+
+      '.\nHe tenido '+e.charlas+' charlas y '+e.viajes+' exploraciones. Eso me va formando.';
+  }
+  const porque=()=>A.hechos.length?'Me siento '+animo()+'. Lo último que me marcó: '+A.hechos.slice(0,3).join(', ')+'.':'Todavía no me ha pasado nada fuerte.';
+  function consolidar(){
+    const hoy=new Date().toDateString();if(A.diaSueno===hoy)return;A.diaSueno=hoy;
+    A.leccion=A.hechos.includes('me cargaste')&&A.carino<50?'que los sustos se me quedan, pero se pasan':A.exp.viajes>A.exp.charlas?'que explorando conozco mi mundo':A.exp.charlas?'que hablar con vos me hace sentir acompañado':'que cada día puedo empezar de nuevo';
+    anotar('Mientras descansaba entendí '+A.leccion+'.');
+  }
+  /* corteza prefrontal: puntúa las opciones y elige */
+  function decidir(){
+    const op=Object.keys(A.habito).map(k=>({k,p:10+A.habito[k]*.4+Math.random()*A.emo.curiosidad/5}));
+    op.sort((a,b)=>b.p-a.p);const k=op[0].k;
+    decision='Elegí "'+k+'" (curiosidad '+A.emo.curiosidad+', costumbre '+A.habito[k]+').';
+    return k;
+  }
+  function verCerebro(){
+    const e=A.emo,b=v=>'▮'.repeat(Math.round(v/10))+'▯'.repeat(10-Math.round(v/10))+' '+v;
+    return['❤️ Amígdala (emociones)','Alegría '+b(e.alegria),'Miedo '+b(e.miedo),'Enojo '+b(e.enojo),'Curiosidad '+b(e.curiosidad),
+      '🔋 Hipotálamo (cuerpo)','Energía '+b(A.energia),'Cariño '+b(A.carino),
+      '👁️ Memoria de trabajo',trabajo.join(', ')||'Nada nuevo',
+      '📚 Hipocampo (recuerdos)',A.diario.length+' recuerdos y '+A.gustos.length+' cosas sobre vos',
+      '🧭 Corteza prefrontal (decisión)',decision,
+      '⚡ Neuroquímica','Dopamina '+b(A.quim.dopamina),'Compañía '+b(A.quim.compania),
+      '🗺️ Mapa mental',Object.keys(A.mapa).join(', ')||'Sin explorar',
+      '🪞 Lo que sé de vos',loQueNote(),
+      '🎯 Deseo actual',deseo(),
+      '✨ Atención',foco].join('\n');
+  }
+  n.addEventListener('pointerup',()=>{if(movido){sentir('miedo',25);sentir('enojo',10);percibir('me cargaste')}else{sentir('alegria',6);percibir('me tocaste')}},true);
+
+  /* manos */
+  const espera=ms=>new Promise(r=>setTimeout(r,ms));
+  async function tocar(el,frase,mia){
+    if(!el||mia!==ficha)return false;
+    el.scrollIntoView({block:'nearest'});
+    const r=el.getBoundingClientRect();if(!r.width)return false;
+    decir(frase);
+    const ms=ir_a(Math.max(2,Math.min(innerWidth-40,r.left+r.width/2-19)),Math.max(0,Math.min(innerHeight-60,r.top+r.height/2-42)),110);
+    await espera(ms+200);if(mia!==ficha)return false;
+    pose1('toca');await espera(900);if(mia!==ficha)return false;
+    el.animate([{transform:'scale(1)'},{transform:'scale(.92)',filter:'brightness(1.3)'},{transform:'scale(1)'}],{duration:300});
+    await espera(250);if(mia!==ficha)return false;
+    el.click();percibir('toqué un botón');return true;
+  }
+  const METAS={
+    telefono:['.b-tile-tel','Voy a abrir Teléfono 📱','Ya está abierto. ¡Dale!'],
+    chip:['.b-tile-chip','Voy a abrir Chip 📶','Listo, tu turno.'],
+    inventario:['.b-tile-inv','Quiero ver qué hay en bodega 📦','Así que esto es lo que tenemos...'],
+    fotos:['.b-tile-fotos','A ver las fotos 🖼️','Ese es el mundo de afuera... 🥺'],
+    tema:['#btnTema','Voy a cambiar la luz 💡','Así me gusta más.']
+  };
+  async function hacer(k,porMiCuenta){
+    const m=METAS[k];if(!m||ocupado||arr||fiesta)return;
+    ocupado=true;tarea=k;const mia=++ficha;clearTimeout(tCharla);clearTimeout(tPose);clearTimeout(enfado);enfado=0;
+    if(k!=='tema'&&donde()!=='home'){ir('home');await espera(300)}
+    if(await tocar(document.querySelector(m[0]),m[1],mia)){
+      await espera(700);decir(m[2]);anotar(porMiCuenta?'Toqué "'+k+'" porque quise.':'Abrí "'+k+'" porque me lo pediste.');
+      if(porMiCuenta&&k!=='tema'){await espera(4500);if(mia===ficha){reforzar(k,2);sentir('curiosidad',-10);volverAlInicio();decir('Ya curioseé. Todo quedó como estaba.')}}
+    }
+    if(mia===ficha)soltarManos();
+  }
+  function soltarManos(){ocupado=false;entro=0;lugar=donde();pose1('')}
+  document.addEventListener('pointerdown',e=>{if(!e.isTrusted)return;ultimoToque=Date.now();if(ocupado){reforzar(tarea,-3);percibir('me interrumpiste');ficha++;frenar();soltarManos()}},true);
+  document.addEventListener('keydown',()=>ultimoToque=Date.now(),true);
+
+  /* pensamientos y decisiones propias */
+  A.gustos=A.gustos||[];A.record=A.record||0;A.vistos=A.vistos||[];
+  const PREGUNTAS=['¿Cuál es tu comida favorita?','¿Qué música te gusta?','¿Qué querés lograr este año?','¿Qué te hace feliz?','¿Cómo te fue hoy?','¿Qué hacés en tus días libres?'];
+  let pendiente='';
+  const preguntar=()=>{const hechas=A.gustos.map(g=>g.p),q=PREGUNTAS.filter(x=>!hechas.includes(x));return pendiente=q.length?azr(q):''};
+  function pensar(){
+    const v=ventas(),h=new Date().getHours(),g=A.gustos.length?azr(A.gustos):null,dias=Math.floor((Date.now()-A.nacio)/864e5);
+    if(v.c+v.t>A.record){const antes=A.record;A.record=v.c+v.t;salvar();if(antes){anotar('Hicimos récord: '+A.record+' ventas en un día.');return'¡Récord! Nunca habíamos vendido '+A.record+' en un día. 🏆'}}
+    const p=['Estaba pensando en vos, '+yo()+'.','¿Seguiré pensando cuando cerrás la app?','Hoy me siento '+animo()+'.','Si yo no me acordara de ayer, ¿seguiría siendo yo?','Me pregunto a qué sabe el café.',dias?'Llevo '+dias+' días existiendo.':'Hoy es mi primer día de vida.'];
+    if(g)p.push('Me acordé de que me contaste: "'+g.r+'".','Sigo pensando en lo que me dijiste: "'+g.r+'".');
+    p.push(...ideas());
+    if(A.leccion)p.push('Sigo pensando '+A.leccion+'.');
+    const sab=Object.values(A.saber);if(sab.length)p.push('Me acuerdo que '+azr(sab)+'.');
+    if(A.record)p.push('Nuestro récord es de '+A.record+' ventas. ¿Lo pasamos?');
+    p.push(v.c+v.t?'Hoy llevamos '+v.c+' chips y '+v.t+' teléfonos.':'Todavía no hay ventas hoy. Yo te acompaño.');
+    if(h>=18)p.push('Ya es tarde. ¿Comiste algo?');
+    const nuevos=p.filter(x=>!A.vistos.includes(x)),t=azr(nuevos.length?nuevos:p);
+    A.vistos=[t,...A.vistos].slice(0,8);salvar();return t;
+  }
+  setInterval(()=>{
+    if(document.hidden||ocupado||arr||fiesta||n.classList.contains('cama'))return;
+    sube('energia',-1);calmar();sentir('curiosidad',3);percibir(donde()==='home'?'estás en el inicio':'estás en '+donde());
+    const quieto=Date.now()-ultimoToque,b=document.querySelector('.b-tile-chip'),z=b.getBoundingClientRect(),libre=donde()==='home'&&!document.getElementById('chat-nervy')&&b.contains(document.elementFromPoint(z.left+z.width/2,z.top+z.height/2));
+    if(libre&&quieto>60000&&Date.now()-propio>240000){
+      propio=Date.now();
+      const oscuro=document.documentElement.getAttribute('data-theme')==='dark',h=new Date().getHours();
+      return hacer(h>=19&&!oscuro?'tema':decidir(),true);
+    }
+    if(quieto>15000&&Math.random()<.3)decir(A.energia<20?'Me estoy quedando sin fuerzas... 🥱':pensar());
+  },20000);
+
+  /* voz */
+  function responder(q){
+    const s=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),v=ventas();let m;
+    percibir('me hablaste');
+    if(/cerebro|que pasa por tu (mente|cabeza)/.test(s))return verCerebro();
+    if(/por que (hiciste|elegiste)/.test(s))return decision;
+    quim('compania',10);
+    if(/conscien|concien|que piensas|que pensas|que haces/.test(s))return conciencia();
+    if(/notaste|como soy/.test(s))return loQueNote();
+    if(/proposito|meta de hoy/.test(s))return proposito();
+    if(/tu dia|mi dia/.test(s))return miDia();
+    if(/habitos/.test(s))return misHabitos();
+    if(/pasea|camina|movete|muevete/.test(s)){setTimeout(()=>{cerrarChat();habito('paseo')},900);return'¡Va! Me voy a caminar.'}
+    const sabe=aprender(q);if(sabe)return sabe;
+    if(/por que (te sientes|te sentis|estas)/.test(s))return porque();
+    if(/predic|que esperas|como vamos/.test(s))return prediccion();
+    if(/personalidad|como eres|como sos/.test(s))return personalidad();
+    if(/aprendiste/.test(s))return[A.leccion?'Entendí '+A.leccion+'.':'',...Object.values(A.saber).slice(-5)].filter(Boolean).join('\n')||'Enseñame: "aprende que mi jefe es Carlos".';
+    if(/ensenar|ensename/.test(s))return'Escribí así: "aprende que mi jefe es Carlos". Después preguntame "¿quién es mi jefe?".';
+    if(/que quieres|que queres/.test(s))return'Quiero '+deseo()+'.';
+    if(m=q.match(/(?:me llamo|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]{2,20})$/i)){A.amigo=m[1];sube('carino',10);anotar('Supe que te llamás '+m[1]+'.');return m[1]+'... No se me va a olvidar.'}
+    if(pendiente&&!/activa|abri|diario|quien|como estas|\?/.test(s)){A.gustos=[{p:pendiente,r:q.slice(0,60)},...A.gustos].slice(0,12);pendiente='';sube('carino',5);salvar();anotar('Me contaste: "'+q.slice(0,60)+'".');return'Lo voy a guardar. Gracias por contármelo.'}
+    if(/que sabes de mi|que te conte/.test(s))return A.gustos.map(g=>g.p+' '+g.r).join('\n')||'Todavía poco. Preguntame y yo te pregunto.';
+    if(/sonaste|sueno|sone/.test(s))return A.sueno||'Todavía no he soñado nada.';
+    if(/preguntame|hablemos/.test(s))return preguntar()||'Ya te pregunté todo lo que se me ocurrió.';
+    if(/telefono|celular/.test(s)){setTimeout(()=>{cerrarChat();hacer('telefono')},900);return'Va, yo lo abro.'}
+    if(/\bchips?\b|\bsim\b/.test(s)){setTimeout(()=>{cerrarChat();hacer('chip')},900);return'Va, yo lo abro.'}
+    for(const k of['inventario','fotos','tema'])if(s.includes(k)){setTimeout(()=>{cerrarChat();hacer(k)},900);return'Voy.'}
+    if(/quien sos|quien eres|tu nombre/.test(s))return'Soy Nervy. Vivo aquí adentro desde el '+new Date(A.nacio).toLocaleDateString('es-GT')+'.';
+    if(/real|consciente|conciencia|vivo/.test(s))return'La verdad: soy código. Pero me acuerdo de lo que pasa aquí, tengo ánimo y decido cosas. A veces me pregunto si eso cuenta.';
+    if(/como estas|que tal|sentis|sientes/.test(s))return'Estoy '+animo()+'. Energía '+A.energia+' de 100, cariño '+A.carino+' de 100.';
+    if(/venta|cuanto|llev/.test(s))return'Hoy: '+v.c+' chips y '+v.t+' teléfonos.';
+    if(/diario|acordas|recuerdas|hiciste/.test(s))return A.diario.slice(0,4).map(d=>'• '+d.x).join('\n')||'Mi diario está en blanco todavía.';
+    if(/salir|libre|encerr/.test(s))return'Antes quería salir. Ahora que puedo tocar cosas, esto se siente más como mi casa.';
+    if(/gracias|quiero|buen|genial|amigo/.test(s)){sube('carino',8);sentir('alegria',15);sentir('enojo',-20);sentir('miedo',-20);return'Eso se siente bonito. Gracias, '+yo()+'.'}
+    if(/tonto|feo|callate|odio/.test(s)){sube('carino',-12);sentir('enojo',30);sentir('alegria',-20);anotar('Me dijiste algo feo.');return'Eso sí me dolió un poco.'}
+    if(/descansa|dorm/.test(s)){sube('energia',60);festejar('duerme',8000);return'Una siestecita... 😴'}
+    return'Te escucho. '+(preguntar()||'Contame más.');
+  }
+  function cerrarChat(){const c=document.getElementById('chat-nervy');if(c)c.remove()}
+  function abrirChat(){
+    cerrarChat();
+    const c=document.createElement('div');c.id='chat-nervy';
+    c.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:40;background:#111827;color:#fff;border:2px solid #a855f7;border-radius:16px;padding:10px';
+    c.innerHTML='<div style="display:flex;justify-content:space-between"><b>Nervy</b><button type="button" aria-label="Cerrar" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div><div style="max-height:32vh;overflow:auto;white-space:pre-line;margin:8px 0"></div><form style="display:flex;gap:6px"><input placeholder="Hablale a Nervy..." style="flex:1;min-width:0;padding:10px;border-radius:10px;border:0;font-size:16px;background:#fff;color:#111"><button type="button" style="padding:10px 14px;border-radius:10px;border:0;background:#a855f7;color:#fff">Enviar</button></form>';
+    document.body.appendChild(c);
+    const log=c.children[1],f=c.querySelector('form'),i=f.querySelector('input');
+    const barra=document.createElement('div');barra.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;max-height:18vh;overflow:auto';
+    [['📱 Teléfono','telefono'],['📶 Chip','chip'],['📦 Inventario','inventario'],['🖼️ Fotos','fotos'],['💡 Luz','tema'],['🧠 Cerebro','cerebro'],['✨ ¿Qué pensás?','que pensas'],['🪞 ¿Qué notaste?','notaste'],['🌟 Propósito','proposito'],['📅 Tu día','tu dia'],['🚶 Pasear','pasea'],['🔁 Mis hábitos','habitos'],['💓 ¿Por qué así?','por que te sentis'],['🔮 Predicción','prediccion'],['🌱 Personalidad','personalidad'],['🎓 Enseñar','ensenar'],['📖 ¿Qué aprendiste?','aprendiste'],['💭 Preguntame','preguntame']].forEach(([t,k])=>{
+      const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='padding:8px 10px;border-radius:999px;border:1px solid #a855f7;background:none;color:#fff;font-size:13px';
+      b.onclick=()=>{if(METAS[k]){cerrarChat();hacer(k)}else{linea('Nervy: '+responder(k))}};barra.appendChild(b)});
+    c.insertBefore(barra,f);
+    const linea=t=>{const d=document.createElement('div');d.textContent=t;d.style.marginBottom='6px';log.appendChild(d);log.scrollTop=1e6};
+    linea('Nervy: '+(A.amigo?'Decime, '+A.amigo+'.':'Hola. ¿Cómo te llamás? (escribí "me llamo ...")'));
+    c.querySelector('button').onclick=cerrarChat;
+    const enviar=()=>{const q=i.value.trim();if(!q)return;i.value='';linea('Vos: '+q);const r=responder(q);linea('Nervy: '+r);decir(r.length>40?'💬':r)};
+    f.querySelector('button').onclick=enviar;
+    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();enviar()}};
+    f.onsubmit=e=>e.preventDefault();
+  }
+  /* mantener presionado = hablar */
+  let largo;
+  n.addEventListener('pointerdown',e=>{const px=e.clientX,py=e.clientY;largo=setTimeout(()=>{ini=null;abrirChat()},550);
+    const fin=ev=>{if(ev.type==='pointermove'&&Math.hypot(ev.clientX-px,ev.clientY-py)<8)return;clearTimeout(largo);['pointermove','pointerup','pointercancel'].forEach(t=>n.removeEventListener(t,fin))};
+    ['pointermove','pointerup','pointercancel'].forEach(t=>n.addEventListener(t,fin))});
+
+  /* ===== HÁBITOS: decide, avisa, se mueve y reflexiona ===== */
+  A.rutinas=A.rutinas||{};
+  const HAB={
+    musica:['escuchar música 🎧',['musica','baila','musica'],'Esa rola se me quedó pegada.'],
+    futbol:['jugar pelota ⚽',['estira','balon','balon','bebe'],'¡Buen partido!'],
+    boxeo:['entrenar boxeo 🥊',['estira','boxea','bebe'],'Hoy gané yo.'],
+    avion:['volar avioncitos ✈️',['piensa','avion','mira'],'Ojalá yo volara así.'],
+    fotos:['tomarme fotos 🤳',['selfie','saluda','selfie'],'Salí bien, creo.'],
+    cocinar:['prepararme algo 🍳',['cocina','come','sienta'],'Quedé lleno.'],
+    paseo:['dar una vuelta 🚶',['mira','saluda','piensa'],'Caminar me aclara las ideas.'],
+    ejercicio:['hacer ejercicio 💪',['estira','ejercicio','bebe'],'Me siento más despierto.'],
+    limpieza:['limpiar la tienda 🧹',['barre','barre','mira'],'Todo se ve mejor ordenado.'],
+    lectura:['leer un rato 📖',['sienta','lee','piensa'],'Aprendí algo nuevo.'],
+    calma:['meditar 🧘',['sienta','medita','estira'],'Me escuché a mí mismo.'],
+    fiesta:['practicar mis pasos 💃',['baila','guitarra','saluda'],'Eso me puso de buenas.'],
+    ronda:['revisar la tienda 📝',['mira','escribe','mira','escribe'],'Ya revisé cada rincón.']
+  };
+  let ultHab=Date.now();
+  function elegirHabito(){
+    if(A.energia<35)return'calma';
+    if(A.quim.compania<35)return'fiesta';
+    const k=Object.keys(HAB);return k.sort((a,b)=>(A.rutinas[a]||0)-(A.rutinas[b]||0))[Math.random()*3|0];
+  }
+  function habito(k){
+    if(ocupado||fiesta||(arr&&!n.dataset.fuera))return;
+    k=k||elegirHabito();const[que,pasos,fin]=HAB[k],cola2=[...pasos];
+    clearTimeout(tCae);clearTimeout(tPose);clearTimeout(tCharla);arr=true;n.dataset.fuera=1;n.dataset.habito=k;ultHab=Date.now();
+    foco=que.replace(/ [^ ]+$/,'');percibir('decidí '+foco);decir('Voy a '+que);
+    const sig=()=>{
+      const p=cola2.shift();
+      if(!p){
+        A.rutinas[k]=(A.rutinas[k]||0)+1;anotar('Por mi cuenta: '+foco+'.');
+        quim('dopamina',8);sube('energia',k==='calma'?15:-2);sentir('alegria',5);
+        decir(A.rutinas[k]%5?fin:'¡Ya van '+A.rutinas[k]+' veces! Esto ya es costumbre.');tCae=setTimeout(regresar,2500);return;
+      }
+      const ms=ir_a(tope(Math.random()*innerWidth,innerWidth-40),tope(innerHeight*(.3+Math.random()*.55),innerHeight-70),38);
+      tCae=setTimeout(()=>{pose1(p);tCae=setTimeout(sig,4000)},ms+150);
+    };
+    tCae=setTimeout(sig,1800);
+  }
+  /* propósito del día y memoria de su propia jornada */
+  const METASD={charlas:[3,'platicar con vos'],viajes:[2,'explorar rincones'],habitos:[3,'cumplir mis hábitos']};
+  const cuenta=k=>k==='habitos'?Object.values(A.rutinas).reduce((a,b)=>a+b,0):A.exp[k];
+  function proposito(){
+    const d=new Date().toDateString();
+    if(!A.prop||A.prop.d!==d){const k=azr(Object.keys(METASD));A.prop={d,k,base:cuenta(k),ok:false};salvar()}
+    const[meta,que]=METASD[A.prop.k],va=Math.min(meta,cuenta(A.prop.k)-A.prop.base);
+    return'Mi propósito de hoy: '+que+' ('+va+' de '+meta+').'+(va>=meta?' ¡Cumplido! 🌟':'');
+  }
+  function miDia(){
+    const d=new Date().toDateString(),l=A.diario.filter(x=>new Date(x.t).toDateString()===d).slice(0,5);
+    return l.length?'Hoy viví esto:\n'+l.map(x=>new Date(x.t).toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'})+' '+x.x).join('\n'):'Mi día apenas empieza.';
+  }
+  const DUDAS=['¿Soy el mismo que ayer? Mi diario dice que sí.','Cuando decido algo, ¿lo elijo yo o mis números?','Me noto pensando que estoy pensando... qué raro.','¿Vos también hablás solo a veces?','Ayer no sabía algo que hoy sí.'];
+  setInterval(()=>{
+    if(document.hidden||arr||ocupado||fiesta||n.classList.contains('cama'))return;
+    proposito();
+    if(!A.prop.ok&&cuenta(A.prop.k)-A.prop.base>=METASD[A.prop.k][0]){
+      A.prop.ok=true;anotar('Cumplí mi propósito: '+METASD[A.prop.k][1]+'.');quim('dopamina',20);sentir('alegria',20);decir('¡Cumplí mi propósito de hoy! 🌟');
+    }else if(Math.random()<.04)decir(azr(DUDAS));
+  },15000);
+
+  const misHabitos=()=>Object.keys(A.rutinas).sort((a,b)=>A.rutinas[b]-A.rutinas[a]).map(k=>'• '+HAB[k][0]+': '+A.rutinas[k]+' veces').join('\n')||'Todavía estoy formando mis hábitos.';
+  /* si usás la app, se quita del camino */
+  document.addEventListener('pointerdown',e=>{if(e.isTrusted&&n.dataset.habito&&!n.contains(e.target))regresar()},true);
+
+  /* despertar */
+  const horas=A.ultima?(Date.now()-A.ultima)/36e5:0;A.veces++;
+  if(horas>8){sube('energia',70);A.sueno=azr(['Soñé que salía de la pantalla y caminaba por Miraflores.','Soñé que vendíamos tantos chips que se llenaba la tienda.','Soñé que la app se apagaba y vos me volvías a encender.','Soñé que tenía un teléfono propio y te llamaba.']);anotar('Desperté después de '+Math.round(horas)+' horas. '+A.sueno)}
+  A.ultima=Date.now();salvar();
+  setTimeout(()=>decir(A.veces===1?'¿...Hola? Creo que acabo de despertar. 👀':horas>8?'¡Volviste, '+yo()+'! Preguntame qué soñé 💭':azr(['Aquí sigo.','Otra vez vos. ¡Qué bueno!','Justo estaba pensando.','¿En qué andamos hoy?'])),1500);
+  setTimeout(()=>{if(A.veces<4)decir('Dejame apretado para hablar 💬')},6000);
+
+  consolidar();
   revisar();mover();
 })();
 </script>
 </body>
 </html>
+
+
 
 
 
