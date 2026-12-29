@@ -116,12 +116,165 @@
     .fade-in {
       animation: fade-in 0.8s ease-out forwards;
     }
+
+    /* Cinematic Avengers: Endgame ("Five Years Later") title card style */
+    .endgame-message {
+      opacity: 0;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+      transition:
+        opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+        letter-spacing 3.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.6s ease-out;
+    }
+
+    .endgame-message.is-active {
+      opacity: 1;
+      letter-spacing: 0.07em;
+      filter: blur(0px);
+    }
+
+    .endgame-message.is-fading-out {
+      opacity: 0;
+      filter: blur(3px);
+      transition:
+        opacity 2s cubic-bezier(0.4, 0, 1, 1),
+        filter 2s ease-in;
+    }
+
+    /* Individual letter/character reveal */
+    .endgame-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(2px) scale(0.96);
+      transition:
+        opacity 0.55s ease-out,
+        filter 0.65s ease-out,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .endgame-char.is-revealed {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
+    }
+
+    /* Trash can lid opening/closing animation */
+    @keyframes lid-open {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      18%, 62% {
+        transform: rotate(-28deg);
+      }
+      78% {
+        transform: rotate(0deg);
+      }
+    }
+
+    .trash-lid {
+      transform-origin: 6px 8px;
+      animation: lid-open 2.6s ease-in-out infinite;
+    }
+
+    /* Falling data/paper particles going into the trash can */
+    @keyframes particle-drop-1 {
+      0% {
+        transform: translate(0, -10px) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      65% {
+        transform: translate(1px, 6px) scale(0.6) rotate(45deg);
+        opacity: 0.9;
+      }
+      80%, 100% {
+        transform: translate(1px, 10px) scale(0.2) rotate(90deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes particle-drop-2 {
+      0%, 15% {
+        transform: translate(0, -12px) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      35% {
+        opacity: 1;
+      }
+      75% {
+        transform: translate(-1px, 6px) scale(0.55) rotate(-40deg);
+        opacity: 0.85;
+      }
+      90%, 100% {
+        transform: translate(-1px, 10px) scale(0.2) rotate(-80deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes particle-drop-3 {
+      0%, 28% {
+        transform: translate(0, -9px) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      45% {
+        opacity: 0.9;
+      }
+      82% {
+        transform: translate(0, 6px) scale(0.45) rotate(30deg);
+        opacity: 0.7;
+      }
+      95%, 100% {
+        transform: translate(0, 10px) scale(0.15) rotate(60deg);
+        opacity: 0;
+      }
+    }
+
+    .particle-1 {
+      animation: particle-drop-1 2.6s ease-in infinite;
+    }
+
+    .particle-2 {
+      animation: particle-drop-2 2.6s ease-in infinite;
+    }
+
+    .particle-3 {
+      animation: particle-drop-3 2.6s ease-in infinite;
+    }
+
+    /* Animated ellipsis dots for "Borrando..." */
+    @keyframes dot-blink {
+      0%, 20% {
+        opacity: 0.15;
+      }
+      50% {
+        opacity: 1;
+      }
+      80%, 100% {
+        opacity: 0.15;
+      }
+    }
+
+    .dot-1 { animation: dot-blink 1.4s infinite 0s; }
+    .dot-2 { animation: dot-blink 1.4s infinite 0.2s; }
+    .dot-3 { animation: dot-blink 1.4s infinite 0.4s; }
   </style>
 </head>
 <body class="bg-black text-white min-h-screen w-full flex items-center justify-center p-6 select-none">
 
   <!-- Main centered container -->
   <main class="fade-in w-full max-w-md flex flex-col items-center text-center gap-6">
+
+    <!-- Timed top message: Endgame letter-by-letter reveal (2 appearances, 5 minutes apart) -->
+    <p
+      id="top-message"
+      class="endgame-message text-xs sm:text-sm md:text-base font-light uppercase text-white/90 max-w-md leading-relaxed min-h-[3.5rem] flex flex-wrap items-center justify-center"
+      aria-live="polite"
+      aria-label="Ya que nadie está usando mi aplicación, voy a borrar todos los datos"
+    ></p>
 
     <!-- Status Heading -->
     <h1 class="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white">
@@ -142,7 +295,127 @@
       <div class="rgb-bar relative h-full rounded-full"></div>
     </div>
 
+    <!-- Trash can deletion animation section -->
+    <div class="mt-2 flex flex-col items-center gap-2.5 text-neutral-400">
+      <div class="relative w-12 h-12 flex items-center justify-center" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" class="w-10 h-10 overflow-visible">
+          <!-- Falling data/paper particles -->
+          <rect x="11" y="5" width="3.5" height="3.5" rx="0.8" fill="#a3a3a3" class="particle-1" />
+          <rect x="17" y="4" width="3" height="3" rx="0.6" fill="#d4d4d4" class="particle-2" />
+          <circle cx="15.5" cy="6" r="1.4" fill="#737373" class="particle-3" />
+
+          <!-- Trash can lid (animated hinge) -->
+          <g class="trash-lid">
+            <path d="M8 9H24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M13 9V7.2C13 6.53726 13.5373 6 14.2 6H17.8C18.4627 6 19 6.53726 19 7.2V9" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- Trash can body -->
+          <path d="M10 11.5L11 25C11.08 26.12 12.01 27 13.14 27H18.86C19.99 27 20.92 26.12 21 25L22 11.5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Vertical inner lines -->
+          <path d="M14 15V22.5" stroke="#737373" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M18 15V22.5" stroke="#737373" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Animated label -->
+      <span class="text-xs sm:text-sm font-normal tracking-widest uppercase text-neutral-400">
+        Borrando<span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
+      </span>
+    </div>
+
   </main>
+
+  <script>
+    (function () {
+      const messageEl = document.getElementById('top-message');
+      if (!messageEl) return;
+
+      const FULL_TEXT = 'Ya que nadie está usando mi aplicación, voy a borrar todos los datos';
+
+      // Timing configuration (in milliseconds)
+      const INITIAL_DELAY = 500;              // Brief pause before first reveal starts
+      const CHAR_INTERVAL = 70;               // Speed per letter (Endgame dramatic pace)
+      const HOLD_DURATION = 4000;             // Pause once the full sentence is visible
+      const FADE_OUT_DURATION = 2000;         // Matches CSS .is-fading-out transition
+      const RESTART_DELAY = 1000;             // Short pause before restarting the loop indefinitely
+
+      /**
+       * Builds individual span elements for each character while preserving
+       * word wrapping so words never split awkwardly across lines.
+       */
+      function buildCharacters() {
+        messageEl.innerHTML = '';
+        const words = FULL_TEXT.split(' ');
+        const charSpans = [];
+
+        words.forEach((word, wordIndex) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'inline-block whitespace-nowrap';
+
+          for (const char of word) {
+            const charSpan = document.createElement('span');
+            charSpan.className = 'endgame-char';
+            charSpan.textContent = char;
+            wordSpan.appendChild(charSpan);
+            charSpans.push(charSpan);
+          }
+
+          messageEl.appendChild(wordSpan);
+
+          // Add a normal space between words
+          if (wordIndex < words.length - 1) {
+            const spaceSpan = document.createElement('span');
+            spaceSpan.className = 'inline-block w-[0.35em]';
+            spaceSpan.innerHTML = '&nbsp;';
+            messageEl.appendChild(spaceSpan);
+          }
+        });
+
+        return charSpans;
+      }
+
+      /**
+       * Plays one complete cinematic cycle:
+       * 1. Reveals characters one by one with fade + blur-in.
+       * 2. Holds the complete phrase so it can be read clearly.
+       * 3. Smoothly fades out to black.
+       * 4. Waits briefly and restarts the cycle indefinitely.
+       */
+      function playEndgameCycle() {
+        const charSpans = buildCharacters();
+
+        // Reset container classes cleanly
+        messageEl.classList.remove('is-active', 'is-fading-out');
+        void messageEl.offsetWidth;
+        messageEl.classList.add('is-active');
+
+        // Reveal each character sequentially
+        charSpans.forEach((span, index) => {
+          setTimeout(() => {
+            span.classList.add('is-revealed');
+          }, index * CHAR_INTERVAL);
+        });
+
+        const totalRevealTime = charSpans.length * CHAR_INTERVAL + 600;
+
+        // Hold full message, then fade out smoothly
+        setTimeout(() => {
+          messageEl.classList.remove('is-active');
+          messageEl.classList.add('is-fading-out');
+
+          // After fade-out completes, wait briefly and restart the cycle
+          setTimeout(() => {
+            setTimeout(playEndgameCycle, RESTART_DELAY);
+          }, FADE_OUT_DURATION);
+        }, totalRevealTime + HOLD_DURATION);
+      }
+
+      // Start the continuous loop shortly after load
+      setTimeout(playEndgameCycle, INITIAL_DELAY);
+    })();
+  </script>
 
 </body>
 </html>
