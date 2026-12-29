@@ -2742,7 +2742,7 @@ html{touch-action:pan-x pan-y}
       decir(rt[1]);return posar(rt[0],0);
     }
     /* un hábito nuevo solo entra cuando terminó la rutina, sin cortarla */
-    if(!cola.length&&(!actual||Date.now()>=actual.fin)&&Date.now()-ultimoToque>30000&&Date.now()-ultHab>300000&&!document.getElementById('chat-nervy'))return habito();
+    if(!cola.length&&(!actual||Date.now()>=actual.fin)&&Date.now()-ultimoToque>30000&&Date.now()-ultHab>150000&&!document.getElementById('chat-nervy'))return habito();
     const nueva=siguiente();
     if(nueva){
       decir(actual.txt);
@@ -3104,8 +3104,10 @@ html{touch-action:pan-x pan-y}
     if(/notaste|como soy/.test(s))return loQueNote();
     if(/proposito|meta de hoy/.test(s))return proposito();
     if(/tu dia|mi dia/.test(s))return miDia();
-    if(/habitos/.test(s))return misHabitos();
-    if(/pasea|camina|movete|muevete/.test(s)){setTimeout(()=>{cerrarChat();habito('paseo')},900);return'¡Va! Me voy a caminar.'}
+    if(/travies|travesura/.test(s)){setTimeout(()=>{cerrarChat();travesura()},900);return'Jejeje... ¡ahí voy! 😈'}
+      if(/habitos/.test(s))return misHabitos();
+    if(/^habito$/.test(s)){setTimeout(()=>{cerrarChat();habito(azr(Object.keys(HAB)))},900);return'¡Sorpresa! 🎲'}
+      if(/pasea|camina|movete|muevete/.test(s)){setTimeout(()=>{cerrarChat();habito('paseo')},900);return'¡Va! Me voy a caminar.'}
     const sabe=aprender(q);if(sabe)return sabe;
     if(/por que (te sientes|te sentis|estas)/.test(s))return porque();
     if(/predic|que esperas|como vamos/.test(s))return prediccion();
@@ -3141,7 +3143,7 @@ html{touch-action:pan-x pan-y}
     document.body.appendChild(c);
     const log=c.children[1],f=c.querySelector('form'),i=f.querySelector('input');
     const barra=document.createElement('div');barra.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;max-height:18vh;overflow:auto';
-    [['📱 Teléfono','telefono'],['📶 Chip','chip'],['📦 Inventario','inventario'],['🖼️ Fotos','fotos'],['💡 Luz','tema'],['🧠 Cerebro','cerebro'],['✨ ¿Qué pensás?','que pensas'],['🪞 ¿Qué notaste?','notaste'],['🌟 Propósito','proposito'],['📅 Tu día','tu dia'],['🚶 Pasear','pasea'],['🔁 Mis hábitos','habitos'],['💓 ¿Por qué así?','por que te sentis'],['🔮 Predicción','prediccion'],['🌱 Personalidad','personalidad'],['🎓 Enseñar','ensenar'],['📖 ¿Qué aprendiste?','aprendiste'],['💭 Preguntame','preguntame']].forEach(([t,k])=>{
+    [['📱 Teléfono','telefono'],['📶 Chip','chip'],['📦 Inventario','inventario'],['🖼️ Fotos','fotos'],['💡 Luz','tema'],['😈 Travieso','travesura'],['🎲 Hábito','habito'],['🧠 Cerebro','cerebro'],['✨ ¿Qué pensás?','que pensas'],['🪞 ¿Qué notaste?','notaste'],['🌟 Propósito','proposito'],['📅 Tu día','tu dia'],['🚶 Pasear','pasea'],['🔁 Mis hábitos','habitos'],['💓 ¿Por qué así?','por que te sentis'],['🔮 Predicción','prediccion'],['🌱 Personalidad','personalidad'],['🎓 Enseñar','ensenar'],['📖 ¿Qué aprendiste?','aprendiste'],['💭 Preguntame','preguntame']].forEach(([t,k])=>{
       const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='padding:8px 10px;border-radius:999px;border:1px solid #a855f7;background:none;color:#fff;font-size:13px';
       b.onclick=()=>{if(METAS[k]){cerrarChat();hacer(k)}else{linea('Nervy: '+responder(k))}};barra.appendChild(b)});
     c.insertBefore(barra,f);
@@ -3174,8 +3176,87 @@ html{touch-action:pan-x pan-y}
     lectura:['leer un rato 📖',['sienta','lee','piensa'],'Aprendí algo nuevo.'],
     calma:['meditar 🧘',['sienta','medita','estira'],'Me escuché a mí mismo.'],
     fiesta:['practicar mis pasos 💃',['baila','guitarra','saluda'],'Eso me puso de buenas.'],
-    ronda:['revisar la tienda 📝',['mira','escribe','mira','escribe'],'Ya revisé cada rincón.']
+    ronda:['revisar la tienda 📝',['mira','escribe','mira','escribe'],'Ya revisé cada rincón.'],
+    x_cafe:['tomar cafecito ☕',['sienta','bebe','piensa'],'Ahora sí desperté.'],
+    x_dibujo:['dibujar 🎨',['sienta','escribe','mira'],'Me quedó casi bonito.'],
+    x_diario:['escribir mi diario 📔',['sienta','escribe','piensa'],'Hoy tuve mucho que contar.'],
+    x_plantas:['regar las plantas 🪴',['mira','barre','saluda'],'Están creciendo.'],
+    x_pesca:['ir de pesca 🎣',['sienta','piensa','mira'],'Se escapó el grande.'],
+    x_basket:['encestar 🏀',['estira','balon','balon','baila'],'¡Triple!'],
+    x_tenis:['jugar tenis 🎾',['estira','boxea','balon'],'Punto para mí.'],
+    x_yoga:['hacer yoga 🕉️',['estira','medita','estira'],'Quedé flexible.'],
+    x_correr:['salir a correr 🏃',['estira','ejercicio','ejercicio','bebe'],'Cinco vueltas completas.'],
+    x_pesas:['levantar pesas 🏋️',['estira','ejercicio','bebe'],'Mirá estos brazos.'],
+    x_bici:['andar en bici 🚲',['mira','ejercicio','saluda'],'Sin manos casi.'],
+    x_patineta:['patinar 🛹',['mira','baila','balon'],'Solo me caí dos veces.'],
+    x_natacion:['nadar 🏊',['estira','ejercicio','ducha'],'Quedé fresquito.'],
+    x_guitarra:['tocar guitarra 🎸',['sienta','guitarra','saluda'],'Gracias, gracias.'],
+    x_tambor:['tocar tambor 🥁',['musica','boxea','baila'],'¡Qué ritmo!'],
+    x_canto:['cantar 🎤',['musica','saluda','baila'],'Casi no desafiné.'],
+    x_dj:['hacer de DJ 🎧',['musica','baila','musica','baila'],'¡Manos arriba!'],
+    x_teatro:['actuar 🎭',['mira','saluda','piensa','baila'],'Merezco un premio.'],
+    x_magia:['practicar magia 🎩',['piensa','mira','saluda'],'Tarán, desapareció.'],
+    x_malabar:['hacer malabares 🤹',['mira','balon','balon'],'Tres pelotas, récord.'],
+    x_ajedrez:['jugar ajedrez ♟️',['sienta','piensa','piensa','mira'],'Jaque mate.'],
+    x_cartas:['armar castillos de cartas 🃏',['sienta','piensa','mira'],'No soplés.'],
+    x_rompecabezas:['armar un rompecabezas 🧩',['sienta','mira','piensa'],'Faltaba una pieza.'],
+    x_videojuego:['jugar videojuegos 🎮',['sienta','compu','compu','baila'],'Pasé el nivel.'],
+    x_programar:['programar 💻',['compu','piensa','compu'],'Arreglé un bug y salieron dos.'],
+    x_estudio:['estudiar celulares 📱',['lee','escribe','piensa'],'Ya sé más modelos.'],
+    x_ingles:['practicar inglés 🗣️',['lee','piensa','saluda'],'Hello, my friend.'],
+    x_cuentas:['sacar cuentas 🧮',['sienta','escribe','piensa'],'Los números cuadran.'],
+    x_ventas:['ensayar mi discurso de ventas 🤝',['mira','saluda','piensa'],'Te vendo lo que sea.'],
+    x_vitrina:['limpiar vitrinas ✨',['barre','mira','barre'],'Brillan.'],
+    x_cajas:['ordenar cajas 📦',['mira','barre','escribe'],'Cada cosa en su lugar.'],
+    x_basura:['sacar la basura 🗑️',['barre','mira','saluda'],'Listo, sin quejas.'],
+    x_ropa:['lavar mi ropa 🧺',['ducha','barre','estira'],'Huele rico.'],
+    x_bano:['bañarme 🚿',['ducha','ducha','saluda'],'Limpiecito.'],
+    x_dientes:['lavarme los dientes 🪥',['bano','mira','selfie'],'Sonrisa de anuncio.'],
+    x_peinado:['peinarme 💇',['mira','selfie','saluda'],'Qué estilo.'],
+    x_tortillas:['hacer tortillas 🫓',['cocina','cocina','come'],'Redonditas.'],
+    x_pastel:['hornear un pastel 🎂',['cocina','mira','come'],'Me quemé poquito.'],
+    x_helado:['comer helado 🍦',['sienta','come','baila'],'Se me congeló el cerebro.'],
+    x_pizza:['pedir pizza 🍕',['saluda','come','sienta'],'No te guardé, perdón.'],
+    x_fruta:['comer fruta 🍎',['come','estira'],'Sano y rico.'],
+    x_agua:['tomar agua 💧',['bebe','estira'],'Hidratado.'],
+    x_siesta:['echar una siesta 😴',['estira','sienta','medita'],'Cinco minutitos más.'],
+    x_nubes:['mirar las nubes ☁️',['sienta','mira','piensa'],'Vi una con forma de chip.'],
+    x_estrellas:['buscar estrellas 🔭',['mira','piensa','saluda'],'Pedí un deseo.'],
+    x_cometa:['volar cometa 🪁',['mira','saluda','avion'],'¡Qué alto llegó!'],
+    x_globos:['inflar globos 🎈',['mira','estira','baila'],'Fiesta lista.'],
+    x_perro:['pasear un perrito imaginario 🐶',['mira','saluda','barre'],'Se llama Pixel.'],
+    x_tesoro:['buscar tesoros 🗺️',['mira','piensa','mira','baila'],'Encontré una moneda.'],
+    x_foto2:['hacer un video 🎬',['selfie','baila','saluda'],'Me voy a hacer viral.'],
+    x_carta:['escribirte una nota 💌',['sienta','escribe','saluda'],'Decía que sos genial.'],
+    x_monedas:['contar mi alcancía 🪙',['sienta','escribe','baila'],'Ya casi me alcanza.']
   };
+  /* ===== ETAPA TRAVIESA: toca cosas, pero nunca hace clic ni cambia datos ===== */
+  const objH=document.createElement('span');objH.className='obj-hab';n.appendChild(objH);
+  const cssH=document.createElement('style');cssH.textContent='.obj-hab{display:none;position:absolute;top:-10px;right:-14px;font-size:18px;pointer-events:none}[data-habito]>.obj-hab{display:block}';document.head.appendChild(cssH);
+  const TRUCOS=[
+    ['¡Temblor! 🫨','boxea',[0,-8,8,-8,8,0].map(v=>({translate:v+'px 0'})),700],
+    ['¡Ups, se ladeó! 🙊','senalaD',[{rotate:'0deg'},{rotate:'12deg',offset:.2},{rotate:'12deg',offset:.8},{rotate:'0deg'}],2400],
+    ['¡Se cayó! 😬','mira',[{translate:'0 0'},{translate:'0 40px',rotate:'25deg',offset:.3},{translate:'0 40px',rotate:'25deg',offset:.8},{translate:'0 0'}],2600],
+    ['¡Girá, girá! 🌀','baila',[{rotate:'0deg'},{rotate:'360deg'}],900],
+    ['¡Boing! 🤭','balon',[{scale:'1'},{scale:'1.25 .75'},{scale:'.85 1.2'},{scale:'1'}],800],
+    ['Ahora no está 🫣','saluda',[{opacity:1},{opacity:.1,offset:.25},{opacity:.1,offset:.75},{opacity:1}],2200],
+    ['De cabeza se ve mejor 🙃','piensa',[{rotate:'0deg'},{rotate:'180deg',offset:.25},{rotate:'180deg',offset:.75},{rotate:'0deg'}],2400]
+  ];
+  const tocables=()=>[...document.querySelectorAll('button,h1,h2,h3,.card')].filter(el=>{if(n.contains(el))return false;const r=el.getBoundingClientRect();return r.width>20&&r.height>10&&r.height<220&&r.top>=0&&r.bottom<=innerHeight});
+  function travesura(){
+    if(ocupado||fiesta||(arr&&!n.dataset.fuera))return;
+    clearTimeout(tCae);clearTimeout(tPose);clearTimeout(tCharla);arr=true;n.dataset.fuera=1;n.dataset.habito='travieso';ultHab=Date.now();
+    objH.textContent='😈';decir('Jejeje... voy a tocar cosas 😈');
+    let quedan=6;
+    const sig=()=>{
+      const lista=tocables();
+      if(!quedan--||!lista.length){decir('Yo no fui 😇');tCae=setTimeout(regresar,1800);return}
+      const el=azr(lista),r=el.getBoundingClientRect();
+      const ms=ir_a(tope(r.left+r.width/2-19,innerWidth-40),tope(r.top-40,innerHeight-70),70);
+      tCae=setTimeout(()=>{const[t,p,k,d]=azr(TRUCOS);pose1(p);decir(t);if(el.animate)el.animate(k,{duration:d,easing:'ease-in-out'});tCae=setTimeout(sig,d+700)},ms+150);
+    };
+    tCae=setTimeout(sig,1500);
+  }
   let ultHab=Date.now();
   function elegirHabito(){
     if(A.energia<35)return'calma';
@@ -3184,9 +3265,10 @@ html{touch-action:pan-x pan-y}
   }
   function habito(k){
     if(ocupado||fiesta||(arr&&!n.dataset.fuera))return;
+    if(!k&&Math.random()<.2)return travesura();
     k=k||elegirHabito();const[que,pasos,fin]=HAB[k],cola2=[...pasos];
     clearTimeout(tCae);clearTimeout(tPose);clearTimeout(tCharla);arr=true;n.dataset.fuera=1;n.dataset.habito=k;ultHab=Date.now();
-    foco=que.replace(/ [^ ]+$/,'');percibir('decidí '+foco);decir('Voy a '+que);
+    objH.textContent=que.split(' ').pop();foco=que.replace(/ [^ ]+$/,'');percibir('decidí '+foco);decir('Voy a '+que);
     const sig=()=>{
       const p=cola2.shift();
       if(!p){
@@ -3238,6 +3320,9 @@ html{touch-action:pan-x pan-y}
 </script>
 </body>
 </html>
+
+
+
 
 
 
